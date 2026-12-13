@@ -4,22 +4,15 @@
     "type": "starter",
     "kind": "Registry starter",
     "title": "Professional licensing",
-    "summary": "A register of professional licences, their terms, suspensions and revocations, as already decided by the licensing authority.",
-    "art": "Licence → Licence term",
-    "model": ["Licence", "Licence term"],
-    "overview": "Use the model to explore how your office records professional licences and the decisions already made about them. Adapt the records, permitted changes, and access profiles to your authority's rules.",
     "local": [
       "Your authority and jurisdiction",
       "Your rules and access assignments",
       "Runtime configuration and deployment"
     ],
-    "reference": "Base Registry Engine 0.44.0 catalogue",
-    "referenceNote": "The current Studio checker pin refuses this starter until its date rules declare a timezone.",
     "source": "https://github.com/registrystack/registry-stack",
-    "format": "Starter archive",
     "licence": "Apache 2.0 + CC BY 4.0",
-    "cardTask": "Record licences and regulatory decisions.",
-    "cardDescription": "A model for licences, their terms, suspensions, and revocations. Adapt it to your licensing authority."
+    "cardTask": "Record nursing licence decisions.",
+    "cardDescription": "Record licences, renewals, suspensions and revocations for registered nursing after the licensing authority has made its decisions."
   },
   {
     "id": "health-facilities",
@@ -35,8 +28,6 @@
       "Your facility and provider rules",
       "Runtime configuration and deployment"
     ],
-    "reference": "Base Registry Engine 0.44.0 catalogue",
-    "referenceNote": "The current Studio checker pin refuses this starter until its date rules declare a timezone.",
     "source": "https://github.com/registrystack/registry-stack",
     "format": "Starter archive",
     "licence": "Apache 2.0 + CC BY 4.0",
@@ -57,8 +48,6 @@
       "Your local record and access rules",
       "Runtime configuration and deployment"
     ],
-    "reference": "Base Registry Engine 0.44.0 catalogue",
-    "referenceNote": "Run the matching product checks on the generated project. Catalogue inclusion does not establish an end-to-end service.",
     "source": "https://github.com/registrystack/registry-stack",
     "format": "Starter archive",
     "licence": "Apache 2.0 + CC BY 4.0",

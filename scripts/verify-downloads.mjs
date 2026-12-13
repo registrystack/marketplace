@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { verifyCatalogueMetadata } from "./verify-catalogue.mjs";
 import { inflateRawSync } from "node:zlib";
 
 const siteRoot = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -155,10 +156,18 @@ function verifyPublicReferences(text, archivePath, name) {
   }
 }
 
-function verifyStarterArchive(zip, entries, id, archivePath) {
+function verifyStarterArchive(zip, entries, starter, archivePath) {
+  const { id, format } = starter;
   const starterPrefix = `${id}-starter/`;
-  const requiredMembers = ["LICENSE", "README.md", "project/registry.yaml"];
-  assert.ok(entries.size > requiredMembers.length, `${archivePath}: starter archive is unexpectedly empty`);
+  const requiredMembers = ["LICENSE", "README.md", "NOTICE", "PUBLICSCHEMA-LICENSE.txt", "SOURCE.json"];
+  if (format === "project") {
+    requiredMembers.push("registry.yaml",
+      "MODEL.md", "service.yaml", "dev.yaml", "dev-journeys.yaml", "tests/journeys.yaml",
+      "model/selection.yaml", "model/DERIVATION.md", "STARTER-PROVENANCE.json", "runtime.example.yaml");
+  } else {
+    requiredMembers.push("project/registry.yaml");
+  }
+  if (format === "template") assert.ok(entries.size > requiredMembers.length, `${archivePath}: starter archive is unexpectedly empty`);
   for (const name of entries.keys()) {
     assert.ok(
       name.startsWith(starterPrefix),
@@ -171,23 +180,14 @@ function verifyStarterArchive(zip, entries, id, archivePath) {
       `${archivePath}: missing ${starterPrefix}${relativeName}`,
     );
   }
-  if (id === "professional-licensing") {
-    for (const relativeName of ["NOTICE", "PUBLICSCHEMA-LICENSE.txt", "SOURCE.json"]) {
-      assert.ok(entries.has(`${starterPrefix}${relativeName}`), `${archivePath}: missing ${relativeName}`);
-    }
-    const readmeName = `${starterPrefix}README.md`;
-    const readme = extractZipMember(zip, entries.get(readmeName), readmeName, archivePath).toString(
-      "utf8",
-    );
-    assert.match(
-      readme,
-      /reviewed licensing example in the Registry Stack starter catalogue/,
-      `${archivePath}: missing the public catalogue reference`,
-    );
-    assert.ok(
-      !readme.includes("repository access is required"),
-      `${archivePath}: private catalogue access wording remains`,
-    );
+  const sourceName = starterPrefix + "SOURCE.json";
+  const manifest = JSON.parse(extractZipMember(zip, entries.get(sourceName), sourceName, archivePath));
+  const { source, catalogueRows, sourceUrls } = starter;
+  assert.deepEqual(manifest, { id, source, catalogueRows, sourceUrls }, id + ": archive attribution");
+  if (format === "project") {
+    const selection = starterPrefix + "model/selection.yaml";
+    assert.equal(sha256(extractZipMember(zip, entries.get(selection), selection, archivePath)),
+      starter.source.publicschema.selectionSha256, id + ": PublicSchema selection checksum");
   }
   assert.ok(zip.length > 0, `${id}: empty starter archive`);
 }
@@ -268,27 +268,7 @@ function verifyAdapterPack(zip, entries, archivePath) {
   }
 }
 
-const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
-const catalogue = JSON.parse(await readFile(cataloguePath, "utf8"));
-const starterById = new Map(catalogue.starters.map((starter) => [starter.id, starter]));
-const integrationIds = ["dhis2-tracker", "opencrvs-event-search", "odk-central"];
-
-assert.equal(starterById.size, 84, "starter-catalogue.json must contain 84 unique starters");
-assert.equal(Object.keys(metadata).length, 87, "downloads.json must describe 87 free downloads");
-assert.deepEqual(
-  Object.keys(metadata).filter((id) => !starterById.has(id)).sort(),
-  [...integrationIds].sort(),
-  "downloads.json must preserve exactly the three integration assets",
-);
-assert.deepEqual(
-  (await readdir(downloadsDirectory)).filter((name) => name.endsWith(".zip")).sort(),
-  Object.values(metadata).map(({ assetPath }) => basename(assetPath)).sort(),
-  "content/downloads must contain exactly the private manifest ZIP files",
-);
-assert.doesNotMatch(JSON.stringify(metadata), privateRepository, "downloads metadata contains a private repository pointer");
-assert.doesNotMatch(JSON.stringify(catalogue), privateRepository, "starter catalogue contains a private repository pointer");
-
-for (const [id, entry] of Object.entries(metadata)) {
+export function verifyArchive(id, entry, starter, zip) {
   assert.ok(!Object.hasOwn(entry, "url"), `${id}: public download URL must be absent`);
   assert.equal(
     entry.assetPath,
@@ -303,7 +283,6 @@ for (const [id, entry] of Object.entries(metadata)) {
   assert.ok(entry.nativeUse.length > 0, `${id}: empty native-use instructions`);
 
   const archivePath = join(siteRoot, entry.assetPath);
-  const zip = await readFile(archivePath);
   assert.equal(zip.length, entry.bytes, `${id}: archive byte count mismatch`);
   assert.equal(sha256(zip), entry.sha256, `${id}: archive checksum mismatch`);
   const entries = readZipDirectory(zip, archivePath);
@@ -315,17 +294,12 @@ for (const [id, entry] of Object.entries(metadata)) {
     );
   }
 
-  const starter = starterById.get(id);
   if (starter) {
     assert.equal(entry.kind, "starter", `${id}: download kind`);
     assert.equal(entry.assetPath, starter.download.path, `${id}: catalogue asset path mismatch`);
     assert.equal(entry.sha256, starter.download.sha256, `${id}: catalogue checksum mismatch`);
     assert.equal(entry.bytes, starter.download.bytes, `${id}: catalogue byte count mismatch`);
-    assert.equal(entry.source.catalogueSha256, catalogue.marketplaceImport.assetPin.catalogueSha256);
-    assert.equal(entry.source.assetSetTreeSha256, catalogue.marketplaceImport.assetPin.assetSetTreeSha256);
-    assert.deepEqual(entry.source.breg, catalogue.source.breg, `${id}: BReg source mismatch`);
-    assert.deepEqual(entry.source.publicschema, catalogue.source.publicschema, `${id}: PublicSchema source mismatch`);
-    verifyStarterArchive(zip, entries, id, archivePath);
+    verifyStarterArchive(zip, entries, starter, archivePath);
   } else if (id === "dhis2-tracker" || id === "opencrvs-event-search") {
     verifySourceRecipe(zip, entries, id, archivePath);
   } else if (id === "odk-central") {
@@ -333,30 +307,54 @@ for (const [id, entry] of Object.entries(metadata)) {
   }
 }
 
-const professional = metadata["professional-licensing"];
-assert.match(professional.upstreamSha256, /^[0-9a-f]{64}$/);
-assert.notEqual(professional.sha256, professional.upstreamSha256);
-assert.match(professional.packagingNotes, /one README link/);
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
+  const catalogue = JSON.parse(await readFile(cataloguePath, "utf8"));
+  const collections = JSON.parse(await readFile(join(siteRoot, "data/collections.json"), "utf8"));
+  verifyCatalogueMetadata({ catalogue, collections, downloads: metadata });
+  const starterById = new Map(catalogue.starters.map((starter) => [starter.id, starter]));
+  const integrationIds = ["dhis2-tracker", "opencrvs-event-search", "odk-central"];
 
-await assert.rejects(
-  readdir(join(siteRoot, "public", "downloads")),
-  (error) => error.code === "ENOENT",
-  "public/downloads must not exist",
-);
-const distFiles = await readdir(join(siteRoot, "dist"), { recursive: true, withFileTypes: true });
-for (const file of distFiles) {
-  if (!file.isFile()) continue;
-  assert.ok(!file.name.endsWith(".zip"), `published ZIP: ${file.name}`);
-  if (!/\.(?:css|html|js|json|map|txt|xml)$/.test(file.name)) continue;
-  const contents = await readFile(join(file.parentPath, file.name), "utf8");
-  assert.doesNotMatch(contents, /content\/downloads|"assetPath"/);
+  assert.equal(starterById.size, 84, "starter-catalogue.json must contain 84 unique starters");
+  assert.equal(Object.keys(metadata).length, 87, "downloads.json must describe 87 free downloads");
+  assert.deepEqual(
+    Object.keys(metadata).filter((id) => !starterById.has(id)).sort(),
+    [...integrationIds].sort(),
+    "downloads.json must preserve exactly the three integration assets",
+  );
+  assert.deepEqual(
+    (await readdir(downloadsDirectory)).filter((name) => name.endsWith(".zip")).sort(),
+    Object.values(metadata).map(({ assetPath }) => basename(assetPath)).sort(),
+    "content/downloads must contain exactly the private manifest ZIP files",
+  );
+  assert.doesNotMatch(JSON.stringify(metadata), privateRepository, "downloads metadata contains a private repository pointer");
+  assert.doesNotMatch(JSON.stringify(catalogue), privateRepository, "starter catalogue contains a private repository pointer");
+
+  for (const [id, entry] of Object.entries(metadata)) {
+    const zip = await readFile(join(siteRoot, entry.assetPath));
+    verifyArchive(id, entry, starterById.get(id), zip);
+  }
+
+  await assert.rejects(
+    readdir(join(siteRoot, "public", "downloads")),
+    (error) => error.code === "ENOENT",
+    "public/downloads must not exist",
+  );
+  const distFiles = await readdir(join(siteRoot, "dist"), { recursive: true, withFileTypes: true });
+  for (const file of distFiles) {
+    if (!file.isFile()) continue;
+    assert.ok(!file.name.endsWith(".zip"), `published ZIP: ${file.name}`);
+    if (!/\.(?:css|html|js|json|map|txt|xml)$/.test(file.name)) continue;
+    const contents = await readFile(join(file.parentPath, file.name), "utf8");
+    assert.doesNotMatch(contents, /content\/downloads|"assetPath"/);
+  }
+  await assert.rejects(
+    readdir(join(siteRoot, "dist", "downloads")),
+    (error) => error.code === "ENOENT",
+    "built site must not contain a direct downloads route",
+  );
+
+  console.log(
+    "Verified 84 starter archives and 3 integration archives offline: private asset paths, manifest checksums, source identities, safe members, public references, native closures, and no published ZIP route.",
+  );
 }
-await assert.rejects(
-  readdir(join(siteRoot, "dist", "downloads")),
-  (error) => error.code === "ENOENT",
-  "built site must not contain a direct downloads route",
-);
-
-console.log(
-  "Verified 84 starter archives and 3 integration archives offline: private asset paths, manifest checksums, source identities, safe members, public references, native closures, and no published ZIP route.",
-);

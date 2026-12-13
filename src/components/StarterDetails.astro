@@ -1,10 +1,11 @@
 ---
-import { words, catalogue } from '../lib/catalogue.mjs';
+import { words } from '../lib/catalogue.mjs';
 const { starter } = Astro.props;
+const isProject = starter.format === 'project';
 const label = id => starter.recordTypes.find(type => type.id === id)?.label || words(id);
 const fieldTypes = { string: 'Text', text: 'Long text', date: 'Date', 'vocabulary-code': 'Code from a list', boolean: 'Yes or no', int64: 'Whole number', decimal: 'Number', 'crs84-point': 'Map point' };
 const classifications = { public: 'Public', internal: 'Staff only', restricted: 'Restricted' };
-const parts = { staffUi: 'Staff interface', evidenceCompanion: 'Evidence companion', clients: 'Client examples', statistics: 'Statistics', modules: 'Modules' };
+const parts = { staffUi: 'Staff interface', evidenceCompanion: 'Evidence companion', clients: 'Client examples', statistics: 'Statistics', modules: isProject ? 'Modules enabled by default' : 'Modules' };
 const mutationModes = { 'create-only': 'Added once, never changed', mutable: 'Can be changed' };
 const sourceLabel = value => {
   const url = new URL(value);
@@ -141,35 +142,42 @@ const sourceLabel = value => {
     <header class="mp-section-heading">
       <p class="mp-eyebrow mp-section-kind">Setup</p>
       <h2 id="setup-title">Files and local setup.</h2>
-      <p>The archive contains starter sources. Generate a project with your own values, then run the matching product checks.</p>
+      <p>{isProject
+        ? 'Extract the native project and follow README.md from the directory containing registry.yaml.'
+        : 'The archive contains starter sources. Generate a project with your own values, then run the matching product checks.'}</p>
     </header>
     <div class="mp-setup-grid">
       <div class="mp-setup-block">
-        <h3>Optional components</h3>
+        <h3>{isProject ? 'Project components' : 'Optional components'}</h3>
         <dl class="mp-fields" data-optional-components>
           {Object.entries(parts).map(([key, title]) => <div><dt>{title}</dt><dd>{starter.includes[key] ? 'Included' : 'Not included'}</dd></div>)}
         </dl>
       </div>
       <div class="mp-setup-block">
         <h3>Your configuration</h3>
-        <details class="mp-configuration-values">
+        {isProject ? <p>Review the model and its local adaptations in MODEL.md. Run the included checks before changing the project.</p> : <details class="mp-configuration-values">
           <summary>View {starter.valuesKeys.length} configuration values</summary>
           <ul>{starter.valuesKeys.map(key => <li>{words(key)} <code>({key})</code></li>)}</ul>
-        </details>
+        </details>}
       </div>
     </div>
     <div class="mp-source-notes">
       <div>
         <h3>Versions and licences</h3>
-        <p>Base Registry Engine {catalogue.source.breg.version}. Code is licensed under Apache 2.0.</p>
+        <p>Base Registry Engine {starter.source.breg.version}. Code is licensed under Apache 2.0.</p>
         <p>Licence and notice files are included in each archive.</p>
       </div>
       <div id="publicschema-attribution">
         <h3>Built with PublicSchema</h3>
-        <p>This starter uses content from PublicSchema {catalogue.source.publicschema.version}, licensed under CC BY 4.0. Catalogue references: {starter.catalogueRows.join(', ')}. The archive includes the source attribution and licence notices.</p>
-        <p>Revision: <code>{catalogue.source.publicschema.revision}</code></p>
+        <p>This starter uses content from PublicSchema {starter.source.publicschema.version}, licensed under CC BY 4.0. Catalogue references: {starter.catalogueRows.join(', ')}. The archive includes the source attribution and licence notices.</p>
+        <p>Revision: <code>{starter.source.publicschema.revision}</code></p>
+        {isProject && <details class="mp-checksum">
+          <summary>PublicSchema selection checksum</summary>
+          <p>SHA-256 of model/selection.yaml</p>
+          <code>{starter.source.publicschema.selectionSha256}</code>
+        </details>}
         <p><a href="https://publicschema.org/" target="_blank" rel="noopener noreferrer">Explore PublicSchema ↗</a></p>
-        <p><a href={`${catalogue.source.publicschema.repository}/tree/${catalogue.source.publicschema.revision}`} target="_blank" rel="noopener noreferrer">View the pinned PublicSchema source ↗</a></p>
+        <p><a href={`${starter.source.publicschema.repository}/tree/${starter.source.publicschema.revision}`} target="_blank" rel="noopener noreferrer">View the pinned PublicSchema source ↗</a></p>
       </div>
       <details class="mp-source-references">
         <summary>View {starter.sourceUrls.length} public register {starter.sourceUrls.length === 1 ? 'reference' : 'references'}</summary>

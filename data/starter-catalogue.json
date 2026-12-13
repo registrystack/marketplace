@@ -1,18 +1,7 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "source": {
-    "catalogueVersion": 1,
-    "breg": {
-      "repository": "https://github.com/registrystack/registry-stack.git",
-      "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-      "version": "0.44.0"
-    },
-    "publicschema": {
-      "repository": "https://github.com/PublicSchema/publicschema.org",
-      "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
-      "version": "0.3.0",
-      "license": "CC-BY-4.0"
-    }
+    "catalogueVersion": 1
   },
   "starters": [
     {
@@ -264,6 +253,21 @@
         "path": "content/downloads/animal-health-status-starter.zip",
         "sha256": "8887a38a679cc03f63921357b7b47477a22e224246a3630a4bf12d95e01a6692",
         "bytes": 90204
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -599,6 +603,21 @@
         "path": "content/downloads/companion-animals-starter.zip",
         "sha256": "e021aad7c784bbbbdec087a57ee6e4e8c6ae5f5e2e5d5a8252343716b2760c24",
         "bytes": 115108
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -1036,6 +1055,21 @@
         "path": "content/downloads/emas-register-starter.zip",
         "sha256": "4eda3394ca360475c63fbc96e5b1dcd6833ee4b41a37c522239b93bdd2383458",
         "bytes": 80594
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -1214,6 +1248,21 @@
         "path": "content/downloads/identity-documents-starter.zip",
         "sha256": "ab5132d254ec76a455a2ced116745d9bd593925815895a1365b219f1026f8801",
         "bytes": 53552
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -1630,6 +1679,21 @@
         "path": "content/downloads/supplier-prequalification-starter.zip",
         "sha256": "891d4ce0db43231fd97153a5c6e408d6c21e282f800168742e5a584c326e0460",
         "bytes": 117963
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -1829,6 +1893,21 @@
         "path": "content/downloads/taxpayer-registration-starter.zip",
         "sha256": "469327bae2de12c29602bbc1c0888fc58648049c2c4410061add17b94dd285fe",
         "bytes": 45692
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -2385,6 +2464,21 @@
         "path": "content/downloads/rented-housing-registration-starter.zip",
         "sha256": "c7f6dcaaaab5595b54e7c47072d3355f6f2bc8dcb1d731290d309ea80741e66f",
         "bytes": 92452
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -2585,12 +2679,27 @@
         "path": "content/downloads/statutory-organization-listings-starter.zip",
         "sha256": "907ced93a2f2737574e34f261985d80c0578a3c562e92600fc91c9b86969e7e1",
         "bytes": 46581
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "animal-breeding-organisations",
       "title": "Approved animal-breeding organizations",
-      "task": "Record a breeding organization and an externally approved breeding programme scope.",
+      "task": "A registrar records an organization and an externally approved breeding programme scope. The external authority owns the approval decision. This project records supplied facts and does not decide whether an approval was lawful or remains legally effective.",
       "summary": "Record a breeding organization and an externally approved breeding programme scope.",
       "catalogueRows": [
         "R120"
@@ -2601,7 +2710,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -2781,19 +2890,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "6752621f638b599637339fb524708b160ad94eed48f259a113d9a368c1251b30"
+        }
+      },
       "download": {
         "path": "content/downloads/animal-breeding-organisations-starter.zip",
-        "sha256": "dd86fda1edbe9ea8836dca1a2d8f3fa36983cea473a3abebb9aecf8317721b6b",
-        "bytes": 49288
+        "sha256": "7f1790ad8b580742a2ae65a79fbb7c495f1ab8328de165e015ddd72764b6e387",
+        "bytes": 83260
       }
     },
     {
@@ -2996,6 +3113,21 @@
         "path": "content/downloads/driver-licensing-starter.zip",
         "sha256": "65bb4b40f50564582832b401d33b0af4f1fda0f1cbd9d8be59c500bdde74cb64",
         "bytes": 58622
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -3280,6 +3412,21 @@
         "path": "content/downloads/contact-preferences-starter.zip",
         "sha256": "c338db43a89639393a6854fe6076e7e5ed687ba7dce7e460da557d47b02a507f",
         "bytes": 77735
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -3484,6 +3631,21 @@
         "path": "content/downloads/energy-provider-registrations-starter.zip",
         "sha256": "9852f1711dac86af259fa6cbf6ff47730c12f4f5992d72023ee70c6971c4bcd4",
         "bytes": 47774
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -3688,6 +3850,21 @@
         "path": "content/downloads/learner-records-starter.zip",
         "sha256": "695e6e1c7cc4a0ac7ccf2e8bd844111558290e9b7977faf0b49fbd8ed17c69c7",
         "bytes": 89384
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -3940,6 +4117,21 @@
         "path": "content/downloads/medical-device-actors-certificates-starter.zip",
         "sha256": "3bbeb9ad92bf9b33b8d007198cc679544ec3e15ca5337867d37a4305a7f90048",
         "bytes": 68109
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -4109,6 +4301,21 @@
         "path": "content/downloads/public-funding-state-aid-starter.zip",
         "sha256": "19c3702d93a8432a900042c47e5636c2d93bc24113f77668711e86885e83f047",
         "bytes": 73718
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -4241,6 +4448,21 @@
         "path": "content/downloads/public-organizations-starter.zip",
         "sha256": "678f1c7a2cb35d0c32c90c59d9c90694517a74c14aae6ad31b294f08ebb3105f",
         "bytes": 42407
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -4389,6 +4611,21 @@
         "path": "content/downloads/aircraft-register-starter.zip",
         "sha256": "16573cf3bf8b0dcabc02e639e183492b0aa76ea2a13af95f08eed85d52028cd0",
         "bytes": 33426
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -4549,6 +4786,21 @@
         "path": "content/downloads/bank-account-register-starter.zip",
         "sha256": "a61921e9c70e5397dfec46ac013f8bb165ad9f1eee9943a2ced06190f9e57a3b",
         "bytes": 47374
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -4703,6 +4955,21 @@
         "path": "content/downloads/central-credit-register-starter.zip",
         "sha256": "c3d11bc0d90b038a22fb057dbd5c8f74a2d8641f1e210de9cb41c5d030760e83",
         "bytes": 37662
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -4863,6 +5130,21 @@
         "path": "content/downloads/clinical-trials-starter.zip",
         "sha256": "2fcdd5a988447ec7c9b46e1895c112ea46810f1e7419a8aae3d6b1b1fc96d5a8",
         "bytes": 36505
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -5005,6 +5287,21 @@
         "path": "content/downloads/cooling-towers-starter.zip",
         "sha256": "fb300f83a451c5fbd5e36eb59b7bc3eb865c9aad7a70b3204e2085b1f228af06",
         "bytes": 32492
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -5165,6 +5462,21 @@
         "path": "content/downloads/criminal-records-starter.zip",
         "sha256": "e9dada6f52834f3bf60afa2beb6de075e912687ea754fd4f2351040ff644bbec",
         "bytes": 47402
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -5355,6 +5667,21 @@
         "path": "content/downloads/diplomatic-accreditation-starter.zip",
         "sha256": "552ae69be3b22c78e2c246944319a1d9856ffbd0dece259052aca0ba0852e1fc",
         "bytes": 56560
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -5509,6 +5836,21 @@
         "path": "content/downloads/energy-performance-certificates-starter.zip",
         "sha256": "1d449f717a8085d894276840dd2bdb7a7d17192b075766d09eca2994eedfdf93",
         "bytes": 34798
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -5663,6 +6005,21 @@
         "path": "content/downloads/environmental-enforcement-starter.zip",
         "sha256": "3f49a059a19b438efa54fbbd07090526709a39cd42257f5caf8f7259b8073532",
         "bytes": 35297
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -5859,12 +6216,27 @@
         "path": "content/downloads/hunter-register-starter.zip",
         "sha256": "35c9685d725f7e4049a88bdc419cd83828aedb140f6383b7b0b47cb7a0a7f524",
         "bytes": 57006
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "immigration-sponsor-licences",
       "title": "Immigration sponsor licences",
-      "task": "Record an organization and its externally issued sponsorship licence with a recorded rating.",
+      "task": "A registrar records an organization and an externally issued sponsorship licence, then may record a later rating assertion. The external authority owns sponsor assessment and immigration decisions. This project records supplied facts and does not decide whether a licence was lawfully issued or remains legally effective.",
       "summary": "Record an organization and its externally issued sponsorship licence with a recorded rating.",
       "catalogueRows": [
         "R017"
@@ -5875,7 +6247,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -6073,19 +6445,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "aad9ac6aa5a3593f4b32b89fddc5635ef699a3dac9318f7da62835fa74592eae"
+        }
+      },
       "download": {
         "path": "content/downloads/immigration-sponsor-licences-starter.zip",
-        "sha256": "d10b9b44b332ad1255480b5d148fedd7dc9730b886db0dea29e20a9a8caaadb7",
-        "bytes": 56628
+        "sha256": "7c9b0a24e3246d9ad2e4239ca0893561c288623b3a45ac7616db6bdd6b0873d6",
+        "bytes": 89106
       }
     },
     {
@@ -6252,6 +6632,21 @@
         "path": "content/downloads/medicine-shortages-starter.zip",
         "sha256": "5d8548856c28dccc9ff976b14199caf33f9c62dcb5ca0c239e9531f91b81f5d3",
         "bytes": 84305
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -6268,7 +6663,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -6405,19 +6800,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "eeef3b07b41ac9bc0b6859266464e0e33e7a9ed7ec38e16af11dce60be6eb6c9"
+        }
+      },
       "download": {
         "path": "content/downloads/mining-cadastre-starter.zip",
-        "sha256": "4771af9e5c6bae498fa6e1bc410a736a70e7d52ef7a4b5370136b2291142fbca",
-        "bytes": 42397
+        "sha256": "44464cbc3ce86408008c76a25812e977826d5a781a67bd4d558be49c7838ddd5",
+        "bytes": 67675
       }
     },
     {
@@ -6566,6 +6969,21 @@
         "path": "content/downloads/property-valuations-starter.zip",
         "sha256": "11258d88d499720a6b3a45bb87fe2c0bfaf05d1c965f210f69d511b6f01c3b63",
         "bytes": 33845
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -6699,6 +7117,21 @@
         "path": "content/downloads/public-transport-stops-starter.zip",
         "sha256": "84026682bb04432a2a883459ab4904d228f114bac25e8af8b25ce1311580a38f",
         "bytes": 67113
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -6890,6 +7323,21 @@
         "path": "content/downloads/representation-mandates-starter.zip",
         "sha256": "130934fd34d0787d07f0929279fb6530f6819fe1f0ed6a4c368482f020d0d6ad",
         "bytes": 101366
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -7050,12 +7498,27 @@
         "path": "content/downloads/tax-regime-catalogue-starter.zip",
         "sha256": "163ce757c1684ff3a083f48f6f50d2f9a92d72cf05cf8047cff0912bf5917cb3",
         "bytes": 35124
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "trusted-lists",
       "title": "Qualified trust-service providers (trusted list)",
-      "task": "Record a provider, one trust service and the external authorization recorded for that service.",
+      "task": "A registrar records a provider organization, one trust service and an external authorization covering that service. This is a governed registry of supplied facts. It is not a signed ETSI trusted list and does not make a technical trust decision.",
       "summary": "Record a provider, one trust service and the external authorization recorded for that service.",
       "catalogueRows": [
         "R264"
@@ -7066,7 +7529,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -7306,25 +7769,33 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "313bb06c7ddf69c81e339b9841da3157eff409e92afb665cf2517a432fbaf79c"
+        }
+      },
       "download": {
         "path": "content/downloads/trusted-lists-starter.zip",
-        "sha256": "b61c47de83ec1bf8aeb8d1e4078d849b8eca42d32172f7882cd41b10ae405ffd",
-        "bytes": 55026
+        "sha256": "7cb17cf0737510f639dcbb31fb7354c68114c36cd1ffe0df694317f89f71881d",
+        "bytes": 81039
       }
     },
     {
       "id": "professional-licensing",
       "title": "Professional licensing",
-      "task": "Record a minimally identified person and link that person to professional licences, their initial and renewed terms, suspensions, decisions lifting individual suspensions, and revocation. The supplied example is a nursing council.",
+      "task": "This starter is a stand-alone native BReg register for decisions an institution has already made for registered nursing. It records a local person, one stable licence, issued and renewed dated terms, suspensions, decisions lifting named suspensions, and revocation. It does not decide eligibility, approve an application, or assert that a person may currently practise.",
       "summary": "A register of professional licences, their terms, suspensions and revocations, as already decided by the licensing authority.",
       "catalogueRows": [
         "R064",
@@ -7357,16 +7828,16 @@
         "https://www.gov.uk/check-a-private-security-licence"
       ],
       "counts": {
-        "recordTypes": 6,
-        "actions": 8,
-        "values": 11
+        "recordTypes": 5,
+        "actions": 6,
+        "values": 0
       },
       "includes": {
-        "staffUi": true,
-        "evidenceCompanion": true,
-        "clients": true,
-        "statistics": true,
-        "modules": true
+        "staffUi": false,
+        "evidenceCompanion": false,
+        "clients": false,
+        "statistics": false,
+        "modules": false
       },
       "recordTypes": [
         {
@@ -7680,47 +8151,6 @@
               "target": "regulatory-action"
             }
           ]
-        },
-        {
-          "id": "supporting-document-filing",
-          "label": "Supporting document filing",
-          "description": "One append-only filing that associates a retained supporting document with an existing licence.",
-          "mutationMode": "create-only",
-          "classification": "restricted",
-          "fieldCount": 4,
-          "fields": [
-            {
-              "id": "licence",
-              "type": "reference",
-              "required": true,
-              "classification": "restricted",
-              "target": "licence"
-            },
-            {
-              "id": "source-reference",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "description",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            }
-          ],
-          "references": [
-            {
-              "field": "licence",
-              "target": "licence"
-            }
-          ]
         }
       ],
       "actions": [
@@ -7730,14 +8160,9 @@
           "description": "Record the minimal local person entry used to link professional licences."
         },
         {
-          "id": "correct-person-name",
-          "label": "Correct a person's name",
-          "description": "Correct the display name on one known person record without changing its local code."
-        },
-        {
           "id": "record-issued-licence",
           "label": "Record an issued licence",
-          "description": "Record an externally approved licence and its initial term atomically."
+          "description": "Record an externally approved licence, its profession and its initial term atomically."
         },
         {
           "id": "record-licence-renewal",
@@ -7758,112 +8183,9 @@
           "id": "record-licence-revocation",
           "label": "Record a licence revocation",
           "description": "Append an externally approved revocation and close future renewal recording atomically."
-        },
-        {
-          "id": "add-supporting-document",
-          "label": "Add a supporting document",
-          "description": "File one supporting document against an existing licence without changing its recorded state."
         }
       ],
       "accessProfiles": [
-        {
-          "id": "person-recorder",
-          "requiredScopes": [
-            "registry:licence:person-record"
-          ],
-          "requiredPurposes": [
-            "licence-administration"
-          ],
-          "actions": [
-            "record-person",
-            "correct-person-name"
-          ],
-          "recordTypes": [
-            "person"
-          ]
-        },
-        {
-          "id": "issuer",
-          "requiredScopes": [
-            "registry:licence:issue"
-          ],
-          "requiredPurposes": [
-            "licence-administration"
-          ],
-          "actions": [
-            "record-issued-licence"
-          ],
-          "recordTypes": [
-            "person",
-            "licence",
-            "licence-term"
-          ]
-        },
-        {
-          "id": "renewer",
-          "requiredScopes": [
-            "registry:licence:renew"
-          ],
-          "requiredPurposes": [
-            "licence-administration"
-          ],
-          "actions": [
-            "record-licence-renewal"
-          ],
-          "recordTypes": [
-            "licence",
-            "licence-term"
-          ]
-        },
-        {
-          "id": "suspension-recorder",
-          "requiredScopes": [
-            "registry:licence:suspend"
-          ],
-          "requiredPurposes": [
-            "licence-regulation"
-          ],
-          "actions": [
-            "record-licence-suspension"
-          ],
-          "recordTypes": [
-            "licence",
-            "regulatory-action"
-          ]
-        },
-        {
-          "id": "suspension-lift-recorder",
-          "requiredScopes": [
-            "registry:licence:lift-suspension"
-          ],
-          "requiredPurposes": [
-            "licence-regulation"
-          ],
-          "actions": [
-            "record-suspension-lift"
-          ],
-          "recordTypes": [
-            "licence",
-            "regulatory-action",
-            "suspension-lift"
-          ]
-        },
-        {
-          "id": "revocation-recorder",
-          "requiredScopes": [
-            "registry:licence:revoke"
-          ],
-          "requiredPurposes": [
-            "licence-regulation"
-          ],
-          "actions": [
-            "record-licence-revocation"
-          ],
-          "recordTypes": [
-            "licence",
-            "regulatory-action"
-          ]
-        },
         {
           "id": "licensing-officer",
           "requiredScopes": [
@@ -7874,18 +8196,15 @@
           ],
           "actions": [
             "record-person",
-            "correct-person-name",
             "record-issued-licence",
-            "record-licence-renewal",
-            "add-supporting-document"
+            "record-licence-renewal"
           ],
           "recordTypes": [
             "person",
             "licence",
             "licence-term",
             "regulatory-action",
-            "suspension-lift",
-            "supporting-document-filing"
+            "suspension-lift"
           ]
         },
         {
@@ -7906,75 +8225,31 @@
             "licence",
             "licence-term",
             "regulatory-action",
-            "suspension-lift",
-            "supporting-document-filing"
-          ]
-        },
-        {
-          "id": "reader",
-          "requiredScopes": [
-            "registry:licence:read"
-          ],
-          "requiredPurposes": [
-            "licence-administration"
-          ],
-          "actions": [],
-          "recordTypes": [
-            "licence",
-            "licence-term",
-            "regulatory-action",
-            "suspension-lift"
-          ]
-        },
-        {
-          "id": "statistics-reader",
-          "requiredScopes": [
-            "registry:licence:statistics:read"
-          ],
-          "requiredPurposes": [
-            "licence-statistics"
-          ],
-          "actions": [],
-          "recordTypes": [
-            "licence",
-            "licence-term",
-            "regulatory-action"
-          ]
-        },
-        {
-          "id": "evidence-source",
-          "requiredScopes": [
-            "registry:licence:evidence-read"
-          ],
-          "requiredPurposes": [
-            "licence-evidence-verification"
-          ],
-          "actions": [],
-          "recordTypes": [
-            "licence",
-            "licence-term",
-            "regulatory-action",
             "suspension-lift"
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri",
-        "professionCode",
-        "professionLabel",
-        "professionScheme",
-        "regulatoryActionTypeScheme"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "e5147c843a3d03f751d4523342dff17fe9ac735cf9ae85e2d36f819cf90ecc32"
+        }
+      },
       "download": {
         "path": "content/downloads/professional-licensing-starter.zip",
-        "sha256": "6469bc70f9347fe8d8d50289703d4fb2870da2d40918b41c50e48d04477a9a47",
-        "bytes": 444925
+        "sha256": "327a1d6942585a7e62f310d89d091352697c169d251eee8d4c350adb3e4ce3ac",
+        "bytes": 186906
       }
     },
     {
@@ -8249,6 +8524,21 @@
         "path": "content/downloads/land-parcels-starter.zip",
         "sha256": "7f73ac4cb3bd86653b651970c00bc9994b1e8dccdf17b7ce25fe08ce72bb0e6d",
         "bytes": 104063
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -8503,6 +8793,21 @@
         "path": "content/downloads/farmer-registry-starter.zip",
         "sha256": "a991ab298863c0c59a4445dc4ccb684fb9b7ecd4cb4755748ccb44d262b4216b",
         "bytes": 90870
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -8915,6 +9220,21 @@
         "path": "content/downloads/social-insurance-contributors-starter.zip",
         "sha256": "fb6b3d91f1907460641b2817546848cbbfcd061c32155b2a67889921a04fa35f",
         "bytes": 76411
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -9113,6 +9433,21 @@
         "path": "content/downloads/beneficial-ownership-starter.zip",
         "sha256": "4706501dd2c342b40d74b341a9b9d8b5002cde29ababd9c550d1398e81302533",
         "bytes": 72720
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -9384,6 +9719,21 @@
         "path": "content/downloads/livestock-movement-starter.zip",
         "sha256": "0c2799c3fc88c883b0b7d49a7bba99975608299e1d103e89ea11e0bea8ff6d6b",
         "bytes": 58779
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -9711,6 +10061,21 @@
         "path": "content/downloads/seed-certification-starter.zip",
         "sha256": "e71c8b9b272b43f367e966146727b946a968be8fc8f85ceac5f923a9bc4e0134",
         "bytes": 70779
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -9909,12 +10274,27 @@
         "path": "content/downloads/voter-registration-starter.zip",
         "sha256": "6132268187b0d9af6daa2502274b9ca00f0d9229b014da76d128633c2612633b",
         "bytes": 58586
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "customs-trader-authorisations",
       "title": "Customs and excise trader authorizations and decisions",
-      "task": "Record trader organizations, customs and excise authorizations, and externally issued customs or excise decisions.",
+      "task": "A registrar records trader organizations, customs and excise permissions, and customs or excise decisions made elsewhere. The issuing institution owns the underlying decision. This registry records supplied facts and does not decide whether an authorization or decision was lawful, final, or currently effective.",
       "summary": "Record trader organizations, customs and excise authorizations, and external customs or excise decisions.",
       "catalogueRows": [
         "R037",
@@ -9930,7 +10310,7 @@
       "counts": {
         "recordTypes": 4,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -10292,19 +10672,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "ad83c8e4585d0ae51c0ade6fe739f3875e1ce0aee8e25523c4945fcad19f3d8d"
+        }
+      },
       "download": {
         "path": "content/downloads/customs-trader-authorisations-starter.zip",
-        "sha256": "eda2d9759f865138927fb5efdc4e2fe6cb00ab9bc5ba119d5520bb20c7c3c320",
-        "bytes": 77257
+        "sha256": "765463b6e9bb5c1a4497672247ef560c0ec75d1eb64547f30ef318a58c4f30ef",
+        "bytes": 108116
       }
     },
     {
@@ -10659,6 +11047,21 @@
         "path": "content/downloads/immigration-status-starter.zip",
         "sha256": "1d7b566dcd1f5b6cc955dfdf974dbd7c692020043d501c83404413b82c478b22",
         "bytes": 80717
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -10834,6 +11237,21 @@
         "path": "content/downloads/alerts-watchlist-starter.zip",
         "sha256": "c931831bf15bae6c5bf4f5d862e828b29547eb28f09a289fdc12f4f4c5ea7c29",
         "bytes": 47932
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -11089,12 +11507,27 @@
         "path": "content/downloads/population-register-starter.zip",
         "sha256": "a8829e218cc1a8f898fb1a3563d82c6d64b39359dfcb186748a111d019d3256d",
         "bytes": 49906
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "pharmaceutical-operator-licensing",
       "title": "Pharmaceutical establishment and operator licensing",
-      "task": "Record an organization, a pharmaceutical establishment and an externally issued operating authorization.",
+      "task": "A registrar records an organization, a pharmaceutical establishment and an operating authorization issued elsewhere. The issuing institution owns the licensing decision. This registry records supplied facts and does not decide whether an applicant qualifies.",
       "summary": "Record an organization, a pharmaceutical establishment and an externally issued operating authorization.",
       "catalogueRows": [
         "R078",
@@ -11107,7 +11540,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -11353,19 +11786,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "1931e5772a97928fc887ff0885dacf44378815c9775a220f076f2be524ee5617"
+        }
+      },
       "download": {
         "path": "content/downloads/pharmaceutical-operator-licensing-starter.zip",
-        "sha256": "b7a3953a306c451616e304da406a4431e6a4eb199529c1904dfca48036c0de7c",
-        "bytes": 56710
+        "sha256": "90888ca9a4fd016f523ee008aaf3aee9a65a5e29077d3e2199fdfc8bfda1c285",
+        "bytes": 83550
       }
     },
     {
@@ -11625,6 +12066,21 @@
         "path": "content/downloads/food-business-establishments-starter.zip",
         "sha256": "2ab73441c140d1c12bb01ef45cf3ce8adc3773d3300b66a857d413cf4fb737d9",
         "bytes": 54386
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -11896,6 +12352,21 @@
         "path": "content/downloads/insolvency-and-inhibitions-starter.zip",
         "sha256": "b7d1f77a6d1776049c0de8f1e8fd6837934986680b24d8971d05d69842959247",
         "bytes": 79149
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -12050,6 +12521,21 @@
         "path": "content/downloads/aviation-obstacles-starter.zip",
         "sha256": "0e7f5e6b1d6965314ac3d6fbda89397264f083a9f08770f0395877368eea8fa3",
         "bytes": 34683
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -12210,6 +12696,21 @@
         "path": "content/downloads/guarantees-of-origin-starter.zip",
         "sha256": "91dd26ed7dd9d84bf76bd000d98c281fd52107cb6dcff919342f6986d72560ed",
         "bytes": 35289
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -12358,6 +12859,21 @@
         "path": "content/downloads/reservoirs-starter.zip",
         "sha256": "4c1facbc9b97a7c50edf941e7cd73285a53cd9cf15286e35b1de5c5944c3cc7a",
         "bytes": 33921
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -12518,13 +13034,28 @@
         "path": "content/downloads/ship-register-starter.zip",
         "sha256": "c79c1a77ebce6db17b696298aa96c423caa94fc3186820fe5e0ced090696ca73",
         "bytes": 35434
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "trade-authorizations",
       "title": "Business activity and trade authorizations",
-      "task": "Record an externally issued business activity authorization held by an organization.",
-      "summary": "Record an externally issued business activity authorization held by an organization.",
+      "task": "A registrar records an organization and a permission issued elsewhere for that organization to perform a stated trade activity. The issuing institution owns the application decision. This project records supplied facts and does not decide whether the authorization was lawfully issued or remains legally valid.",
+      "summary": "Record an organization and a permission issued elsewhere for that organization to perform a stated trade activity.",
       "catalogueRows": [
         "R030"
       ],
@@ -12534,7 +13065,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -12553,10 +13084,10 @@
           "fieldCount": 5,
           "fields": [
             {
-              "id": "record-code",
+              "id": "organization-code",
               "type": "string",
               "required": true,
-              "classification": "restricted"
+              "classification": "internal"
             },
             {
               "id": "name",
@@ -12588,38 +13119,44 @@
         {
           "id": "trade-authorization",
           "label": "Trade authorization",
-          "description": "A recorded permission for the holder to perform the stated trade activity.",
+          "description": "A recorded permission issued elsewhere to one organization for a stated trade activity.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
           "fields": [
             {
-              "id": "record-code",
+              "id": "authorization-number",
               "type": "string",
               "required": true,
-              "classification": "restricted"
+              "classification": "internal"
             },
             {
-              "id": "holder",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "organization"
             },
             {
-              "id": "authority",
+              "id": "registration-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "activity",
+              "id": "registration-jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "conditions",
+              "id": "authorized-activity",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "authorization-conditions",
               "type": "text",
               "required": true,
               "classification": "restricted"
@@ -12641,17 +13178,11 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "holder",
+              "field": "registered-subject",
               "target": "organization"
             }
           ]
@@ -12661,12 +13192,12 @@
         {
           "id": "record-organization",
           "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "description": "Record supplied organization facts without deciding an application."
         },
         {
           "id": "record-trade-authorization",
           "label": "Record trade authorization",
-          "description": "Record externally supplied trade authorization facts without deciding the external process."
+          "description": "Record supplied facts about a permission issued elsewhere. This Action does not adjudicate an application or calculate current legal validity."
         }
       ],
       "accessProfiles": [
@@ -12702,19 +13233,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "19f6894a6cddce1caa31a22f6f55f7a6ec7fe5d2142d168e7fdb202051b41396"
+        }
+      },
       "download": {
         "path": "content/downloads/trade-authorizations-starter.zip",
-        "sha256": "530ed805995ddcb1acd0b4b83fe035da5b52e217c4c0f4afd418c31c1b21aacf",
-        "bytes": 45623
+        "sha256": "5bab9c15ef0d1afc3186e2a72da5ff79d32f244f834a4f96525a21120043a49b",
+        "bytes": 85012
       }
     },
     {
@@ -12881,6 +13420,21 @@
         "path": "content/downloads/water-bodies-and-monitoring-sites-starter.zip",
         "sha256": "94dde931ae09fb8c3883d2a340de71c9618d11b3d3f44ebd3dc8cb89349ed165",
         "bytes": 104754
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -13246,6 +13800,21 @@
         "path": "content/downloads/health-facilities-starter.zip",
         "sha256": "7ca8ea12daaa23e7434b63b87004ab15e36bcfb06068292c0b79565d33d893c4",
         "bytes": 189912
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -13532,6 +14101,21 @@
         "path": "content/downloads/education-institutions-starter.zip",
         "sha256": "e7cf7579454d4e51b88c575307d3175b2d4fcb781572f63664c5bb30b0f58d72",
         "bytes": 95000
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -13815,6 +14399,21 @@
         "path": "content/downloads/collateral-interests-starter.zip",
         "sha256": "9935cc1cb754adf9383c7d5adf8c087cbcc975dd50fc6879e3ad7f7b37582c31",
         "bytes": 84963
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -13975,13 +14574,28 @@
         "path": "content/downloads/vehicle-titles-starter.zip",
         "sha256": "7d2d697fc21cd13e5c85fbf2b13c1a55f02fb3deeee4d7dca805ababffcc822b",
         "bytes": 34772
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "premises-licences",
       "title": "Premises and local business licensing",
-      "task": "Record an operator, a premises reference and an externally issued activity licence for that premises.",
-      "summary": "Record an operator, a premises reference and an externally issued activity licence for that premises.",
+      "task": "A registrar records the operator, premises and permission issued for an activity at that premises. The issuer supplies the authority, jurisdiction, term, reported status and source reference. The issuing institution owns the application decision. The holder must be the recorded operator of the premises. Use this project only where that rule applies.",
+      "summary": "Record one operator, one local premises reference, and a permission issued elsewhere for an activity at that premises.",
       "catalogueRows": [
         "R182",
         "R183",
@@ -14007,7 +14621,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -14023,24 +14637,18 @@
           "description": "One named organization supplied by the registry operator.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 5,
+          "fieldCount": 4,
           "fields": [
             {
-              "id": "record-code",
+              "id": "organization-code",
               "type": "string",
               "required": true,
-              "classification": "restricted"
+              "classification": "internal"
             },
             {
               "id": "name",
               "type": "string",
               "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "formation-date",
-              "type": "date",
-              "required": false,
               "classification": "restricted"
             },
             {
@@ -14061,16 +14669,16 @@
         {
           "id": "premises",
           "label": "Premises",
-          "description": "A local operational premises pointer linked to an operator.",
+          "description": "A local pointer to the operational place covered by a permission. It may be a site, unit, stall, or building.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 6,
           "fields": [
             {
-              "id": "record-code",
+              "id": "premises-code",
               "type": "string",
               "required": true,
-              "classification": "restricted"
+              "classification": "internal"
             },
             {
               "id": "operator",
@@ -14114,38 +14722,51 @@
         {
           "id": "premises-licence",
           "label": "Premises licence",
-          "description": "A recorded permission held by the operator for activity at the premises.",
+          "description": "A recorded permission issued elsewhere to one operator for an activity at one premises.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 11,
+          "fieldCount": 13,
           "fields": [
             {
-              "id": "record-code",
+              "id": "licence-number",
               "type": "string",
               "required": true,
-              "classification": "restricted"
+              "classification": "internal"
             },
             {
-              "id": "holder",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "organization"
             },
             {
-              "id": "authority",
+              "id": "registration-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "activity",
+              "id": "registration-jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "conditions",
+              "id": "authorized-object",
+              "type": "reference",
+              "required": true,
+              "classification": "restricted",
+              "target": "premises"
+            },
+            {
+              "id": "authorized-activity",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "authorization-conditions",
               "type": "text",
               "required": true,
               "classification": "restricted"
@@ -14163,15 +14784,20 @@
               "classification": "restricted"
             },
             {
-              "id": "premises",
-              "type": "reference",
-              "required": true,
-              "classification": "restricted",
-              "target": "premises"
-            },
-            {
               "id": "licence-category",
               "type": "vocabulary-code",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "source-status",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "status-as-of",
+              "type": "date",
               "required": true,
               "classification": "restricted"
             },
@@ -14180,21 +14806,15 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "holder",
+              "field": "registered-subject",
               "target": "organization"
             },
             {
-              "field": "premises",
+              "field": "authorized-object",
               "target": "premises"
             }
           ]
@@ -14204,17 +14824,17 @@
         {
           "id": "record-organization",
           "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "description": "Record supplied organization facts without deciding an application."
         },
         {
           "id": "record-premises",
           "label": "Record premises",
-          "description": "Record externally supplied premises facts without deciding the external process."
+          "description": "Record supplied local premises facts without deciding an application."
         },
         {
           "id": "record-premises-licence",
           "label": "Record premises licence",
-          "description": "Record externally supplied premises licence facts without deciding the external process."
+          "description": "Record supplied facts about a permission issued elsewhere. This Action does not adjudicate an application or calculate current legal validity."
         }
       ],
       "accessProfiles": [
@@ -14253,19 +14873,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "b7982d104da6d277f0b00c6cab9021869f8a54797dd01842196658c27f89ad7d"
+        }
+      },
       "download": {
         "path": "content/downloads/premises-licences-starter.zip",
-        "sha256": "f6eb08bb2ca5ebb91d005dedc49fef45483ba39fad2938406767e505e2ea2ada",
-        "bytes": 55100
+        "sha256": "e617fb0d9d9a42eabb24ef741f1f5827ce09b68da432001b231f82deb93413c3",
+        "bytes": 94700
       }
     },
     {
@@ -14420,6 +15048,21 @@
         "path": "content/downloads/land-environmental-designations-starter.zip",
         "sha256": "c9f5490b4398230a75c97bc1518e01711f08a0f4585b80c7c61b3def4c66e01a",
         "bytes": 34249
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -14684,6 +15327,21 @@
         "path": "content/downloads/industrial-property-rights-starter.zip",
         "sha256": "e305bb2993229a3876331def89cba347e7f422407e185b314e4d68f02f111112",
         "bytes": 59192
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -14854,6 +15512,21 @@
         "path": "content/downloads/public-disclosure-filings-starter.zip",
         "sha256": "1c54f92f15d40594d41167bb3a8d7b664316a0c42b72c90a1924d983750d84f0",
         "bytes": 72883
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -15193,6 +15866,21 @@
         "path": "content/downloads/planning-register-starter.zip",
         "sha256": "99d7da5b97aa66652fb8774842c55934e0b00bab915ce7b065b82262171f48af",
         "bytes": 71269
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -15346,12 +16034,27 @@
         "path": "content/downloads/registered-legal-instruments-starter.zip",
         "sha256": "9fb890bae4a9132bb6dcef4884d68543d469d4a284dad21ce0f013655f286f51",
         "bytes": 35042
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "road-transport-licensing",
       "title": "Road transport operator, taxi and private-hire licensing",
-      "task": "Record a transport operator and its externally issued operating authorization.",
+      "task": "A registrar records a transport operator and an operating authorization issued elsewhere. The issuing institution owns the licensing decision. This project records supplied facts and does not decide whether the authorization was lawfully issued or remains legally effective.",
       "summary": "Record a transport operator and its externally issued operating authorization.",
       "catalogueRows": [
         "R169",
@@ -15366,7 +16069,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -15546,26 +16249,34 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "137872fbce862e12c8d65e03cb66f812346f75c470687dec29cc063f668a5cc9"
+        }
+      },
       "download": {
         "path": "content/downloads/road-transport-licensing-starter.zip",
-        "sha256": "daef061ac00625e3528c5d5f51b1cce09bc9eb88fae172b82f3416a8a4092528",
-        "bytes": 48948
+        "sha256": "935e6c1db91180df9a795b1c72b8a746ed161454950dd79b216875a99d173bc1",
+        "bytes": 82118
       }
     },
     {
       "id": "address-building-register",
       "title": "Addresses, buildings and dwellings",
-      "task": "Record an identified building or dwelling unit, its parent building and address references, use, position, and dated source status.",
-      "summary": "Record an identified building or dwelling unit, its parent building and address references, use, position, and dated source status.",
+      "task": "An authorised register office records a building unit's identifier, position, one use code and dated source status. BReg stores the building and address references as supplied. The source supplies the dates and status.",
+      "summary": "Record a building unit's external building and address references, use, position, and dated source status.",
       "catalogueRows": [
         "R097",
         "R098",
@@ -15577,7 +16288,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 1,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -15590,7 +16301,7 @@
         {
           "id": "building-unit",
           "label": "Building unit",
-          "description": "Record an identified building or dwelling unit, its parent building and address references, use, position, and dated source status.",
+          "description": "An identified building or dwelling unit with external references and dated source status.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 9,
@@ -15690,19 +16401,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "503b7cbc2a9b5cdbe75fe4d989510808f08e548730d794ceed20a4b60c0437bd"
+        }
+      },
       "download": {
         "path": "content/downloads/address-building-register-starter.zip",
-        "sha256": "69cb8abdbbe6a5d7a72c1b4c5eb360ac1c037ebba7b4d69e7315e664b9611708",
-        "bytes": 33794
+        "sha256": "bc44b81904cecef3c6bb561c7edcace657025e12e413b3861ac802652b161bbd",
+        "bytes": 68869
       }
     },
     {
@@ -15988,6 +16707,21 @@
         "path": "content/downloads/donation-preferences-directives-starter.zip",
         "sha256": "5ad2cd3bd86cb7d663fe6945a92b94dacd5af0bfa8ecdc1563ceb4a2736e591d",
         "bytes": 91667
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -16297,12 +17031,27 @@
         "path": "content/downloads/qualification-specifications-starter.zip",
         "sha256": "d12c62389ba95208324eaa2e984dcfa3a5cbbd8998863e4bd05786aa00bf28c4",
         "bytes": 87100
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "spectrum-assignments",
       "title": "Spectrum, broadcasting and numbering assignments",
-      "task": "This starter records an issued spectrum authorization with one bounded technical frequency assignment, and separately records an externally issued national numbering-block assignment. Neither Action makes the authority's underlying allocation decision.",
+      "task": "A registrar records one issued spectrum authorization with a bounded technical frequency assignment and, separately, one externally issued national numbering block assignment. Neither Action makes the underlying allocation decision.",
       "summary": "Records issued spectrum authorizations and separate national numbering-block assignments.",
       "catalogueRows": [
         "R261",
@@ -16317,7 +17066,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -16552,19 +17301,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "47d448e0027f8d1cc9d1560b87c62f6dc55f50cbb04a73f543890e0b583d0375"
+        }
+      },
       "download": {
         "path": "content/downloads/spectrum-assignments-starter.zip",
-        "sha256": "b38d5501ad6f4f8555dc6cf74e8dbbbb72d7d5040ba42c5069e93797890ad7dc",
-        "bytes": 58211
+        "sha256": "776e97e58d35b9482a0ae0c7daf51ef0acfc804b4d55a009c0f61c1b86c1ee45",
+        "bytes": 89314
       }
     },
     {
@@ -16727,6 +17484,21 @@
         "path": "content/downloads/administrative-metadata-catalogue-starter.zip",
         "sha256": "e4da3eb97fbca524092680909f81c292479ff6933a81ee86abb49f049477e205",
         "bytes": 38257
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -16901,6 +17673,21 @@
         "path": "content/downloads/geographic-reference-starter.zip",
         "sha256": "6251b19b93c87148d654dc43ba7b4bd201b244a7776db5aad856bc18303899e4",
         "bytes": 67959
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -17082,6 +17869,21 @@
         "path": "content/downloads/plant-protection-products-starter.zip",
         "sha256": "56eeaa16fcf13c9c3aa68876e816f0818a3652d75332fa97f3e9eadb2f37d46c",
         "bytes": 83935
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -17291,6 +18093,21 @@
         "path": "content/downloads/firearms-possessors-starter.zip",
         "sha256": "29ec25d82139928aaea6eefb88db0365065c0ec7f43bd58709036de4e928fb52",
         "bytes": 46444
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -17488,6 +18305,21 @@
         "path": "content/downloads/statistical-business-register-starter.zip",
         "sha256": "6d263adb5d61eb6688d1f9bb54cdee0e99a3d8692236be6412eeb468b639fe6b",
         "bytes": 43762
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -17631,6 +18463,21 @@
         "path": "content/downloads/social-registry-starter.zip",
         "sha256": "b019128256277bc2ad7ad8be4af99995933bacb22ede327e1db002cecc6fa149",
         "bytes": 34435
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -17901,6 +18748,21 @@
         "path": "content/downloads/business-register-starter.zip",
         "sha256": "8f3646d755d04517d6d7cd51d9d56950f5cb30fa34632e8dfed6d5f9c29d8ad6",
         "bytes": 133956
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -18346,6 +19208,21 @@
         "path": "content/downloads/radiation-protection-starter.zip",
         "sha256": "3daadc888b5f812a7513aba44d2bdb8f0ad40c46735a71160c2cfa74c4419ecf",
         "bytes": 70908
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -18494,12 +19371,27 @@
         "path": "content/downloads/railway-registers-starter.zip",
         "sha256": "b69bac5cbc7de6ccbda8f29ebba284a562103f9a0d13185516c6371754ba74b5",
         "bytes": 33118
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
       "id": "aquaculture-register",
       "title": "Aquaculture establishments and licences",
-      "task": "Record an aquaculture operator, a production-site reference and its externally issued site authorization.",
+      "task": "A registrar records an aquaculture operator, one production site and an external authorization covering that site. The issuing institution owns the licensing decision. This project records supplied facts and does not decide whether an operator qualifies.",
       "summary": "Record an aquaculture operator, a production-site reference and its externally issued site authorization.",
       "catalogueRows": [
         "R121",
@@ -18512,7 +19404,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -18758,19 +19650,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "998342af0ae3c36d8eee42248fd115ee350980757af2e683347f0eaaaf1f726f"
+        }
+      },
       "download": {
         "path": "content/downloads/aquaculture-register-starter.zip",
-        "sha256": "720483d8101e454d20f80815ee729e1dcfca897c821b10722d398aa784ba2d3e",
-        "bytes": 56550
+        "sha256": "aabfd7077a70060ab0edf8da84c86ec63704ef395e4c8e0182b35dd83f9e0698",
+        "bytes": 84851
       }
     },
     {
@@ -19073,6 +19973,21 @@
         "path": "content/downloads/forestry-register-starter.zip",
         "sha256": "5a6413a70e3e994f002947a103b1728ffdaf581a43741e7d12501737399416f4",
         "bytes": 74671
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -19588,6 +20503,21 @@
         "path": "content/downloads/financial-services-register-starter.zip",
         "sha256": "484e2446c46ad428f216869f623647c4f983d4e4d77b1ccfc7f12009b36e4acf",
         "bytes": 89583
+      },
+      "format": "template",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0"
+        }
       }
     },
     {
@@ -19610,7 +20540,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -19747,19 +20677,27 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
+      "valuesKeys": [],
+      "format": "project",
+      "source": {
+        "catalogueVersion": 1,
+        "breg": {
+          "repository": "https://github.com/registrystack/registry-stack.git",
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
+        },
+        "publicschema": {
+          "repository": "https://github.com/PublicSchema/publicschema.org",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
+          "version": "0.3.0",
+          "license": "CC-BY-4.0",
+          "selectionSha256": "2da5723a6416030cd44a6d8d344763557e286895fc54ab6c46f9ddbb351084a1"
+        }
+      },
       "download": {
         "path": "content/downloads/food-feed-authorisations-starter.zip",
-        "sha256": "64b6eb24664333597eebdb036786802d7e5d24608013f4ccf48239b716093466",
-        "bytes": 44364
+        "sha256": "1d82b4fcfeb04a0af168fa6cc31c84d562c2c7aa903f8ae8b33777e30bd2d2a2",
+        "bytes": 70514
       }
     },
     {
@@ -20096,24 +21034,14 @@
         "path": "content/downloads/environmental-permits-starter.zip",
         "sha256": "34b75df527be4b4acd898feda0596bf696f82c29c5c376884ad09efe9d0e6c7a",
         "bytes": 120121
-      }
-    }
-  ],
-  "marketplaceImport": {
-    "activeMetadata": "Pinned Registry Studio 0.44.0 catalogue rows matching the packaged downloads.",
-    "assetPin": {
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
-      "starterCount": 84
-    },
-    "websiteComparison": {
-      "publicWebsiteRevision": "81025a4347cacdf4ac3030e807a32b7d630c1f44",
-      "metadataSource": {
+      },
+      "format": "template",
+      "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "9ba83cad7356b8734372744db2ad9a0180c37221",
-          "version": "0.42.0-dev"
+          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
+          "version": "0.44.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -20121,47 +21049,15 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
-      },
-      "sameStarterIds": true,
-      "differingStarterIds": [
-        "animal-health-status",
-        "identity-documents",
-        "supplier-prequalification",
-        "rented-housing-registration",
-        "driver-licensing",
-        "contact-preferences",
-        "learner-records",
-        "medical-device-actors-certificates",
-        "diplomatic-accreditation",
-        "hunter-register",
-        "representation-mandates",
-        "professional-licensing",
-        "land-parcels",
-        "farmer-registry",
-        "social-insurance-contributors",
-        "livestock-movement",
-        "seed-certification",
-        "voter-registration",
-        "customs-trader-authorisations",
-        "immigration-status",
-        "insolvency-and-inhibitions",
-        "health-facilities",
-        "education-institutions",
-        "collateral-interests",
-        "industrial-property-rights",
-        "planning-register",
-        "donation-preferences-directives",
-        "qualification-specifications",
-        "spectrum-assignments",
-        "geographic-reference",
-        "plant-protection-products",
-        "business-register",
-        "radiation-protection",
-        "forestry-register",
-        "financial-services-register",
-        "environmental-permits"
-      ],
-      "note": "The public website snapshot used BReg 0.42.0-dev. Active marketplace metadata and downloads use the pinned 0.44.0 Studio catalogue; only family membership and ordering come from the website solution areas."
+      }
     }
+  ],
+  "marketplaceImport": {
+    "templateAssetPin": {
+      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
+      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "starterCount": 84
+    },
+    "projectCatalogueSha256": "b3d96c676907092737cea29eb6695e32749fe976d3ab4b431360dda1ea69bbbf"
   }
 }

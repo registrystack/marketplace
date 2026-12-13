@@ -16,18 +16,18 @@ The default and pull-request builds load no analytics, shared consent bridge, or
 
 ## Catalogue and pages
 
-- 84 registry starters from the pinned Studio export, with archive-matched Base Registry Engine 0.44.0 metadata.
+- 84 registry starters. Fourteen are native Base Registry Engine 0.58.0 projects. The other 70 are templates from the pinned Studio 0.44.0 catalogue. Each starter records its own product and PublicSchema revisions.
 - Three integration and Evidence source packs, plus one paid service kit marked coming soon.
 - Seven solution collections, covering every starter exactly once and linking to the main website's solution narratives.
 - Static Astro pages generated from checked JSON data, including records, fields, permitted Actions, access profiles, included components, configuration values, references, and attribution.
 - Category icons and subtle colours remain consistent across task choices, catalogue cards, and detail pages.
 - PublicSchema badges appear only on starters with recorded PublicSchema provenance and link to their version, source, licence, and catalogue references.
-- Studio links explain the supported local catalogue workflow and compatibility limits. They do not claim browser launch or remote import.
+- Native projects include registry.yaml and run directly using the instructions in README.md. Template pages explain the local Studio catalogue workflow and compatibility limits.
 - Community contributions prepare a public GitHub issue draft for the contributor to review and submit. The site sends no issue automatically.
 
 Edit Astro routes and components under src/, shared presentation rules in src/styles.css, and supplementary pack descriptions in data/packs.json. The imported starter model is data/starter-catalogue.json; collection membership is data/collections.json.
 
-The source website used older 0.42.0-dev metadata. The imported catalogue records the 36 differing starter IDs and uses the newer archive-matched rows. Solution membership and ordering follow the main website.
+Solution membership and ordering follow the main website.
 
 ## Access and request funnel
 
@@ -51,11 +51,11 @@ DNT, GPC, local refusal, and bridge failures keep optional tracking off. The mar
 
 The 87 source archives are retained locally under content/downloads/, outside Astro's public directory and excluded from Git. data/downloads.json records their private asset paths, exact sizes, SHA-256 checksums, source revisions, licences, and packaging notes. These paths and archive bytes must never appear in dist/.
 
-The starter importer requires explicit source roots and expected revisions:
+To refresh the native projects, start with the existing private template and integration archives in content/downloads/. Obtain a reviewed version 3 catalogue export with catalogue.json and downloads/, plus its expected SHA-256.
 
-    node scripts/sync-starters.mjs --website-root /absolute/website --website-revision <expected-head> --studio-root /absolute/studio --studio-revision <expected-head>
+    node scripts/sync-starters.mjs --export-root /absolute/export --catalogue-sha256 <reviewed-catalogue-sha256>
 
-It validates the pinned source identities, preserves all 84 starter IDs, and derives the seven family collections from the website's maintained solution data. Repeated imports produce identical manifests and archive checksums. The professional-licensing archive has one README-only packaging edit to omit a private catalogue pointer; its other 30 members remain byte-identical. Licence and attribution files are preserved.
+The importer checks the catalogue digest, the exact set of project IDs, product revisions, PublicSchema selections, and all 87 archive checksums and contents before writing. It copies native project archives unchanged. Template rows in the upstream export are ignored so the existing template metadata and bytes stay paired. The seven collections and all three integration archives stay in place. Run npm run check after importing.
 
 CI and clean-checkout checks do not need the local archives. The explicit check:archives gate still requires all 87 source archives and fails if they are absent. The build generates pages from the checked JSON catalogue.
 
@@ -65,7 +65,7 @@ CI and clean-checkout checks do not need the local archives. The explicit check:
 
 Start npm run dev before test:e2e. Browser checks cover catalogue filters, solution collections, useful old fragments, Studio instructions, contribution drafts, request popups, blocked archive URLs, missing pages, and responsive widths. test:funnel builds a separate temporary fixture and intercepts every canonical website, form, bridge, and analytics request. It checks failed requests, retained fields, successful confirmation, and the two analytics signals without contacting production.
 
-Archive checks prove integrity and native file closure. They do not establish provider connectivity, product runtime success, legal suitability, or production readiness. Compatibility notes identify the current Studio checker limitation for ten date-sensitive starters.
+Archive checks prove integrity and native file closure. They do not establish provider connectivity, product runtime success, legal suitability, or production readiness. Compatibility notes identify the bregctl 0.45.0-dev checker limitation for nine date-sensitive templates.
 
 ## Main-site migration
 

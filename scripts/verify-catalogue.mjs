@@ -19,7 +19,7 @@ const textExtensions = new Set([
   ".xml",
 ]);
 
-const expectedCatalogueSource = {
+const templateSource = {
   catalogueVersion: 1,
   breg: {
     repository: "https://github.com/registrystack/registry-stack.git",
@@ -38,6 +38,27 @@ const expectedAssetPin = {
   catalogueSha256: "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
   assetSetTreeSha256: "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
   starterCount: 84,
+};
+
+export const projectIds = new Set([
+  "address-building-register", "animal-breeding-organisations", "aquaculture-register",
+  "customs-trader-authorisations", "food-feed-authorisations", "immigration-sponsor-licences",
+  "mining-cadastre", "pharmaceutical-operator-licensing", "premises-licences",
+  "professional-licensing", "road-transport-licensing", "spectrum-assignments",
+  "trade-authorizations", "trusted-lists",
+]);
+
+const projectSource = {
+  catalogueVersion: 1,
+  breg: {
+    repository: templateSource.breg.repository,
+    revision: "47cf21c6619282455da0b706958f4b5c9e68af06",
+    version: "0.58.0",
+  },
+  publicschema: {
+    ...templateSource.publicschema,
+    revision: "af10377ab57a416b07e93cc8277764895e974689",
+  },
 };
 
 const expectedIntegrationSources = {
@@ -77,18 +98,11 @@ function assertMetadataEntry(id, entry, expectedPath) {
 }
 
 export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
-  assert.equal(catalogue.schemaVersion, 2, "starter catalogue schema version");
-  assert.deepEqual(catalogue.source, expectedCatalogueSource, "pinned catalogue source identity");
-  assert.deepEqual(
-    catalogue.marketplaceImport.assetPin,
-    expectedAssetPin,
-    "pinned catalogue asset identity",
-  );
-  assert.match(
-    catalogue.marketplaceImport.websiteComparison.publicWebsiteRevision ?? "",
-    /^[0-9a-f]{40}$/,
-    "pinned website comparison revision",
-  );
+  assert.equal(catalogue.schemaVersion, 3, "starter catalogue schema version");
+  assert.deepEqual(catalogue.source, { catalogueVersion: 1 });
+  const { templateAssetPin, projectCatalogueSha256 } = catalogue.marketplaceImport;
+  assert.deepEqual(templateAssetPin, expectedAssetPin, "template asset identity");
+  assert.match(projectCatalogueSha256, sha256Pattern, "project export checksum");
 
   assert.equal(catalogue.starters.length, 84, "starter catalogue must contain 84 starters");
   const starterById = new Map();
@@ -96,6 +110,18 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
     assert.match(starter.id ?? "", starterIdPattern, "invalid starter id");
     assert.ok(!starterById.has(starter.id), `${starter.id}: duplicate starter id`);
     starterById.set(starter.id, starter);
+    const project = projectIds.has(starter.id);
+    assert.equal(starter.format, project ? "project" : "template", starter.id + ": starter format");
+    if (project) {
+      const { selectionSha256 } = starter.source.publicschema;
+      assert.match(selectionSha256 ?? "", sha256Pattern, starter.id + ": PublicSchema selection");
+      assert.deepEqual(starter.source, {
+        ...projectSource, publicschema: { ...projectSource.publicschema, selectionSha256 },
+      }, starter.id + ": project provenance");
+      assert.deepEqual(starter.valuesKeys, [], starter.id + ": projects have no template values");
+    } else {
+      assert.deepEqual(starter.source, templateSource, starter.id + ": template provenance");
+    }
     assert.match(starter.download.sha256 ?? "", sha256Pattern, `${starter.id}: invalid catalogue checksum`);
     assert.ok(
       Number.isSafeInteger(starter.download.bytes) && starter.download.bytes > 100,
@@ -108,6 +134,8 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
     );
   }
   assert.equal(starterById.size, 84, "starter catalogue must contain 84 unique ids");
+
+  for (const id of projectIds) assert.ok(starterById.has(id), id + ": missing native project");
 
   assert.equal(collections.length, 7, "collections must contain seven register families");
   const memberships = collections.flatMap((collection) => collection.starterIds);
@@ -140,15 +168,21 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
     kind: "Registry Studio pinned starter catalogue export",
     catalogueSha256: expectedAssetPin.catalogueSha256,
     assetSetTreeSha256: expectedAssetPin.assetSetTreeSha256,
-    breg: expectedCatalogueSource.breg,
-    publicschema: expectedCatalogueSource.publicschema,
+    breg: templateSource.breg,
+    publicschema: templateSource.publicschema,
   };
   for (const [id, entry] of Object.entries(downloads)) {
     const starter = starterById.get(id);
     if (starter) {
       assertMetadataEntry(id, entry, `content/downloads/${id}-starter.zip`);
       assert.equal(entry.kind, "starter", `${id}: download kind`);
-      assert.deepEqual(entry.source, expectedStarterSource, `${id}: source provenance mismatch`);
+      const expectedSource = starter.format === "project" ? {
+        kind: "Native BReg project export",
+        catalogueSha256: projectCatalogueSha256,
+        breg: starter.source.breg,
+        publicschema: starter.source.publicschema,
+      } : expectedStarterSource;
+      assert.deepEqual(entry.source, expectedSource, `${id}: source provenance mismatch`);
       assert.equal(entry.assetPath, starter.download.path, `${id}: catalogue asset path mismatch`);
       assert.equal(entry.sha256, starter.download.sha256, `${id}: catalogue checksum mismatch`);
       assert.equal(entry.bytes, starter.download.bytes, `${id}: catalogue byte count mismatch`);

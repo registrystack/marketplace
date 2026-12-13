@@ -95,3 +95,14 @@ test("published artifact verification rejects ZIPs, private pointers, and privat
     /private asset path/,
   );
 });
+
+test("mixed catalogue rejects project and template substitutions", () => {
+  const drift = inputs();
+  const project = drift.catalogue.starters.find(row => row.id === "professional-licensing");
+  const template = drift.catalogue.starters.find(row => row.id === "health-facilities");
+  project.source = template.source;
+  assert.throws(() => verifyCatalogueMetadata(drift), /professional-licensing/);
+  const swapped = inputs();
+  swapped.catalogue.starters.find(row => row.id === "health-facilities").format = "project";
+  assert.throws(() => verifyCatalogueMetadata(swapped), /health-facilities/);
+});

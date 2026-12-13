@@ -49,6 +49,10 @@ await page.goto(origin + "/packs/farmer-registry/");
 await page.getByRole("link", { name: "Use in Studio" }).click();
 assert.equal(new URL(page.url()).pathname, "/studio/farmer-registry/");
 await page.getByText("registry-studio start", { exact: true }).waitFor();
+await page.goto(origin + "/packs/professional-licensing/");
+await page.getByRole("link", { name: "Native tooling instructions" }).click();
+await page.getByText(/registry.yaml/).first().waitFor();
+assert.equal(await page.getByText("registry-studio start").count(), 0);
 await page.goto(origin + "/packs/licensing-service/");
 assert.equal(
   await page

@@ -7,22 +7,22 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const readJson = (path) => JSON.parse(read(path));
 const privateRepository = /github\.com[/:]registrystack\/(?:registry-studio|breg-registry-starters)/i;
 
-test("the active starter catalogue is the complete pinned Studio 0.44 catalogue", () => {
+test("the mixed catalogue keeps 70 templates and imports 14 native projects", () => {
   const catalogue = readJson("data/starter-catalogue.json");
 
-  assert.equal(catalogue.schemaVersion, 2);
-  assert.equal(catalogue.source.breg.version, "0.44.0");
-  assert.equal(catalogue.source.breg.revision, "bae18995d0f00eba35d7b96629a56e051ac3d0df");
-  assert.equal(catalogue.source.publicschema.version, "0.3.0");
+  assert.equal(catalogue.schemaVersion, 3);
+  assert.equal(catalogue.starters.filter(row => row.format === "project").length, 14);
+  assert.equal(catalogue.starters.filter(row => row.format === "template").length, 70);
   assert.equal(catalogue.starters.length, 84);
   assert.equal(new Set(catalogue.starters.map(({ id }) => id)).size, 84);
-  assert.equal(catalogue.marketplaceImport.assetPin.starterCount, 84);
-  assert.match(catalogue.marketplaceImport.assetPin.catalogueSha256, /^[0-9a-f]{64}$/);
-  assert.match(catalogue.marketplaceImport.assetPin.assetSetTreeSha256, /^[0-9a-f]{64}$/);
-  assert.equal(catalogue.marketplaceImport.websiteComparison.sameStarterIds, true);
-  assert.equal(catalogue.marketplaceImport.websiteComparison.differingStarterIds.length, 36);
-
   for (const starter of catalogue.starters) {
+    const project = starter.format === "project";
+    assert.equal(starter.source.breg.version, project ? "0.58.0" : "0.44.0");
+    assert.equal(starter.source.publicschema.license, "CC-BY-4.0");
+    if (project) {
+      assert.deepEqual(starter.valuesKeys, []);
+      assert.match(starter.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/);
+    }
     assert.equal(typeof starter.title, "string", `${starter.id}: title`);
     assert.equal(typeof starter.task, "string", `${starter.id}: task`);
     assert.equal(typeof starter.summary, "string", `${starter.id}: summary`);
@@ -95,7 +95,7 @@ test("all 84 starters and three integration assets have complete public integrit
     assert.ok(!Object.hasOwn(download, "url"), `${starter.id}: public URL`);
     assert.equal(download.sha256, starter.download.sha256);
     assert.equal(download.bytes, starter.download.bytes);
-    assert.equal(download.source.breg.version, catalogue.source.breg.version);
+    assert.equal(download.source.breg.version, starter.source.breg.version);
   }
 
   for (const [id, download] of Object.entries(downloads)) {
@@ -105,11 +105,8 @@ test("all 84 starters and three integration assets have complete public integrit
     assert.ok(download.bytes > 100, `${id}: byte count metadata`);
   }
 
-  assert.equal(
-    downloads["professional-licensing"].upstreamSha256,
-    "e2bc22159becb5495350922ef3528e26d359a4a7388b95769811e93c839c2e90",
-  );
-  assert.match(downloads["professional-licensing"].packagingNotes, /README/);
+  assert.equal(downloads["professional-licensing"].format, "Native BReg project");
+  assert.ok(!downloads["professional-licensing"].upstreamSha256);
   assert.doesNotMatch(JSON.stringify(downloads), privateRepository);
 });
 

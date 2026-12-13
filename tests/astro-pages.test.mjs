@@ -11,6 +11,24 @@ test('Astro generates all archive-matched starters and rich native detail', () =
     for (const type of starter.recordTypes) assert.ok(page.includes('id="record-' + type.id + '"'));
     assert.match(page, /noindex,nofollow/);
     assert.match(page, /Download pack/);
+    const instructions = read('dist/studio/' + starter.id + '/index.html');
+    assert.ok(page.includes('Base Registry Engine ' + starter.source.breg.version), starter.id);
+    assert.ok(page.includes(starter.source.publicschema.revision), starter.id);
+    assert.ok(page.includes('/blob/' + starter.source.breg.revision + '/products/breg/README.md'), starter.id);
+    if (starter.format === 'project') {
+      assert.ok(page.includes(starter.source.publicschema.selectionSha256), starter.id);
+      assert.ok(page.includes('Project components'), starter.id);
+      assert.ok(instructions.includes('rstack breg check . --runtime-config runtime.example.yaml --deny-warnings'), starter.id);
+      assert.ok(!instructions.includes('Studio and native tooling instructions'), starter.id);
+      if (starter.id === 'professional-licensing') {
+        assert.ok(read('dist/index.html').includes('registered nursing'));
+      }
+      assert.match(page, /Native BReg project/);
+      assert.match(instructions, /registry.yaml/);
+      assert.doesNotMatch(page + instructions, /Use in Studio|registry-studio start|0 configuration values|0\.44\.0|breg.timezone.required|Generate a project/);
+    } else {
+      assert.match(instructions, /registry-studio start/);
+    }
   }
 });
 test('solution collections retain all website memberships without moving its stories', () => {
