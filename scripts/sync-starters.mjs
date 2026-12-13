@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -11,6 +11,32 @@ const siteRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const dataPath = name => join(siteRoot, "data", name + ".json");
 const readData = async name => JSON.parse(await readFile(dataPath(name), "utf8"));
 
+const formerId = "social-registry";
+const enrollmentId = "programme-enrollment";
+const formerSha256 = "b019128256277bc2ad7ad8be4af99995933bacb22ede327e1db002cecc6fa149";
+
+function promoteEnrollment({ catalogue, downloads, collections }, incoming, requested) {
+  const former = catalogue.starters.find(row => row.id === formerId);
+  if (former && !requested.includes(enrollmentId)) return;
+  assert.ok(!incoming.starters.some(row => row.id === formerId), formerId + ": ambiguous export");
+  if (!former) return;
+  assert.equal(former.format, "template", formerId + ": expected the published template");
+  assert.equal(former.download.sha256, formerSha256, formerId + ": unexpected catalogue checksum");
+  assert.equal(downloads[formerId]?.sha256, formerSha256, formerId + ": unexpected download checksum");
+  assert.ok(!downloads[enrollmentId], enrollmentId + ": duplicate download");
+  assert.ok(incoming.starters.some(row => row.id === enrollmentId && row.format === "project"),
+    enrollmentId + ": promotion requires a native project");
+
+  // Only the reviewed replacement is allowed to change a catalogue key.
+  former.id = enrollmentId;
+  delete downloads[formerId];
+  for (const collection of collections) {
+    for (const field of ["starterIds", "openFirst"]) {
+      if (collection[field]) collection[field] = collection[field].map(id => id === formerId ? enrollmentId : id);
+    }
+  }
+}
+
 export function mergeProjects({ catalogue, downloads, collections }, bytes, projectCatalogueSha256, promote) {
   assert.equal(createHash("sha256").update(bytes).digest("hex"), projectCatalogueSha256,
     "Export checksum mismatch. Check the reviewed catalogue.json and its SHA-256.");
@@ -18,6 +44,8 @@ export function mergeProjects({ catalogue, downloads, collections }, bytes, proj
   assert.equal(incoming.schemaVersion, 3, "Expected a version 3 starter export");
   assert.deepEqual(incoming.source, { catalogueVersion: 1 });
   const requested = promote === undefined ? [] : promote.split(",");
+  assert.ok(!requested.includes(formerId), formerId + ": promote programme-enrollment instead");
+  promoteEnrollment({ catalogue, downloads, collections }, incoming, requested);
   reviewedProjectIds(catalogue, requested);
   const previous = catalogue.marketplaceImport.promotedIds ?? [];
   const promotedIds = [...new Set([...previous, ...requested])].sort();
@@ -60,7 +88,10 @@ export function mergeProjects({ catalogue, downloads, collections }, bytes, proj
   });
   catalogue.schemaVersion = incoming.schemaVersion;
   catalogue.source = incoming.source;
-  catalogue.marketplaceImport = { templateAssetPin, projectCatalogueSha256 };
+  catalogue.marketplaceImport = { projectCatalogueSha256 };
+  if (catalogue.starters.some(row => row.format === "template")) {
+    catalogue.marketplaceImport.templateAssetPin = templateAssetPin;
+  }
   if (promotedIds.length) catalogue.marketplaceImport.promotedIds = promotedIds;
   verifyCatalogueMetadata({ catalogue, collections, downloads });
   return projects;
@@ -79,6 +110,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const catalogue = await readData("starter-catalogue");
   const downloads = await readData("downloads");
   const collections = await readData("collections");
+  const former = downloads[formerId];
   const projects = mergeProjects({ catalogue, downloads, collections }, bytes, projectCatalogueSha256, values.promote?.join(","));
 
   // Validate all incoming and retained archives before changing any local file.
@@ -91,9 +123,22 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     verifyArchive(id, entry, starters.get(id), archive);
     if (project) updates.set(destination, archive);
   }
+  const retiring = former && !downloads[formerId];
+  if (retiring) {
+    assert.equal(former.assetPath, "content/downloads/social-registry-starter.zip");
+    const archive = await readFile(join(siteRoot, former.assetPath));
+    assert.equal(createHash("sha256").update(archive).digest("hex"), formerSha256,
+      formerId + ": refusing to retire an unverified archive");
+  }
   for (const [destination, archive] of updates) await writeFile(destination, archive);
   for (const [name, data] of [["starter-catalogue", catalogue], ["downloads", downloads]]) {
     await writeFile(dataPath(name), JSON.stringify(data, null, 2) + "\n");
   }
-  console.log(`Imported ${updates.size} native projects. Preserved all remaining archives and collections.`);
+  if (retiring) {
+    await writeFile(dataPath("collections"), JSON.stringify(collections, null, 2) + "\n");
+    // Keep the exact old bytes outside the flat inventory in an ignored, unique directory.
+    const folder = await mkdtemp(join(siteRoot, "content/downloads/retired-"));
+    await rename(join(siteRoot, former.assetPath), join(folder, "social-registry-starter.zip"));
+  }
+  console.log(`Imported ${updates.size} native projects. Preserved all remaining archives and collection memberships.`);
 }

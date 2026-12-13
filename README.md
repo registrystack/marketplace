@@ -16,7 +16,7 @@ The default and pull-request builds load no analytics, shared consent bridge, or
 
 ## Catalogue and pages
 
-- 84 registry starters. Fourteen native Base Registry Engine 0.58.0 projects include a pinned PublicSchema selection. Reviewed conversions use the same engine and keep their original PublicSchema attribution. Remaining templates use the pinned Studio 0.44.0 catalogue. Each starter records its own product and PublicSchema revisions.
+- 84 registry starters. Fourteen native Base Registry Engine 0.58.0 projects include a pinned PublicSchema selection. Reviewed conversions use the same engine and keep their original PublicSchema attribution. Any remaining templates use the pinned Studio 0.44.0 catalogue. Each starter records its own product and PublicSchema revisions.
 - Three integration and Evidence source packs, plus one paid service kit marked coming soon.
 - Seven solution collections, covering every starter exactly once and linking to the main website's solution narratives.
 - Static Astro pages generated from checked JSON data, including records, fields, permitted Actions, access profiles, included components, configuration values, references, and attribution.
@@ -55,7 +55,11 @@ To refresh the native projects, start with the existing private template and int
 
     node scripts/sync-starters.mjs --export-root /absolute/export --catalogue-sha256 <reviewed-catalogue-sha256>
 
-To convert additional templates, append `--promote id-one,id-two` with the exact reviewed starter IDs. The export must contain all existing projects and precisely those additions as projects. A missing project, a downgrade to a template, an unrequested project or a renamed project stops the import. Use the existing marketplace IDs to preserve URLs. Review the list in `marketplaceImport.promotedIds` with the metadata changes. Later refreshes require those projects without repeating the flag.
+To convert additional templates, append `--promote id-one,id-two` with the exact reviewed starter IDs. The export must contain all existing projects and precisely those additions as projects. The importer rejects missing projects, downgrades, unrequested projects and unrecognized renames. Review the list in `marketplaceImport.promotedIds` with the metadata changes. Later refreshes require those projects without repeating the flag.
+
+The only reviewed rename is `--promote programme-enrollment`. Use it in an isolated checkout with a private copy of the existing archives. Until then the published `social-registry` template stays available. Promotion replaces that single entry in its collection and its opening links. It verifies the old ZIP against the published digest and keeps it in a unique ignored `content/downloads/retired-*/` directory outside the active ZIP inventory. Once all starters are native, the import no longer retains a template asset pin.
+
+Existing pack and Studio links redirect to the new pages. The contribution form also recognizes `?basedOn=social-registry`. New requests use `programme-enrollment` and its canonical source page. Historical requests keep `social-registry`. When fulfilling one, check which version the requester needs. Both versions record confirmed programme enrollments. The native project adds a guarded enrollment status change and uses new scopes. Review client grants before migrating an existing installation.
 
 Each conversion retains its original PublicSchema revision and licence. Only projects generated from a PublicSchema selection include a selection checksum and derivation files. The importer checks the catalogue digest, project IDs, product revisions, attribution, applicable selections, and all 87 archive checksums and contents before writing. It copies native project archives unchanged. Template rows in the upstream export are ignored so the existing template metadata and bytes stay paired. The seven collections and all three integration archives stay in place. Run npm run check after importing.
 

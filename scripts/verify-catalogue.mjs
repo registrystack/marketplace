@@ -113,7 +113,6 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
   assert.equal(catalogue.schemaVersion, 3, "starter catalogue schema version");
   assert.deepEqual(catalogue.source, { catalogueVersion: 1 });
   const { templateAssetPin, projectCatalogueSha256 } = catalogue.marketplaceImport;
-  assert.deepEqual(templateAssetPin, expectedAssetPin, "template asset identity");
   assert.match(projectCatalogueSha256, sha256Pattern, "project export checksum");
 
   assert.equal(catalogue.starters.length, 84, "starter catalogue must contain 84 starters");
@@ -148,9 +147,21 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
       `${starter.id}: catalogue private asset path mismatch`,
     );
   }
+  const hasTemplates = catalogue.starters.some(row => row.format === "template");
+  assert.deepEqual(templateAssetPin, hasTemplates ? expectedAssetPin : undefined, "template asset identity");
   assert.equal(starterById.size, 84, "starter catalogue must contain 84 unique ids");
 
   for (const id of projectIds) assert.ok(starterById.has(id), id + ": missing native project");
+  assert.notEqual(starterById.has("social-registry"), starterById.has("programme-enrollment"),
+    "expected exactly one programme enrollment listing");
+  assert.ok(!projectIds.has("social-registry"), "the native enrollment project must use programme-enrollment");
+  assert.equal(starterById.has("programme-enrollment"), projectIds.has("programme-enrollment"),
+    "programme-enrollment requires an explicit project promotion");
+  for (const collection of collections) {
+    for (const id of collection.openFirst ?? []) {
+      assert.ok(collection.starterIds.includes(id), id + ": unknown openFirst membership");
+    }
+  }
 
   assert.equal(collections.length, 7, "collections must contain seven register families");
   const memberships = collections.flatMap((collection) => collection.starterIds);

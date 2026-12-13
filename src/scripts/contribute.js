@@ -2,7 +2,8 @@ const root = document.querySelector('#rs-marketplace-sketch');
 const packs = JSON.parse(document.querySelector('#contribution-packs').textContent);
 const byId = new Map(packs.map(pack => [pack.id,pack]));
 const origin = new URLSearchParams(location.search).get('basedOn');
-const state = { origin: byId.has(origin) ? origin : null };
+const selected = origin === 'social-registry' && byId.has('programme-enrollment') ? 'programme-enrollment' : origin;
+const state = { origin: byId.has(selected) ? selected : null };
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;

@@ -56,3 +56,17 @@ test('optional component availability is explicit even when all are absent', () 
     if (Object.values(starter.includes).some(included => !included)) assert.ok(page.includes('Not included'), starter.id);
   }
 });
+
+test('historical enrollment links resolve to the single active listing', () => {
+  const { starters } = JSON.parse(read('data/starter-catalogue.json'));
+  const enrollment = starters.find(s => s.id === 'programme-enrollment');
+  assert.equal(starters.filter(s => ['programme-enrollment', 'social-registry'].includes(s.id)).length, 1);
+  for (const section of ['packs', 'studio']) {
+    const old = read('dist/' + section + '/social-registry/index.html');
+    if (enrollment) {
+      assert.ok(old.includes('content="0;url=/' + section + '/programme-enrollment/"'));
+      assert.match(old, /noindex,nofollow/);
+      assert.doesNotMatch(old, /data-pack-request-form/);
+    } else assert.match(old, /data-pack-id="social-registry"/);
+  }
+});

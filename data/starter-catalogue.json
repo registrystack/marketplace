@@ -623,7 +623,7 @@
     {
       "id": "emas-register",
       "title": "Environmental-management scheme (EMAS) register",
-      "task": "Record an organization scheme registration, environmental-statement assessment and certification with distinct competent body and environmental verifier. A certification must match the assessment organization, verifier and statement reference, and requires stored active registration.",
+      "task": "Record an organization scheme registration, environmental-statement assessment and certification with distinct competent body and environmental verifier. A certification requires a stored active registration and a passed assessment with the same organization, verifier, statement reference and scope.",
       "summary": "Recorded EMAS scheme registrations, environmental-statement assessments and certifications.",
       "catalogueRows": [
         "R154"
@@ -634,7 +634,7 @@
       "counts": {
         "recordTypes": 5,
         "actions": 4,
-        "values": 13
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -1036,33 +1036,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri",
-        "registrationSchemeUri",
-        "certificationScopeCode",
-        "certificationScopeLabel",
-        "certificationScopeScheme",
-        "assessmentOutcomeScheme",
-        "registrationStatusScheme"
-      ],
-      "download": {
-        "path": "content/downloads/emas-register-starter.zip",
-        "sha256": "4eda3394ca360475c63fbc96e5b1dcd6833ee4b41a37c522239b93bdd2383458",
-        "bytes": 80594
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1070,6 +1051,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/emas-register-starter.zip",
+        "sha256": "79681821450571ae4df80e06d70132892ea690ffcef0d0486013b16a1391d199",
+        "bytes": 145885
       }
     },
     {
@@ -1086,12 +1072,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -1235,27 +1221,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/identity-documents-starter.zip",
-        "sha256": "ab5132d254ec76a455a2ced116745d9bd593925815895a1365b219f1026f8801",
-        "bytes": 53552
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1263,6 +1236,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/identity-documents-starter.zip",
+        "sha256": "b23c24236b2d5bf3f518fb489049793fc86a4bc638206aff47763f9d77f43d42",
+        "bytes": 89534
       }
     },
     {
@@ -2903,12 +2881,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -3076,27 +3054,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/driver-licensing-starter.zip",
-        "sha256": "65bb4b40f50564582832b401d33b0af4f1fda0f1cbd9d8be59c500bdde74cb64",
-        "bytes": 58622
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -3104,6 +3069,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/driver-licensing-starter.zip",
+        "sha256": "cbb68bfcaaeeeac2712eb434512cc9b4a2db7cb3fe190cd450bf73e4181a3364",
+        "bytes": 113414
       }
     },
     {
@@ -3122,12 +3092,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -3375,27 +3345,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/contact-preferences-starter.zip",
-        "sha256": "c338db43a89639393a6854fe6076e7e5ed687ba7dce7e460da557d47b02a507f",
-        "bytes": 77735
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -3403,6 +3360,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/contact-preferences-starter.zip",
+        "sha256": "b2979595a2afe1906af9c9748ae404b81a3ad6d4893860b5042786691ff25951",
+        "bytes": 151485
       }
     },
     {
@@ -4302,7 +4264,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -4403,27 +4365,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/public-organizations-starter.zip",
-        "sha256": "678f1c7a2cb35d0c32c90c59d9c90694517a74c14aae6ad31b294f08ebb3105f",
-        "bytes": 42407
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -4431,6 +4380,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/public-organizations-starter.zip",
+        "sha256": "abb3ed41f44dc6e17ec087bd2b163b41a4bced2ec164c427a554b5b100aff4c1",
+        "bytes": 79510
       }
     },
     {
@@ -4602,7 +4556,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -4733,27 +4687,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/bank-account-register-starter.zip",
-        "sha256": "a61921e9c70e5397dfec46ac013f8bb165ad9f1eee9943a2ced06190f9e57a3b",
-        "bytes": 47374
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -4761,6 +4702,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/bank-account-register-starter.zip",
+        "sha256": "7b0cce29fd1c456b999be210fc8d52849a527ab6b60d9d111b2ca78b3b1d732e",
+        "bytes": 92289
       }
     },
     {
@@ -5254,7 +5200,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -5385,27 +5331,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/criminal-records-starter.zip",
-        "sha256": "e9dada6f52834f3bf60afa2beb6de075e912687ea754fd4f2351040ff644bbec",
-        "bytes": 47402
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -5413,6 +5346,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/criminal-records-starter.zip",
+        "sha256": "aba7d6a2c93ed8d2333d5d736a9033cf0be4abc9f93e13f86ea275276b128d54",
+        "bytes": 93139
       }
     },
     {
@@ -5429,12 +5367,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -5590,27 +5528,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/diplomatic-accreditation-starter.zip",
-        "sha256": "552ae69be3b22c78e2c246944319a1d9856ffbd0dece259052aca0ba0852e1fc",
-        "bytes": 56560
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -5618,6 +5543,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/diplomatic-accreditation-starter.zip",
+        "sha256": "ad4e12a38dcb7d3009385f097af7be6dbbe6913ec9f20bf6f32ccc8d22b1f96e",
+        "bytes": 94976
       }
     },
     {
@@ -5956,12 +5886,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -6123,27 +6053,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/hunter-register-starter.zip",
-        "sha256": "35c9685d725f7e4049a88bdc419cd83828aedb140f6383b7b0b47cb7a0a7f524",
-        "bytes": 57006
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6151,6 +6068,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/hunter-register-starter.zip",
+        "sha256": "7529149ace2997e5aa698b566d629a16241c0ff0c66da902185909e3122797dd",
+        "bytes": 112095
       }
     },
     {
@@ -9149,12 +9071,12 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -9316,27 +9238,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/beneficial-ownership-starter.zip",
-        "sha256": "4706501dd2c342b40d74b341a9b9d8b5002cde29ababd9c550d1398e81302533",
-        "bytes": 72720
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -9344,6 +9253,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/beneficial-ownership-starter.zip",
+        "sha256": "37a91cc846503d8be4789492a37d2c0abc24ee125e0843ce5a12f27ccb6f1cdd",
+        "bytes": 143959
       }
     },
     {
@@ -9640,7 +9554,7 @@
       "counts": {
         "recordTypes": 4,
         "actions": 5,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -9688,7 +9602,7 @@
         {
           "id": "plant-variety-listing",
           "label": "Plant variety listing",
-          "description": "Record a plant variety authorized for marketing with maintainer, species, test reference, listing status, and validity.",
+          "description": "Record an administrative marketing listing with the variety, maintainer, species, test reference, recorded status and validity dates.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 11,
@@ -9936,27 +9850,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/seed-certification-starter.zip",
-        "sha256": "e71c8b9b272b43f367e966146727b946a968be8fc8f85ceac5f923a9bc4e0134",
-        "bytes": 70779
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -9964,6 +9865,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/seed-certification-starter.zip",
+        "sha256": "3c9061063a880098e6dd731a36e74dbba31e0b61f72a9b61312c209a0a108f99",
+        "bytes": 137916
       }
     },
     {
@@ -9982,12 +9888,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -10149,27 +10055,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/voter-registration-starter.zip",
-        "sha256": "6132268187b0d9af6daa2502274b9ca00f0d9229b014da76d128633c2612633b",
-        "bytes": 58586
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -10177,6 +10070,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/voter-registration-starter.zip",
+        "sha256": "f552797e419fc3263e34b504d375d12cfe890213fc407cf00df681dbef7beea1",
+        "bytes": 102552
       }
     },
     {
@@ -10603,12 +10501,12 @@
       "counts": {
         "recordTypes": 4,
         "actions": 5,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -10922,27 +10820,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/immigration-status-starter.zip",
-        "sha256": "1d7b566dcd1f5b6cc955dfdf974dbd7c692020043d501c83404413b82c478b22",
-        "bytes": 80717
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -10950,6 +10835,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/immigration-status-starter.zip",
+        "sha256": "e45a6c7d87b942ff306ae7249ac0807a9a5600c073b675c5a726c156701363d5",
+        "bytes": 150113
       }
     },
     {
@@ -10969,7 +10859,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -11112,27 +11002,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/alerts-watchlist-starter.zip",
-        "sha256": "c931831bf15bae6c5bf4f5d862e828b29547eb28f09a289fdc12f4f4c5ea7c29",
-        "bytes": 47932
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -11140,6 +11017,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/alerts-watchlist-starter.zip",
+        "sha256": "6c2be8af28da4ed7b6d5a834140e5a0efae12fdb9a57f67bffcf24d5f238f915",
+        "bytes": 95817
       }
     },
     {
@@ -11979,7 +11861,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 5,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -12219,27 +12101,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/insolvency-and-inhibitions-starter.zip",
-        "sha256": "b7d1f77a6d1776049c0de8f1e8fd6837934986680b24d8971d05d69842959247",
-        "bytes": 79149
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -12247,6 +12116,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/insolvency-and-inhibitions-starter.zip",
+        "sha256": "67bb5a155fd74472c4016d84437d09cd92be033e30efb1647eae6cc6ef58b3a9",
+        "bytes": 150643
       }
     },
     {
@@ -13982,7 +13856,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -14234,27 +14108,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/collateral-interests-starter.zip",
-        "sha256": "9935cc1cb754adf9383c7d5adf8c087cbcc975dd50fc6879e3ad7f7b37582c31",
-        "bytes": 84963
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -14262,6 +14123,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/collateral-interests-starter.zip",
+        "sha256": "6909c4db75f53f5749d75f9a475ff415c6229d3481a73060523fa2138748d25c",
+        "bytes": 167452
       }
     },
     {
@@ -16249,12 +16115,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -16502,27 +16368,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/donation-preferences-directives-starter.zip",
-        "sha256": "5ad2cd3bd86cb7d663fe6945a92b94dacd5af0bfa8ecdc1563ceb4a2736e591d",
-        "bytes": 91667
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -16530,6 +16383,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/donation-preferences-directives-starter.zip",
+        "sha256": "26ed0b722d69dddcb59b63ff2973a15deabb8c8ce6f2851f81d1e3ff3f945c21",
+        "bytes": 174702
       }
     },
     {
@@ -16548,12 +16406,12 @@
       "counts": {
         "recordTypes": 4,
         "actions": 5,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -16826,27 +16684,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/qualification-specifications-starter.zip",
-        "sha256": "d12c62389ba95208324eaa2e984dcfa3a5cbbd8998863e4bd05786aa00bf28c4",
-        "bytes": 87100
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -16854,6 +16699,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/qualification-specifications-starter.zip",
+        "sha256": "5450a07df86e5485d74658934b5047afaff7c200f29f99ab1571f68728f7ed76",
+        "bytes": 162463
       }
     },
     {
@@ -18567,7 +18417,7 @@
       "counts": {
         "recordTypes": 5,
         "actions": 5,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -18979,27 +18829,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/radiation-protection-starter.zip",
-        "sha256": "3daadc888b5f812a7513aba44d2bdb8f0ad40c46735a71160c2cfa74c4419ecf",
-        "bytes": 70908
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -19007,6 +18844,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/radiation-protection-starter.zip",
+        "sha256": "4e90b0d4ef5f3106baeda97eda45dc22915c5cebc9e67e545b78be2603a1e2e8",
+        "bytes": 129076
       }
     },
     {
@@ -19465,7 +19307,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -19736,27 +19578,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/forestry-register-starter.zip",
-        "sha256": "5a6413a70e3e994f002947a103b1728ffdaf581a43741e7d12501737399416f4",
-        "bytes": 74671
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -19764,6 +19593,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/forestry-register-starter.zip",
+        "sha256": "403913f5f1790883610693c2c3b51315c9ebdafc8c27f1e11eb03a5eef9abe66",
+        "bytes": 138887
       }
     },
     {
@@ -20821,42 +20655,62 @@
     }
   ],
   "marketplaceImport": {
+    "projectCatalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
     "templateAssetPin": {
       "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
       "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
       "starterCount": 84
     },
-    "projectCatalogueSha256": "fb2ecec638e0865a4b288808196285a36d75a52a99c65048eed4994689591b60",
     "promotedIds": [
       "administrative-metadata-catalogue",
       "aircraft-register",
+      "alerts-watchlist",
       "aviation-obstacles",
+      "bank-account-register",
+      "beneficial-ownership",
       "central-credit-register",
       "clinical-trials",
+      "collateral-interests",
+      "contact-preferences",
       "cooling-towers",
+      "criminal-records",
+      "diplomatic-accreditation",
+      "donation-preferences-directives",
+      "driver-licensing",
+      "emas-register",
       "energy-performance-certificates",
       "energy-provider-registrations",
       "environmental-enforcement",
       "financial-services-register",
       "firearms-possessors",
       "food-business-establishments",
+      "forestry-register",
       "guarantees-of-origin",
+      "hunter-register",
+      "identity-documents",
+      "immigration-status",
       "industrial-property-rights",
+      "insolvency-and-inhibitions",
       "land-environmental-designations",
       "livestock-movement",
       "planning-register",
       "property-valuations",
+      "public-organizations",
+      "qualification-specifications",
+      "radiation-protection",
       "railway-registers",
       "registered-legal-instruments",
       "rented-housing-registration",
       "reservoirs",
+      "seed-certification",
       "ship-register",
       "social-insurance-contributors",
       "statistical-business-register",
       "statutory-organization-listings",
       "tax-regime-catalogue",
       "taxpayer-registration",
-      "vehicle-titles"
+      "vehicle-titles",
+      "voter-registration"
     ]
   }
 }

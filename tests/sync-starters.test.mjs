@@ -54,7 +54,7 @@ test("import refuses an unreviewed digest, partial project set, or a mismatched 
 function promotionFixture() {
   const { current, incoming } = fixture();
   const ids = ["business-register", "health-facilities"];
-  const original = current.catalogue.starters.find(row => row.id === "social-registry");
+  const original = current.catalogue.starters.find(row => row.id === "guarantees-of-origin");
   const pilot = incoming.starters.find(row => row.id === "professional-licensing");
   const { marketplaceImport } = current.catalogue;
   marketplaceImport.promotedIds = (marketplaceImport.promotedIds ?? []).filter(id => !ids.includes(id));
@@ -78,8 +78,7 @@ function sync(current, incoming, promote) {
 
 test("explicit promotions preserve routes, retain prior conversions and reject a later downgrade", () => {
   const { current, incoming, ids } = promotionFixture();
-  const social = structuredClone(current.downloads["social-registry"]);
-  incoming.starters.find(row => row.id === "social-registry").id = "programme-enrollment";
+  const retained = structuredClone(current.downloads["guarantees-of-origin"]);
   const projects = sync(current, incoming, ids.join(","));
   for (const id of ids) {
     assert.equal(projects.get(id).id, id);
@@ -88,8 +87,7 @@ test("explicit promotions preserve routes, retain prior conversions and reject a
     assert.equal(current.downloads[id].source.publicschema.selectionSha256, undefined);
     assert.ok(current.catalogue.marketplaceImport.promotedIds.includes(id));
   }
-  assert.deepEqual(current.downloads["social-registry"], social);
-  assert.ok(!current.downloads["programme-enrollment"]);
+  assert.deepEqual(current.downloads["guarantees-of-origin"].sha256, retained.sha256);
   const result = structuredClone(current);
   sync(current, incoming);
   assert.deepEqual(current, result);
@@ -103,7 +101,7 @@ test("only exact reviewed IDs can be promoted", () => {
   const { current, incoming, ids } = promotionFixture();
   assert.throws(() => sync(current, incoming), /unexpected project/);
   assert.throws(() => sync(current, incoming, ids[0]), /unexpected project/);
-  for (const invalid of ["", "programme-enrollment", "odk-central", "professional-licensing", ids[0] + "," + ids[0]]) {
+  for (const invalid of ["", "unknown-enrollment", "odk-central", "professional-licensing", ids[0] + "," + ids[0]]) {
     assert.throws(() => sync(current, incoming, invalid), /promotion/);
   }
   incoming.starters.push(structuredClone(incoming.starters.find(row => row.id === ids[0])));
@@ -117,4 +115,67 @@ test("a conversion keeps its template attribution without a generated selection"
     row.source.publicschema = { ...row.source.publicschema, ...change };
     assert.throws(() => sync(current, incoming, ids.join(",")), /project provenance/);
   }
+});
+
+function finalBatch() {
+  const { current, incoming } = fixture();
+  const old = "social-registry";
+  const id = "programme-enrollment";
+  const local = current.catalogue.starters.find(row => [old, id].includes(row.id));
+  const metadata = current.catalogue.marketplaceImport;
+  // Exercise the original published route even after every project is native.
+  metadata.promotedIds = metadata.promotedIds.filter(key => key !== id);
+  local.id = old;
+  local.format = "template";
+  local.download = { path: "content/downloads/social-registry-starter.zip", bytes: 34435,
+    sha256: "b019128256277bc2ad7ad8be4af99995933bacb22ede327e1db002cecc6fa149" };
+  delete current.downloads[id];
+  current.downloads[old] = { assetPath: local.download.path, sha256: local.download.sha256, bytes: 34435 };
+  for (const collection of current.collections) {
+    for (const key of ["starterIds", "openFirst"]) {
+      if (collection[key]) collection[key] = collection[key].map(value => value === id ? old : value);
+    }
+  }
+  const source = incoming.starters.find(row => row.id === "guarantees-of-origin").source;
+  const ids = [];
+  for (const row of incoming.starters) {
+    if (row.id === old) row.id = id;
+    if (row.format !== "template" && row.id !== id) continue;
+    row.format = "project";
+    row.valuesKeys = [];
+    row.source = source;
+    row.download = { path: "downloads/" + row.id + "-starter.zip", sha256: digest(row.id), bytes: 2048 };
+    ids.push(row.id);
+  }
+  return { current, incoming, ids, old, id };
+}
+
+test("explicit enrollment promotion moves exactly one membership and leaves no template fallback", () => {
+  const { current, incoming, ids, old, id } = finalBatch();
+  sync(current, incoming, ids.join(","));
+  assert.equal(current.catalogue.starters.length, 84);
+  assert.ok(current.catalogue.starters.every(row => row.format === "project" && row.id !== old));
+  assert.equal(Object.keys(current.downloads).length, 87);
+  assert.ok(!current.downloads[old]);
+  assert.equal(current.downloads[id].assetPath, "content/downloads/programme-enrollment-starter.zip");
+  assert.ok(!Object.hasOwn(current.catalogue.marketplaceImport, "templateAssetPin"));
+  assert.equal(current.collections.flatMap(c => c.starterIds).filter(key => key === id).length, 1);
+  assert.ok(current.collections.some(c => c.openFirst?.includes(id)));
+  assert.ok(!JSON.stringify(current.collections).includes(old));
+  const expected = structuredClone(current);
+  sync(current, incoming);
+  assert.deepEqual(current, expected);
+  incoming.starters.push({ id: old, format: "template" });
+  assert.throws(() => sync(current, incoming), /social-registry/);
+});
+
+test("a renamed template stays put until explicit promotion and cannot coexist with its successor", () => {
+  const { current, incoming, ids, old, id } = finalBatch();
+  const row = incoming.starters.find(row => row.id === id);
+  assert.throws(() => sync(structuredClone(current), incoming, ids.filter(k => k !== id).join(",")));
+  incoming.starters.push({ ...row, id: old, format: "template" });
+  assert.throws(() => sync(structuredClone(current), incoming, ids.join(",")), /social-registry/);
+  incoming.starters.pop();
+  current.downloads[old].sha256 = digest("drift");
+  assert.throws(() => sync(current, incoming, ids.join(",")), /social-registry/);
 });

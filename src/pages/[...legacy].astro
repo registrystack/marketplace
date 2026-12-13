@@ -1,0 +1,23 @@
+---
+import { catalogue } from '../lib/catalogue.mjs';
+
+export function getStaticPaths() {
+  if (!catalogue.starters.some(row => row.id === 'programme-enrollment')) return [];
+  return ['packs', 'studio'].map(section => ({
+    params: { legacy: section + '/social-registry' },
+    props: { target: '/' + section + '/programme-enrollment/' },
+  }));
+}
+const { target } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Programme enrollment register</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="canonical" href={new URL(target, 'https://marketplace.registrystack.org')} />
+    <meta http-equiv="refresh" content={'0;url=' + target} />
+  </head>
+  <body><a href={target}>Continue to the programme enrollment register</a></body>
+</html>

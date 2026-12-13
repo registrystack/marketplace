@@ -97,6 +97,13 @@ test('submits the unlinked native form and confirms every saved field', async ()
     'mauticform[formId]': '7',
   });
   assert.equal(Object.hasOwn(body, 'mautic_device_id'), false);
+  for (const packId of ['social-registry', 'programme-enrollment']) {
+    const sourcePage = 'https://marketplace.registrystack.org/packs/' + packId + '/';
+    await submitPackRequest(endpoint, { ...input, packId, sourcePage }, { fetch: fakeFetch, randomUUID: () => requestId });
+    const fields = calls.at(-1).options.body;
+    assert.equal(fields.get('mauticform[starter_id]'), packId);
+    assert.equal(fields.get('mauticform[source_page]'), sourcePage);
+  }
 });
 
 test('rejects malformed input, honeypots, false success, and unconfirmed fields', async () => {

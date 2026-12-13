@@ -48,10 +48,21 @@ await page.getByRole("dialog").getByRole("button", { name: /Close/ }).click();
 const starters = JSON.parse(readFileSync("data/starter-catalogue.json", "utf8")).starters;
 const studioStarter = starters.find(row => row.format === "template" && row.id === "farmer-registry")
   ?? starters.find(row => row.format === "template");
-await page.goto(origin + "/packs/" + studioStarter.id + "/");
-await page.getByRole("link", { name: "Use in Studio" }).click();
-assert.equal(new URL(page.url()).pathname, "/studio/" + studioStarter.id + "/");
-await page.getByText("registry-studio start", { exact: true }).waitFor();
+if (studioStarter) {
+  await page.goto(origin + "/packs/" + studioStarter.id + "/");
+  await page.getByRole("link", { name: "Use in Studio" }).click();
+  assert.equal(new URL(page.url()).pathname, "/studio/" + studioStarter.id + "/");
+  await page.getByText("registry-studio start", { exact: true }).waitFor();
+}
+const enrollment = starters.find(row => row.id === "programme-enrollment") ?? starters.find(row => row.id === "social-registry");
+for (const section of ["packs", "studio"]) {
+  await page.goto(origin + "/" + section + "/social-registry/");
+  await page.waitForURL(origin + "/" + section + "/" + enrollment.id + "/");
+  await page.locator("[data-request-access]").first().click();
+  assert.equal(await page.getByRole("dialog").getAttribute("data-pack-id"), enrollment.id);
+}
+await page.goto(origin + "/contribute/?basedOn=social-registry");
+await page.getByText("Based on: " + enrollment.title, { exact: true }).waitFor();
 await page.goto(origin + "/packs/professional-licensing/");
 await page.getByRole("link", { name: "Native tooling instructions" }).click();
 await page.getByText(/registry.yaml/).first().waitFor();
@@ -118,7 +129,7 @@ for (const width of [1488, 1024, 736, 375, 320]) {
     "/collections/licensing/",
     "/privacy/",
     "/contribute/",
-    "/studio/" + studioStarter.id + "/",
+    "/studio/" + (studioStarter ?? enrollment).id + "/",
   ]) {
     await page.goto(origin + path);
     if (path === "/") {
