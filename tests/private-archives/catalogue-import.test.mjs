@@ -57,3 +57,18 @@ test("a converted project retains its complete native suite", () => {
   starter.download.sha256 = changed.sha256;
   assert.throws(() => verifyArchive(starter.id, changed, starter, zip), /missing .*review\/full-journeys.yaml/);
 });
+
+test("project component claims match the exported files", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  const downloads = readJson("data/downloads.json");
+  for (const id of ["companion-animals", "health-facilities", "professional-licensing"]) {
+    const row = catalogue.starters.find(starter => starter.id === id);
+    const entry = downloads[id];
+    const zip = readFileSync(new URL("../../" + entry.assetPath, import.meta.url));
+    verifyArchive(id, entry, row, zip);
+    for (const key of ["staffUi", "evidenceCompanion", "clients"]) {
+      const drift = { ...row, includes: { ...row.includes, [key]: !row.includes[key] } };
+      assert.throws(() => verifyArchive(id, entry, drift, zip), /component mismatch/);
+    }
+  }
+});

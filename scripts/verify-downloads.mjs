@@ -161,6 +161,11 @@ function verifyStarterArchive(zip, entries, starter, archivePath) {
   const starterPrefix = `${id}-starter/`;
   const requiredMembers = ["LICENSE", "README.md", "NOTICE", "PUBLICSCHEMA-LICENSE.txt", "SOURCE.json"];
   if (format === "project") {
+    for (const [key, path] of Object.entries({
+      clients: "examples/scenarios.json", staffUi: "ui/ui-model.yaml", evidenceCompanion: "evidence/evidence.yaml",
+    })) {
+      assert.equal(starter.includes[key], entries.has(starterPrefix + path), id + ": component mismatch for " + key);
+    }
     requiredMembers.push("registry.yaml",
       "MODEL.md", "service.yaml", "dev.yaml", "dev-journeys.yaml", "tests/journeys.yaml",
       "STARTER-PROVENANCE.json", "runtime.example.yaml");

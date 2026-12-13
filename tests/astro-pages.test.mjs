@@ -70,3 +70,15 @@ test('historical enrollment links resolve to the single active listing', () => {
     } else assert.match(old, /data-pack-id="social-registry"/);
   }
 });
+
+test('all native projects distinguish staff configuration from a running interface', () => {
+  const { starters } = JSON.parse(read('data/starter-catalogue.json'));
+  assert.equal(starters.filter(row => row.format === 'project').length, 84);
+  assert.ok(starters.some(row => row.includes.clients));
+  for (const row of starters) {
+    const page = read('dist/packs/' + row.id + '/index.html');
+    assert.ok(page.includes('Staff UI configuration'), row.id);
+    assert.equal(page.includes('Client examples</dt><dd>Included'), row.includes.clients, row.id);
+    assert.equal(page.includes('requires a compatible host and human sign-in'), row.includes.staffUi, row.id);
+  }
+});

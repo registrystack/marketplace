@@ -64,13 +64,13 @@
       "population-register",
       "qualification-specifications",
       "social-insurance-contributors",
-      "social-registry",
+      "programme-enrollment",
       "voter-registration"
     ],
     "featuredStarter": null,
     "openFirst": [
       "population-register",
-      "social-registry"
+      "programme-enrollment"
     ],
     "mainSiteUrl": "https://registrystack.org/solutions/people-and-social-programmes/"
   },

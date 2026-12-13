@@ -18,12 +18,12 @@
       "counts": {
         "recordTypes": 2,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": true,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": true
       },
@@ -240,27 +240,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/animal-health-status-starter.zip",
-        "sha256": "8887a38a679cc03f63921357b7b47477a22e224246a3630a4bf12d95e01a6692",
-        "bytes": 90204
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -268,6 +255,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/animal-health-status-starter.zip",
+        "sha256": "3d8891da939a992959adc826f557863af70e6429873ee20e10d18ec63e48baaa",
+        "bytes": 152198
       }
     },
     {
@@ -284,7 +276,7 @@
       "counts": {
         "recordTypes": 5,
         "actions": 3,
-        "values": 9
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -588,29 +580,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri",
-        "speciesScheme",
-        "microchipSchemeUri"
-      ],
-      "download": {
-        "path": "content/downloads/companion-animals-starter.zip",
-        "sha256": "e021aad7c784bbbbdec087a57ee6e4e8c6ae5f5e2e5d5a8252343716b2760c24",
-        "bytes": 115108
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -618,6 +595,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/companion-animals-starter.zip",
+        "sha256": "06cc3ea9b02922dbc7c51c3b43b27df5127c36dd32823702d840189cb57e1e49",
+        "bytes": 168931
       }
     },
     {
@@ -1077,7 +1059,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -1257,12 +1239,12 @@
       "counts": {
         "recordTypes": 5,
         "actions": 4,
-        "values": 13
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": true,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": true
       },
@@ -1638,33 +1620,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri",
-        "prequalificationSchemeUri",
-        "supplierScopeCode",
-        "supplierScopeLabel",
-        "supplierScopeScheme",
-        "assessmentOutcomeScheme",
-        "standingStatusScheme"
-      ],
-      "download": {
-        "path": "content/downloads/supplier-prequalification-starter.zip",
-        "sha256": "891d4ce0db43231fd97153a5c6e408d6c21e282f800168742e5a584c326e0460",
-        "bytes": 117963
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1672,6 +1635,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/supplier-prequalification-starter.zip",
+        "sha256": "67177f3947d2dc391e5505fab0c62fe4cc4219dfbd5da28f057818049e3cbe3a",
+        "bytes": 210209
       }
     },
     {
@@ -2886,7 +2854,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -3072,7 +3040,7 @@
       },
       "download": {
         "path": "content/downloads/driver-licensing-starter.zip",
-        "sha256": "cbb68bfcaaeeeac2712eb434512cc9b4a2db7cb3fe190cd450bf73e4181a3364",
+        "sha256": "2e3f90ec683437c00ca940a2c4b6057512b2a92640a6d1b24e6ecc9e4a4d9340",
         "bytes": 113414
       }
     },
@@ -3363,7 +3331,7 @@
       },
       "download": {
         "path": "content/downloads/contact-preferences-starter.zip",
-        "sha256": "b2979595a2afe1906af9c9748ae404b81a3ad6d4893860b5042786691ff25951",
+        "sha256": "3c90cee0d7c63f2a07604b08ff815db1d30c17a14a06cc3cd9aef8df2f072734",
         "bytes": 151485
       }
     },
@@ -3593,7 +3561,7 @@
       "counts": {
         "recordTypes": 2,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -3767,27 +3735,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/learner-records-starter.zip",
-        "sha256": "695e6e1c7cc4a0ac7ccf2e8bd844111558290e9b7977faf0b49fbd8ed17c69c7",
-        "bytes": 89384
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -3795,6 +3750,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/learner-records-starter.zip",
+        "sha256": "f8d5cf1370c6f75170c0560a047f359e11e4289843918aa8381f369c4589712d",
+        "bytes": 158484
       }
     },
     {
@@ -3812,12 +3772,12 @@
       "counts": {
         "recordTypes": 3,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
@@ -4034,27 +3994,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/medical-device-actors-certificates-starter.zip",
-        "sha256": "3bbeb9ad92bf9b33b8d007198cc679544ec3e15ca5337867d37a4305a7f90048",
-        "bytes": 68109
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -4062,6 +4009,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/medical-device-actors-certificates-starter.zip",
+        "sha256": "28fab122db357a38ed1fd299400624aedacd9f608f0c2e22a7bce8e69123a5ce",
+        "bytes": 136250
       }
     },
     {
@@ -4080,7 +4032,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 1,
-        "values": 8
+        "values": 0
       },
       "includes": {
         "staffUi": true,
@@ -4217,28 +4169,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri",
-        "statisticsFirstPeriod"
-      ],
-      "download": {
-        "path": "content/downloads/public-funding-state-aid-starter.zip",
-        "sha256": "19c3702d93a8432a900042c47e5636c2d93bc24113f77668711e86885e83f047",
-        "bytes": 73718
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -4246,6 +4184,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/public-funding-state-aid-starter.zip",
+        "sha256": "8666d3c3ff14e43d284200bc455e1a94a0599c2523aa7e688b14a373a09e73ea",
+        "bytes": 95451
       }
     },
     {
@@ -5372,7 +5315,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -5891,7 +5834,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -6071,7 +6014,7 @@
       },
       "download": {
         "path": "content/downloads/hunter-register-starter.zip",
-        "sha256": "7529149ace2997e5aa698b566d629a16241c0ff0c66da902185909e3122797dd",
+        "sha256": "50299ed078488c1f4e47bc5727a8b1bc7116db994bde745eb46bdfaf0f678775",
         "bytes": 112095
       }
     },
@@ -6324,7 +6267,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -6461,27 +6404,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/medicine-shortages-starter.zip",
-        "sha256": "5d8548856c28dccc9ff976b14199caf33f9c62dcb5ca0c239e9531f91b81f5d3",
-        "bytes": 84305
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6489,6 +6419,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/medicine-shortages-starter.zip",
+        "sha256": "7c23eb5acf8a9e8b521ab68115159c07564fa99beede01940010291512242869",
+        "bytes": 138359
       }
     },
     {
@@ -6834,7 +6769,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 0,
-        "values": 11
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -6934,31 +6869,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri",
-        "stopTypeScheme",
-        "operatingStatusScheme",
-        "maximumLongitudeSpanDegrees",
-        "maximumLatitudeSpanDegrees"
-      ],
-      "download": {
-        "path": "content/downloads/public-transport-stops-starter.zip",
-        "sha256": "84026682bb04432a2a883459ab4904d228f114bac25e8af8b25ce1311580a38f",
-        "bytes": 67113
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6966,6 +6884,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/public-transport-stops-starter.zip",
+        "sha256": "6b3d69c4a95e0867c5faa0e43f255edaa19f1a56210b2d79ad1479a0864da4ec",
+        "bytes": 90065
       }
     },
     {
@@ -6982,12 +6905,12 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": true,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": true
       },
@@ -7144,27 +7067,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/representation-mandates-starter.zip",
-        "sha256": "130934fd34d0787d07f0929279fb6530f6819fe1f0ed6a4c368482f020d0d6ad",
-        "bytes": 101366
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -7172,6 +7082,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/representation-mandates-starter.zip",
+        "sha256": "ef23c9d86ce56a63bd1c7a8e04479d37b7f4272d3d1a52c78ca543ac0a8820b0",
+        "bytes": 186215
       }
     },
     {
@@ -8082,7 +7997,7 @@
       "id": "land-parcels",
       "title": "Cadastre and land rights",
       "task": "Record who holds which rights over a local administrative tenure unit, with an exact fractional share, the latest recorded source status, and the asserted period.",
-      "summary": "A register of who holds which rights over a parcel, with the share, the recorded status and the period.",
+      "summary": "A register of who holds which rights over an administrative tenure unit, with the share, the recorded status and the period.",
       "catalogueRows": [
         "R093",
         "R094",
@@ -8098,7 +8013,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 6,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -8337,27 +8252,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/land-parcels-starter.zip",
-        "sha256": "7f73ac4cb3bd86653b651970c00bc9994b1e8dccdf17b7ce25fe08ce72bb0e6d",
-        "bytes": 104063
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -8365,6 +8267,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/land-parcels-starter.zip",
+        "sha256": "eac602cc942a10f77705ba97a76fbb958179c363c68c07230ed41806e38594e0",
+        "bytes": 175634
       }
     },
     {
@@ -8384,7 +8291,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 5,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -8606,27 +8513,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/farmer-registry-starter.zip",
-        "sha256": "a991ab298863c0c59a4445dc4ccb684fb9b7ecd4cb4755748ccb44d262b4216b",
-        "bytes": 90870
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -8634,6 +8528,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/farmer-registry-starter.zip",
+        "sha256": "ea0143e91f3a2726c0d4ccd9d2b3b2852cf49169d67834a7d01ee10b666c2bcc",
+        "bytes": 150485
       }
     },
     {
@@ -9076,7 +8975,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -9893,7 +9792,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -10506,7 +10405,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -10838,7 +10737,7 @@
       },
       "download": {
         "path": "content/downloads/immigration-status-starter.zip",
-        "sha256": "e45a6c7d87b942ff306ae7249ac0807a9a5600c073b675c5a726c156701363d5",
+        "sha256": "769a96483c0b1b50148a5283c5978d629701fca127028de0eadd13d0a4eff0ff",
         "bytes": 150113
       }
     },
@@ -11027,8 +10926,8 @@
     {
       "id": "population-register",
       "title": "Population, citizenship and identity-linkage register",
-      "task": "This starter records a person, one already-decided citizenship recognition, and one opaque sector identifier assignment together, in one step. Staff can retrieve known records within one verified jurisdiction. It does not decide citizenship, prove nationality, register residence, link identities across authorities, or verify that a supplied identifier was cryptographically derived.",
-      "summary": "A register of people, the citizenship each has been recognized as holding, and the identifiers other sectors use for them.",
+      "task": "This starter keeps one entry per person, with their current particulars and the dated history behind them: legal names, identifiers issued by this and other bodies, citizenships and residences. A registrar can run it alone. Other services read it through narrow, purpose-bound profiles, and eSignet can use it as the identity source for sign-in. It records outcomes decided elsewhere. It does not decide births, deaths, citizenship, identity proofing or eligibility.",
+      "summary": "One entry per person with current particulars, dated names, identifiers, citizenships and residences, read by other services through narrow, purpose-bound profiles.",
       "catalogueRows": [
         "R001",
         "R002",
@@ -11039,14 +10938,14 @@
         "https://www.digitalaustria.gv.at/registerlandkarte/index.html"
       ],
       "counts": {
-        "recordTypes": 3,
-        "actions": 1,
-        "values": 7
+        "recordTypes": 5,
+        "actions": 19,
+        "values": 0
       },
       "includes": {
         "staffUi": false,
-        "evidenceCompanion": false,
-        "clients": false,
+        "evidenceCompanion": true,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -11054,15 +10953,33 @@
         {
           "id": "person",
           "label": "Person",
-          "description": "One person recorded by the population authority.",
-          "mutationMode": "create-only",
+          "description": "One person's entry with the current values that lookups and identity providers read.",
+          "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 5,
+          "fieldCount": 17,
           "fields": [
             {
-              "id": "person-code",
+              "id": "person-number",
               "type": "string",
               "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "status",
+              "type": "vocabulary-code",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "status-date",
+              "type": "date",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "status-reason",
+              "type": "vocabulary-code",
+              "required": false,
               "classification": "restricted"
             },
             {
@@ -11078,9 +10995,64 @@
               "classification": "restricted"
             },
             {
+              "id": "sex",
+              "type": "vocabulary-code",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
               "id": "date-of-birth",
               "type": "date",
               "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "date-of-birth-estimated",
+              "type": "boolean",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "country-of-birth",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "date-of-death",
+              "type": "date",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "email-address",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "phone-number",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "merged-into",
+              "type": "reference",
+              "required": false,
+              "classification": "restricted",
+              "target": "person"
+            },
+            {
+              "id": "residence-area-code",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "residence-since",
+              "type": "date",
+              "required": false,
               "classification": "restricted"
             },
             {
@@ -11090,22 +11062,21 @@
               "classification": "restricted"
             }
           ],
-          "references": []
+          "references": [
+            {
+              "field": "merged-into",
+              "target": "person"
+            }
+          ]
         },
         {
-          "id": "citizenship-registration",
-          "label": "Citizenship registration",
-          "description": "One authority's recorded recognition of citizenship for one person and period.",
-          "mutationMode": "create-only",
+          "id": "name-usage",
+          "label": "Name usage",
+          "description": "A period during which a person used a legal name.",
+          "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 7,
+          "fieldCount": 9,
           "fields": [
-            {
-              "id": "registration-code",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
             {
               "id": "person",
               "type": "reference",
@@ -11114,33 +11085,51 @@
               "target": "person"
             },
             {
-              "id": "authority",
+              "id": "given-name",
               "type": "string",
               "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "family-name",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "name-use",
+              "type": "vocabulary-code",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "change-reason",
+              "type": "vocabulary-code",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "start-date",
+              "type": "date",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "end-date",
+              "type": "date",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "source-reference",
+              "type": "string",
+              "required": false,
               "classification": "restricted"
             },
             {
               "id": "jurisdiction",
               "type": "string",
               "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "acquisition-mode",
-              "type": "vocabulary-code",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
               "classification": "restricted"
             }
           ],
@@ -11152,19 +11141,13 @@
           ]
         },
         {
-          "id": "sector-identifier-assignment",
-          "label": "Sector identifier assignment",
-          "description": "One opaque sector identifier assigned to one recorded person.",
-          "mutationMode": "create-only",
+          "id": "identifier-assignment",
+          "label": "Identifier assignment",
+          "description": "An identifier that an issuing body assigned to a person for a period.",
+          "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 9,
           "fields": [
-            {
-              "id": "assignment-code",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
             {
               "id": "person",
               "type": "reference",
@@ -11173,8 +11156,8 @@
               "target": "person"
             },
             {
-              "id": "identifier-value",
-              "type": "string",
+              "id": "identifier-type",
+              "type": "vocabulary-code",
               "required": true,
               "classification": "restricted"
             },
@@ -11185,8 +11168,8 @@
               "classification": "restricted"
             },
             {
-              "id": "derivation-method",
-              "type": "vocabulary-code",
+              "id": "identifier-value",
+              "type": "string",
               "required": true,
               "classification": "restricted"
             },
@@ -11209,6 +11192,148 @@
               "classification": "restricted"
             },
             {
+              "id": "source-reference",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            }
+          ],
+          "references": [
+            {
+              "field": "person",
+              "target": "person"
+            }
+          ]
+        },
+        {
+          "id": "citizenship",
+          "label": "Citizenship",
+          "description": "A period during which a person held the citizenship of one country.",
+          "mutationMode": "mutable",
+          "classification": "restricted",
+          "fieldCount": 7,
+          "fields": [
+            {
+              "id": "person",
+              "type": "reference",
+              "required": true,
+              "classification": "restricted",
+              "target": "person"
+            },
+            {
+              "id": "country",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "acquisition-mode",
+              "type": "vocabulary-code",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "start-date",
+              "type": "date",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "end-date",
+              "type": "date",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "source-reference",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            }
+          ],
+          "references": [
+            {
+              "field": "person",
+              "target": "person"
+            }
+          ]
+        },
+        {
+          "id": "residence",
+          "label": "Residence",
+          "description": "A period during which a person lived at a recorded place.",
+          "mutationMode": "mutable",
+          "classification": "restricted",
+          "fieldCount": 10,
+          "fields": [
+            {
+              "id": "person",
+              "type": "reference",
+              "required": true,
+              "classification": "restricted",
+              "target": "person"
+            },
+            {
+              "id": "residence-type",
+              "type": "vocabulary-code",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "country",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "area-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "address-text",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "postal-code",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "start-date",
+              "type": "date",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "end-date",
+              "type": "date",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "source-reference",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
               "id": "jurisdiction",
               "type": "string",
               "required": true,
@@ -11225,66 +11350,198 @@
       ],
       "actions": [
         {
-          "id": "record-population-entry",
-          "label": "Record population entry",
-          "description": "Atomically record a person, an already-decided citizenship recognition, and an opaque sector identifier assignment."
+          "id": "register-person",
+          "label": "Register person",
+          "description": "Atomically create a person entry and their first legal name, with an optional first main residence, identifier assignment and citizenship."
+        },
+        {
+          "id": "change-name",
+          "label": "Change legal name",
+          "description": "Close the current legal name on the effective date, open the next one and update the person's current name, atomically."
+        },
+        {
+          "id": "correct-current-name",
+          "label": "Correct current legal name",
+          "description": "Correct the spelling of the open legal name and the person's current name with it, atomically. Records no new fact."
+        },
+        {
+          "id": "correct-past-name",
+          "label": "Correct past legal name",
+          "description": "Correct the spelling of a closed legal name period. The caller states the recorded end date, so the open name is refused. The person's current name is not changed."
+        },
+        {
+          "id": "correct-name-change-date",
+          "label": "Correct date of name change",
+          "description": "Move the date on which a person's open legal name replaced the earlier one: the earlier period's end and the open period's start move together. The names do not change."
+        },
+        {
+          "id": "start-residence",
+          "label": "Start main residence",
+          "description": "Record a main residence for a person who has none open, and set the person's current residence area."
+        },
+        {
+          "id": "change-residence",
+          "label": "Change main residence",
+          "description": "Close the current main residence on the moving date and open the next one, updating the person's current residence area, atomically."
+        },
+        {
+          "id": "end-residence",
+          "label": "End main residence",
+          "description": "Close the current main residence without a successor, for example on emigration or when whereabouts are unknown; the person's status does not change."
+        },
+        {
+          "id": "start-secondary-residence",
+          "label": "Start secondary residence",
+          "description": "Record a secondary residence for a person who has none open. The person's current residence area is not changed."
+        },
+        {
+          "id": "end-secondary-residence",
+          "label": "End secondary residence",
+          "description": "Close an open secondary residence."
+        },
+        {
+          "id": "correct-main-residence",
+          "label": "Correct current main residence",
+          "description": "Correct the area code or start date of the open main residence and the person's current residence area with it, atomically. Records no new fact."
+        },
+        {
+          "id": "correct-past-residence",
+          "label": "Correct past residence",
+          "description": "Correct the area code and dates of a closed residence period of either type. The caller states the recorded end date, so an open period is refused. The person's current residence area is not changed."
+        },
+        {
+          "id": "correct-secondary-residence",
+          "label": "Correct current secondary residence",
+          "description": "Correct the area code or start date of an open secondary residence. The person's current residence area is not changed."
+        },
+        {
+          "id": "record-death",
+          "label": "Record death",
+          "description": "Record a death certified elsewhere: set the status to deceased and the date of death. Residences stay as recorded."
+        },
+        {
+          "id": "reverse-death",
+          "label": "Reverse death recorded in error",
+          "description": "Restore a deceased entry to active and clear the date of death, when the death was recorded in error."
+        },
+        {
+          "id": "correct-date-of-death",
+          "label": "Correct date of death",
+          "description": "Correct the recorded date of death of a deceased entry, and the status date with it."
+        },
+        {
+          "id": "merge-person",
+          "label": "Merge duplicate entry",
+          "description": "Mark a duplicate entry as merged into a surviving active entry. The duplicate is kept and the merge can be reversed."
+        },
+        {
+          "id": "reverse-merge",
+          "label": "Reverse merge",
+          "description": "Restore a merged entry to active and clear the surviving entry it pointed to."
+        },
+        {
+          "id": "change-status",
+          "label": "Change status",
+          "description": "Suspend, cancel or restore an entry, with a reason. Death and merging have their own Actions."
         }
       ],
       "accessProfiles": [
         {
-          "id": "recorder",
+          "id": "registrar",
           "requiredScopes": [
-            "registry:population:record"
+            "registry:population:register"
           ],
           "requiredPurposes": [
-            "population-administration"
+            "population-registration"
           ],
           "actions": [
-            "record-population-entry"
+            "register-person",
+            "change-name",
+            "correct-current-name",
+            "correct-past-name",
+            "correct-name-change-date",
+            "start-residence",
+            "change-residence",
+            "end-residence",
+            "start-secondary-residence",
+            "end-secondary-residence",
+            "correct-main-residence",
+            "correct-past-residence",
+            "correct-secondary-residence",
+            "record-death",
+            "reverse-death",
+            "correct-date-of-death",
+            "merge-person",
+            "reverse-merge",
+            "change-status"
           ],
           "recordTypes": [
             "person",
-            "citizenship-registration",
-            "sector-identifier-assignment"
+            "name-usage",
+            "identifier-assignment",
+            "citizenship",
+            "residence"
           ]
         },
         {
-          "id": "reader",
+          "id": "esignet-source",
           "requiredScopes": [
-            "registry:population:read"
+            "registry:esignet:lookup"
+          ],
+          "requiredPurposes": [],
+          "actions": [],
+          "recordTypes": [
+            "person"
+          ]
+        },
+        {
+          "id": "residence-check",
+          "requiredScopes": [
+            "registry:population:residence-check"
           ],
           "requiredPurposes": [
-            "population-administration"
+            "residence-verification"
           ],
           "actions": [],
           "recordTypes": [
-            "person",
-            "citizenship-registration",
-            "sector-identifier-assignment"
+            "person"
+          ]
+        },
+        {
+          "id": "evidence-adult-source",
+          "requiredScopes": [
+            "registry:population:evidence-adult-read"
+          ],
+          "requiredPurposes": [
+            "population-evidence-verification"
+          ],
+          "actions": [],
+          "recordTypes": [
+            "person"
+          ]
+        },
+        {
+          "id": "evidence-residence-source",
+          "requiredScopes": [
+            "registry:population:evidence-residence-read"
+          ],
+          "requiredPurposes": [
+            "population-evidence-verification"
+          ],
+          "actions": [],
+          "recordTypes": [
+            "person"
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/population-register-starter.zip",
-        "sha256": "a8829e218cc1a8f898fb1a3563d82c6d64b39359dfcb186748a111d019d3256d",
-        "bytes": 49906
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -11292,6 +11549,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/population-register-starter.zip",
+        "sha256": "6fb7d8e2182f03151aeae30ab9e4360983df345221f00f0e3edcf073f8ada87c",
+        "bytes": 769223
       }
     },
     {
@@ -12992,7 +13254,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -13129,27 +13391,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/water-bodies-and-monitoring-sites-starter.zip",
-        "sha256": "94dde931ae09fb8c3883d2a340de71c9618d11b3d3f44ebd3dc8cb89349ed165",
-        "bytes": 104754
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -13157,6 +13406,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/water-bodies-and-monitoring-sites-starter.zip",
+        "sha256": "642627db5b5004ce2511d7df49ed1e14d4e49e4684ed93df2156f27ef644e87d",
+        "bytes": 167546
       }
     },
     {
@@ -13177,7 +13431,7 @@
       "counts": {
         "recordTypes": 4,
         "actions": 6,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": true,
@@ -13371,8 +13625,8 @@
         },
         {
           "id": "supporting-document-filing",
-          "label": "Supporting document filing",
-          "description": "A supplied authorization document filed against an existing facility-authorization; no authenticity or approval conclusion.",
+          "label": "Supporting document",
+          "description": "One supporting document added to a facility authorization. The file itself stays with the request.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 4,
@@ -13440,7 +13694,7 @@
         {
           "id": "add-supporting-document",
           "label": "Add an authorization document",
-          "description": "File one supplied authorization document against an existing facility-authorization without changing it."
+          "description": "Add one supplied authorization document to an existing facility authorization without changing it."
         }
       ],
       "accessProfiles": [
@@ -13509,27 +13763,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/health-facilities-starter.zip",
-        "sha256": "7ca8ea12daaa23e7434b63b87004ab15e36bcfb06068292c0b79565d33d893c4",
-        "bytes": 189912
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -13537,6 +13778,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/health-facilities-starter.zip",
+        "sha256": "96a0ae34c26e6b6c07ac89bfc56a92bd3c476cfe393f4e89e0524f59ecfb462b",
+        "bytes": 309137
       }
     },
     {
@@ -13557,12 +13803,12 @@
       "counts": {
         "recordTypes": 3,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": true,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": true
       },
@@ -13810,27 +14056,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/education-institutions-starter.zip",
-        "sha256": "e7cf7579454d4e51b88c575307d3175b2d4fcb781572f63664c5bb30b0f58d72",
-        "bytes": 95000
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -13838,6 +14071,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/education-institutions-starter.zip",
+        "sha256": "52628f3b8ee92f76ac4b98bf0d432da87da5577e33314d4ce4a3edf9782d2bb1",
+        "bytes": 172779
       }
     },
     {
@@ -15058,7 +15296,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -15189,27 +15427,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/public-disclosure-filings-starter.zip",
-        "sha256": "1c54f92f15d40594d41167bb3a8d7b664316a0c42b72c90a1924d983750d84f0",
-        "bytes": 72883
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -15217,6 +15442,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/public-disclosure-filings-starter.zip",
+        "sha256": "8758372c00a2a458f11bb844098f5f55a31475ddc30ff97d8b85e95370002fda",
+        "bytes": 129265
       }
     },
     {
@@ -16120,7 +16350,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -16386,7 +16616,7 @@
       },
       "download": {
         "path": "content/downloads/donation-preferences-directives-starter.zip",
-        "sha256": "26ed0b722d69dddcb59b63ff2973a15deabb8c8ce6f2851f81d1e3ff3f945c21",
+        "sha256": "a6706f640185e399875aa385d2c9d9ab9ede0cbfb3ea7f67cc2e6b44477b2f9a",
         "bytes": 174702
       }
     },
@@ -16411,7 +16641,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -16702,7 +16932,7 @@
       },
       "download": {
         "path": "content/downloads/qualification-specifications-starter.zip",
-        "sha256": "5450a07df86e5485d74658934b5047afaff7c200f29f99ab1571f68728f7ed76",
+        "sha256": "04da18cab289b9d605e80f9b184d55ab330faa678783aff8e4b42adfa536cb4d",
         "bytes": 162463
       }
     },
@@ -17167,7 +17397,7 @@
       "counts": {
         "recordTypes": 1,
         "actions": 3,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -17310,27 +17540,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/geographic-reference-starter.zip",
-        "sha256": "6251b19b93c87148d654dc43ba7b4bd201b244a7776db5aad856bc18303899e4",
-        "bytes": 67959
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -17338,6 +17555,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/geographic-reference-starter.zip",
+        "sha256": "83efbbf5c4261fcb89e4db0b74e2b0b946ec1b819d689630ad4faf66540fd531",
+        "bytes": 118853
       }
     },
     {
@@ -17356,12 +17578,12 @@
       "counts": {
         "recordTypes": 1,
         "actions": 2,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": true,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": true
       },
@@ -17506,27 +17728,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/plant-protection-products-starter.zip",
-        "sha256": "56eeaa16fcf13c9c3aa68876e816f0818a3652d75332fa97f3e9eadb2f37d46c",
-        "bytes": 83935
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -17534,6 +17743,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/plant-protection-products-starter.zip",
+        "sha256": "44ab2f3d171fd0bb87e641e5bbcd11f7310fb312598109f8127850602a6e8b2f",
+        "bytes": 145455
       }
     },
     {
@@ -17957,8 +18171,8 @@
       }
     },
     {
-      "id": "social-registry",
-      "title": "Social registry and programme enrollment",
+      "id": "programme-enrollment",
+      "title": "Programme enrollment register",
       "task": "This starter records a confirmed social-protection programme enrollment after the responsible authority has made the eligibility and enrollment decisions. It does not assess eligibility, calculate benefits, or disclose household profiles. Beneficiary and decision URIs remain external references.",
       "summary": "A register of confirmed programme enrollments, recorded after the responsible authority has decided eligibility.",
       "catalogueRows": [
@@ -17969,15 +18183,14 @@
         "R053"
       ],
       "sourceUrls": [
-        "https://www.gov.br/pt-br/servicos/solicitar-cessao-de-dados-identificados-do-cadastro-unico",
         "https://datacatalogue.gov.ie/dataset/seniors-alert-scheme-database",
         "https://www.digitalaustria.gv.at/registerlandkarte/index.html",
         "https://datacatalogue.gov.ie/dataset/social-protection-schemes"
       ],
       "counts": {
         "recordTypes": 1,
-        "actions": 1,
-        "values": 7
+        "actions": 2,
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -17991,9 +18204,9 @@
           "id": "programme-enrollment",
           "label": "Programme enrollment",
           "description": "Records a confirmed social-protection programme enrollment after the responsible authority has made the eligibility and enrollment decisions.",
-          "mutationMode": "create-only",
+          "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 8,
+          "fieldCount": 10,
           "fields": [
             {
               "id": "enrollment-code",
@@ -18042,6 +18255,18 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "status-effective-on",
+              "type": "date",
+              "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "status-source-reference",
+              "type": "string",
+              "required": false,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -18052,19 +18277,25 @@
           "id": "record-confirmed-enrollment",
           "label": "Record confirmed enrollment",
           "description": "Record an external authority decision as an immediate registry effect."
+        },
+        {
+          "id": "record-enrollment-status",
+          "label": "Record enrollment status",
+          "description": "Record a later enrollment status decided by the programme authority together with its effective date and source reference."
         }
       ],
       "accessProfiles": [
         {
           "id": "recorder",
           "requiredScopes": [
-            "registry:social-registry:record"
+            "registry:programme-enrollment:record"
           ],
           "requiredPurposes": [
             "social-programme-administration"
           ],
           "actions": [
-            "record-confirmed-enrollment"
+            "record-confirmed-enrollment",
+            "record-enrollment-status"
           ],
           "recordTypes": [
             "programme-enrollment"
@@ -18073,7 +18304,7 @@
         {
           "id": "reader",
           "requiredScopes": [
-            "registry:social-registry:read"
+            "registry:programme-enrollment:read"
           ],
           "requiredPurposes": [
             "social-programme-administration"
@@ -18084,27 +18315,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/social-registry-starter.zip",
-        "sha256": "b019128256277bc2ad7ad8be4af99995933bacb22ede327e1db002cecc6fa149",
-        "bytes": 34435
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -18112,6 +18330,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/programme-enrollment-starter.zip",
+        "sha256": "ad7d933c1b9ff1b1e1bd0e345c6417a080415c445bc7205942e280a9dd98455d",
+        "bytes": 82884
       }
     },
     {
@@ -18134,7 +18357,7 @@
       "counts": {
         "recordTypes": 3,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
@@ -18369,27 +18592,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/business-register-starter.zip",
-        "sha256": "8f3646d755d04517d6d7cd51d9d56950f5cb30fa34632e8dfed6d5f9c29d8ad6",
-        "bytes": 133956
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -18397,6 +18607,11 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/business-register-starter.zip",
+        "sha256": "3e20090c806df68f990493e8c787015f26b66aedc0fe519db3d3ac7e623269a5",
+        "bytes": 244207
       }
     },
     {
@@ -20328,12 +20543,12 @@
       "counts": {
         "recordTypes": 3,
         "actions": 4,
-        "values": 7
+        "values": 0
       },
       "includes": {
         "staffUi": false,
         "evidenceCompanion": true,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": true
       },
@@ -20623,27 +20838,14 @@
           ]
         }
       ],
-      "valuesKeys": [
-        "projectId",
-        "title",
-        "canonicalBaseIri",
-        "apiEndpointUrl",
-        "authorityUri",
-        "authorityName",
-        "jurisdictionUri"
-      ],
-      "download": {
-        "path": "content/downloads/environmental-permits-starter.zip",
-        "sha256": "34b75df527be4b4acd898feda0596bf696f82c29c5c376884ad09efe9d0e6c7a",
-        "bytes": 120121
-      },
-      "format": "template",
+      "valuesKeys": [],
+      "format": "project",
       "source": {
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-          "version": "0.44.0"
+          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+          "version": "0.58.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -20651,66 +20853,87 @@
           "version": "0.3.0",
           "license": "CC-BY-4.0"
         }
+      },
+      "download": {
+        "path": "content/downloads/environmental-permits-starter.zip",
+        "sha256": "7b7321e314522ed1c28253869a8727097505052e8c61632a44288f5c2cd8e77b",
+        "bytes": 241476
       }
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
-    "templateAssetPin": {
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
-      "starterCount": 84
-    },
+    "projectCatalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
     "promotedIds": [
       "administrative-metadata-catalogue",
       "aircraft-register",
       "alerts-watchlist",
+      "animal-health-status",
       "aviation-obstacles",
       "bank-account-register",
       "beneficial-ownership",
+      "business-register",
       "central-credit-register",
       "clinical-trials",
       "collateral-interests",
+      "companion-animals",
       "contact-preferences",
       "cooling-towers",
       "criminal-records",
       "diplomatic-accreditation",
       "donation-preferences-directives",
       "driver-licensing",
+      "education-institutions",
       "emas-register",
       "energy-performance-certificates",
       "energy-provider-registrations",
       "environmental-enforcement",
+      "environmental-permits",
+      "farmer-registry",
       "financial-services-register",
       "firearms-possessors",
       "food-business-establishments",
       "forestry-register",
+      "geographic-reference",
       "guarantees-of-origin",
+      "health-facilities",
       "hunter-register",
       "identity-documents",
       "immigration-status",
       "industrial-property-rights",
       "insolvency-and-inhibitions",
       "land-environmental-designations",
+      "land-parcels",
+      "learner-records",
       "livestock-movement",
+      "medical-device-actors-certificates",
+      "medicine-shortages",
       "planning-register",
+      "plant-protection-products",
+      "population-register",
+      "programme-enrollment",
       "property-valuations",
+      "public-disclosure-filings",
+      "public-funding-state-aid",
       "public-organizations",
+      "public-transport-stops",
       "qualification-specifications",
       "radiation-protection",
       "railway-registers",
       "registered-legal-instruments",
       "rented-housing-registration",
+      "representation-mandates",
       "reservoirs",
       "seed-certification",
       "ship-register",
       "social-insurance-contributors",
       "statistical-business-register",
       "statutory-organization-listings",
+      "supplier-prequalification",
       "tax-regime-catalogue",
       "taxpayer-registration",
       "vehicle-titles",
-      "voter-registration"
+      "voter-registration",
+      "water-bodies-and-monitoring-sites"
     ]
   }
 }

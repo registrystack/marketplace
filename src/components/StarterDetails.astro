@@ -5,7 +5,7 @@ const isProject = starter.format === 'project';
 const label = id => starter.recordTypes.find(type => type.id === id)?.label || words(id);
 const fieldTypes = { string: 'Text', text: 'Long text', date: 'Date', 'vocabulary-code': 'Code from a list', boolean: 'Yes or no', int64: 'Whole number', decimal: 'Number', 'crs84-point': 'Map point' };
 const classifications = { public: 'Public', internal: 'Staff only', restricted: 'Restricted' };
-const parts = { staffUi: 'Staff interface', evidenceCompanion: 'Evidence companion', clients: 'Client examples', statistics: 'Statistics', modules: isProject ? 'Modules enabled by default' : 'Modules' };
+const parts = { staffUi: 'Staff UI configuration', evidenceCompanion: 'Evidence companion', clients: 'Client examples', statistics: 'Statistics', modules: isProject ? 'Modules enabled by default' : 'Modules' };
 const mutationModes = { 'create-only': 'Added once, never changed', mutable: 'Can be changed' };
 const sourceLabel = value => {
   const url = new URL(value);
@@ -149,6 +149,7 @@ const sourceLabel = value => {
     <div class="mp-setup-grid">
       <div class="mp-setup-block">
         <h3>{isProject ? 'Project components' : 'Optional components'}</h3>
+        {starter.includes.staffUi && <p>The staff interface requires a compatible host and human sign-in. See the configuration guide in ui/README.md.</p>}
         <dl class="mp-fields" data-optional-components>
           {Object.entries(parts).map(([key, title]) => <div><dt>{title}</dt><dd>{starter.includes[key] ? 'Included' : 'Not included'}</dd></div>)}
         </dl>

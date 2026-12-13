@@ -2,16 +2,15 @@
   "animal-health-status": {
     "kind": "starter",
     "assetPath": "content/downloads/animal-health-status-starter.zip",
-    "sha256": "8887a38a679cc03f63921357b7b47477a22e224246a3630a4bf12d95e01a6692",
-    "bytes": 90204,
+    "sha256": "3d8891da939a992959adc826f557863af70e6429873ee20e10d18ec63e48baaa",
+    "bytes": 152198,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -20,22 +19,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow animal-health-status-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open animal-health-status-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "companion-animals": {
     "kind": "starter",
     "assetPath": "content/downloads/companion-animals-starter.zip",
-    "sha256": "e021aad7c784bbbbdec087a57ee6e4e8c6ae5f5e2e5d5a8252343716b2760c24",
-    "bytes": 115108,
+    "sha256": "06cc3ea9b02922dbc7c51c3b43b27df5127c36dd32823702d840189cb57e1e49",
+    "bytes": 168931,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -44,8 +42,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow companion-animals-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open companion-animals-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "emas-register": {
     "kind": "starter",
@@ -54,7 +52,7 @@
     "bytes": 145885,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -77,7 +75,7 @@
     "bytes": 89534,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -96,16 +94,15 @@
   "supplier-prequalification": {
     "kind": "starter",
     "assetPath": "content/downloads/supplier-prequalification-starter.zip",
-    "sha256": "891d4ce0db43231fd97153a5c6e408d6c21e282f800168742e5a584c326e0460",
-    "bytes": 117963,
+    "sha256": "67177f3947d2dc391e5505fab0c62fe4cc4219dfbd5da28f057818049e3cbe3a",
+    "bytes": 210209,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -114,8 +111,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow supplier-prequalification-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open supplier-prequalification-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "taxpayer-registration": {
     "kind": "starter",
@@ -124,7 +121,7 @@
     "bytes": 85588,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -147,7 +144,7 @@
     "bytes": 163810,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -170,7 +167,7 @@
     "bytes": 88047,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -193,7 +190,7 @@
     "bytes": 83260,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -213,11 +210,11 @@
   "driver-licensing": {
     "kind": "starter",
     "assetPath": "content/downloads/driver-licensing-starter.zip",
-    "sha256": "cbb68bfcaaeeeac2712eb434512cc9b4a2db7cb3fe190cd450bf73e4181a3364",
+    "sha256": "2e3f90ec683437c00ca940a2c4b6057512b2a92640a6d1b24e6ecc9e4a4d9340",
     "bytes": 113414,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -236,11 +233,11 @@
   "contact-preferences": {
     "kind": "starter",
     "assetPath": "content/downloads/contact-preferences-starter.zip",
-    "sha256": "b2979595a2afe1906af9c9748ae404b81a3ad6d4893860b5042786691ff25951",
+    "sha256": "3c90cee0d7c63f2a07604b08ff815db1d30c17a14a06cc3cd9aef8df2f072734",
     "bytes": 151485,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -263,7 +260,7 @@
     "bytes": 91273,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -282,16 +279,15 @@
   "learner-records": {
     "kind": "starter",
     "assetPath": "content/downloads/learner-records-starter.zip",
-    "sha256": "695e6e1c7cc4a0ac7ccf2e8bd844111558290e9b7977faf0b49fbd8ed17c69c7",
-    "bytes": 89384,
+    "sha256": "f8d5cf1370c6f75170c0560a047f359e11e4289843918aa8381f369c4589712d",
+    "bytes": 158484,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -300,22 +296,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow learner-records-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open learner-records-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "medical-device-actors-certificates": {
     "kind": "starter",
     "assetPath": "content/downloads/medical-device-actors-certificates-starter.zip",
-    "sha256": "3bbeb9ad92bf9b33b8d007198cc679544ec3e15ca5337867d37a4305a7f90048",
-    "bytes": 68109,
+    "sha256": "28fab122db357a38ed1fd299400624aedacd9f608f0c2e22a7bce8e69123a5ce",
+    "bytes": 136250,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -324,22 +319,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow medical-device-actors-certificates-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open medical-device-actors-certificates-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "public-funding-state-aid": {
     "kind": "starter",
     "assetPath": "content/downloads/public-funding-state-aid-starter.zip",
-    "sha256": "19c3702d93a8432a900042c47e5636c2d93bc24113f77668711e86885e83f047",
-    "bytes": 73718,
+    "sha256": "8666d3c3ff14e43d284200bc455e1a94a0599c2523aa7e688b14a373a09e73ea",
+    "bytes": 95451,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -348,8 +342,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow public-funding-state-aid-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open public-funding-state-aid-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "public-organizations": {
     "kind": "starter",
@@ -358,7 +352,7 @@
     "bytes": 79510,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -381,7 +375,7 @@
     "bytes": 64488,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -404,7 +398,7 @@
     "bytes": 92289,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -427,7 +421,7 @@
     "bytes": 68013,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -450,7 +444,7 @@
     "bytes": 70057,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -473,7 +467,7 @@
     "bytes": 61530,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -496,7 +490,7 @@
     "bytes": 93139,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -519,7 +513,7 @@
     "bytes": 94976,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -542,7 +536,7 @@
     "bytes": 62882,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -565,7 +559,7 @@
     "bytes": 67080,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -584,11 +578,11 @@
   "hunter-register": {
     "kind": "starter",
     "assetPath": "content/downloads/hunter-register-starter.zip",
-    "sha256": "7529149ace2997e5aa698b566d629a16241c0ff0c66da902185909e3122797dd",
+    "sha256": "50299ed078488c1f4e47bc5727a8b1bc7116db994bde745eb46bdfaf0f678775",
     "bytes": 112095,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -611,7 +605,7 @@
     "bytes": 89106,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -631,16 +625,15 @@
   "medicine-shortages": {
     "kind": "starter",
     "assetPath": "content/downloads/medicine-shortages-starter.zip",
-    "sha256": "5d8548856c28dccc9ff976b14199caf33f9c62dcb5ca0c239e9531f91b81f5d3",
-    "bytes": 84305,
+    "sha256": "7c23eb5acf8a9e8b521ab68115159c07564fa99beede01940010291512242869",
+    "bytes": 138359,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -649,8 +642,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow medicine-shortages-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open medicine-shortages-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "mining-cadastre": {
     "kind": "starter",
@@ -659,7 +652,7 @@
     "bytes": 67675,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -683,7 +676,7 @@
     "bytes": 64538,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -702,16 +695,15 @@
   "public-transport-stops": {
     "kind": "starter",
     "assetPath": "content/downloads/public-transport-stops-starter.zip",
-    "sha256": "84026682bb04432a2a883459ab4904d228f114bac25e8af8b25ce1311580a38f",
-    "bytes": 67113,
+    "sha256": "6b3d69c4a95e0867c5faa0e43f255edaa19f1a56210b2d79ad1479a0864da4ec",
+    "bytes": 90065,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -720,22 +712,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow public-transport-stops-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open public-transport-stops-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "representation-mandates": {
     "kind": "starter",
     "assetPath": "content/downloads/representation-mandates-starter.zip",
-    "sha256": "130934fd34d0787d07f0929279fb6530f6819fe1f0ed6a4c368482f020d0d6ad",
-    "bytes": 101366,
+    "sha256": "ef23c9d86ce56a63bd1c7a8e04479d37b7f4272d3d1a52c78ca543ac0a8820b0",
+    "bytes": 186215,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -744,8 +735,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow representation-mandates-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open representation-mandates-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "tax-regime-catalogue": {
     "kind": "starter",
@@ -754,7 +745,7 @@
     "bytes": 67329,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -777,7 +768,7 @@
     "bytes": 81039,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -801,7 +792,7 @@
     "bytes": 186906,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -821,16 +812,15 @@
   "land-parcels": {
     "kind": "starter",
     "assetPath": "content/downloads/land-parcels-starter.zip",
-    "sha256": "7f73ac4cb3bd86653b651970c00bc9994b1e8dccdf17b7ce25fe08ce72bb0e6d",
-    "bytes": 104063,
+    "sha256": "eac602cc942a10f77705ba97a76fbb958179c363c68c07230ed41806e38594e0",
+    "bytes": 175634,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -839,22 +829,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow land-parcels-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open land-parcels-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "farmer-registry": {
     "kind": "starter",
     "assetPath": "content/downloads/farmer-registry-starter.zip",
-    "sha256": "a991ab298863c0c59a4445dc4ccb684fb9b7ecd4cb4755748ccb44d262b4216b",
-    "bytes": 90870,
+    "sha256": "ea0143e91f3a2726c0d4ccd9d2b3b2852cf49169d67834a7d01ee10b666c2bcc",
+    "bytes": 150485,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -863,8 +852,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow farmer-registry-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open farmer-registry-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "social-insurance-contributors": {
     "kind": "starter",
@@ -873,7 +862,7 @@
     "bytes": 141177,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -896,7 +885,7 @@
     "bytes": 143959,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -919,7 +908,7 @@
     "bytes": 105650,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -942,7 +931,7 @@
     "bytes": 137916,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -965,7 +954,7 @@
     "bytes": 102552,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -988,7 +977,7 @@
     "bytes": 108116,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1008,11 +997,11 @@
   "immigration-status": {
     "kind": "starter",
     "assetPath": "content/downloads/immigration-status-starter.zip",
-    "sha256": "e45a6c7d87b942ff306ae7249ac0807a9a5600c073b675c5a726c156701363d5",
+    "sha256": "769a96483c0b1b50148a5283c5978d629701fca127028de0eadd13d0a4eff0ff",
     "bytes": 150113,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1035,7 +1024,7 @@
     "bytes": 95817,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1054,16 +1043,15 @@
   "population-register": {
     "kind": "starter",
     "assetPath": "content/downloads/population-register-starter.zip",
-    "sha256": "a8829e218cc1a8f898fb1a3563d82c6d64b39359dfcb186748a111d019d3256d",
-    "bytes": 49906,
+    "sha256": "6fb7d8e2182f03151aeae30ab9e4360983df345221f00f0e3edcf073f8ada87c",
+    "bytes": 769223,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1072,8 +1060,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow population-register-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open population-register-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "pharmaceutical-operator-licensing": {
     "kind": "starter",
@@ -1082,7 +1070,7 @@
     "bytes": 83550,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1106,7 +1094,7 @@
     "bytes": 102599,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1129,7 +1117,7 @@
     "bytes": 150643,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1152,7 +1140,7 @@
     "bytes": 66346,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1175,7 +1163,7 @@
     "bytes": 66702,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1198,7 +1186,7 @@
     "bytes": 65949,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1221,7 +1209,7 @@
     "bytes": 69039,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1244,7 +1232,7 @@
     "bytes": 85012,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1264,16 +1252,15 @@
   "water-bodies-and-monitoring-sites": {
     "kind": "starter",
     "assetPath": "content/downloads/water-bodies-and-monitoring-sites-starter.zip",
-    "sha256": "94dde931ae09fb8c3883d2a340de71c9618d11b3d3f44ebd3dc8cb89349ed165",
-    "bytes": 104754,
+    "sha256": "642627db5b5004ce2511d7df49ed1e14d4e49e4684ed93df2156f27ef644e87d",
+    "bytes": 167546,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1282,22 +1269,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow water-bodies-and-monitoring-sites-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open water-bodies-and-monitoring-sites-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "health-facilities": {
     "kind": "starter",
     "assetPath": "content/downloads/health-facilities-starter.zip",
-    "sha256": "7ca8ea12daaa23e7434b63b87004ab15e36bcfb06068292c0b79565d33d893c4",
-    "bytes": 189912,
+    "sha256": "96a0ae34c26e6b6c07ac89bfc56a92bd3c476cfe393f4e89e0524f59ecfb462b",
+    "bytes": 309137,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1306,22 +1292,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow health-facilities-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open health-facilities-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "education-institutions": {
     "kind": "starter",
     "assetPath": "content/downloads/education-institutions-starter.zip",
-    "sha256": "e7cf7579454d4e51b88c575307d3175b2d4fcb781572f63664c5bb30b0f58d72",
-    "bytes": 95000,
+    "sha256": "52628f3b8ee92f76ac4b98bf0d432da87da5577e33314d4ce4a3edf9782d2bb1",
+    "bytes": 172779,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1330,8 +1315,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow education-institutions-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open education-institutions-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "collateral-interests": {
     "kind": "starter",
@@ -1340,7 +1325,7 @@
     "bytes": 167452,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1363,7 +1348,7 @@
     "bytes": 65604,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1386,7 +1371,7 @@
     "bytes": 94700,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1410,7 +1395,7 @@
     "bytes": 64876,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1433,7 +1418,7 @@
     "bytes": 113471,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1452,16 +1437,15 @@
   "public-disclosure-filings": {
     "kind": "starter",
     "assetPath": "content/downloads/public-disclosure-filings-starter.zip",
-    "sha256": "1c54f92f15d40594d41167bb3a8d7b664316a0c42b72c90a1924d983750d84f0",
-    "bytes": 72883,
+    "sha256": "8758372c00a2a458f11bb844098f5f55a31475ddc30ff97d8b85e95370002fda",
+    "bytes": 129265,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1470,8 +1454,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow public-disclosure-filings-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open public-disclosure-filings-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "planning-register": {
     "kind": "starter",
@@ -1480,7 +1464,7 @@
     "bytes": 139268,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1503,7 +1487,7 @@
     "bytes": 60516,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1526,7 +1510,7 @@
     "bytes": 82118,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1550,7 +1534,7 @@
     "bytes": 68869,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1570,11 +1554,11 @@
   "donation-preferences-directives": {
     "kind": "starter",
     "assetPath": "content/downloads/donation-preferences-directives-starter.zip",
-    "sha256": "26ed0b722d69dddcb59b63ff2973a15deabb8c8ce6f2851f81d1e3ff3f945c21",
+    "sha256": "a6706f640185e399875aa385d2c9d9ab9ede0cbfb3ea7f67cc2e6b44477b2f9a",
     "bytes": 174702,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1593,11 +1577,11 @@
   "qualification-specifications": {
     "kind": "starter",
     "assetPath": "content/downloads/qualification-specifications-starter.zip",
-    "sha256": "5450a07df86e5485d74658934b5047afaff7c200f29f99ab1571f68728f7ed76",
+    "sha256": "04da18cab289b9d605e80f9b184d55ab330faa678783aff8e4b42adfa536cb4d",
     "bytes": 162463,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1620,7 +1604,7 @@
     "bytes": 89314,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1644,7 +1628,7 @@
     "bytes": 73369,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1663,16 +1647,15 @@
   "geographic-reference": {
     "kind": "starter",
     "assetPath": "content/downloads/geographic-reference-starter.zip",
-    "sha256": "6251b19b93c87148d654dc43ba7b4bd201b244a7776db5aad856bc18303899e4",
-    "bytes": 67959,
+    "sha256": "83efbbf5c4261fcb89e4db0b74e2b0b946ec1b819d689630ad4faf66540fd531",
+    "bytes": 118853,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1681,22 +1664,21 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow geographic-reference-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open geographic-reference-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "plant-protection-products": {
     "kind": "starter",
     "assetPath": "content/downloads/plant-protection-products-starter.zip",
-    "sha256": "56eeaa16fcf13c9c3aa68876e816f0818a3652d75332fa97f3e9eadb2f37d46c",
-    "bytes": 83935,
+    "sha256": "44ab2f3d171fd0bb87e641e5bbcd11f7310fb312598109f8127850602a6e8b2f",
+    "bytes": 145455,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1705,8 +1687,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow plant-protection-products-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open plant-protection-products-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "firearms-possessors": {
     "kind": "starter",
@@ -1715,7 +1697,7 @@
     "bytes": 85175,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1738,7 +1720,7 @@
     "bytes": 78242,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1754,43 +1736,18 @@
     "format": "Native BReg project",
     "nativeUse": "Extract the archive and open statistical-business-register-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
-  "social-registry": {
-    "kind": "starter",
-    "assetPath": "content/downloads/social-registry-starter.zip",
-    "sha256": "b019128256277bc2ad7ad8be4af99995933bacb22ede327e1db002cecc6fa149",
-    "bytes": 34435,
-    "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
-      "breg": {
-        "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
-      },
-      "publicschema": {
-        "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
-        "version": "0.3.0",
-        "license": "CC-BY-4.0"
-      }
-    },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow social-registry-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
-  },
   "business-register": {
     "kind": "starter",
     "assetPath": "content/downloads/business-register-starter.zip",
-    "sha256": "8f3646d755d04517d6d7cd51d9d56950f5cb30fa34632e8dfed6d5f9c29d8ad6",
-    "bytes": 133956,
+    "sha256": "3e20090c806df68f990493e8c787015f26b66aedc0fe519db3d3ac7e623269a5",
+    "bytes": 244207,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1799,8 +1756,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow business-register-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open business-register-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "radiation-protection": {
     "kind": "starter",
@@ -1809,7 +1766,7 @@
     "bytes": 129076,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1832,7 +1789,7 @@
     "bytes": 63096,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1855,7 +1812,7 @@
     "bytes": 84851,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1879,7 +1836,7 @@
     "bytes": 138887,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1902,7 +1859,7 @@
     "bytes": 167909,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1925,7 +1882,7 @@
     "bytes": 70514,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "1f3fbdcea0c2344972e3e9d50553c2beaedd83a35cb930fcfdc7c97be6eb8cee",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1945,16 +1902,15 @@
   "environmental-permits": {
     "kind": "starter",
     "assetPath": "content/downloads/environmental-permits-starter.zip",
-    "sha256": "34b75df527be4b4acd898feda0596bf696f82c29c5c376884ad09efe9d0e6c7a",
-    "bytes": 120121,
+    "sha256": "7b7321e314522ed1c28253869a8727097505052e8c61632a44288f5c2cd8e77b",
+    "bytes": 241476,
     "source": {
-      "kind": "Registry Studio pinned starter catalogue export",
-      "catalogueSha256": "6e769c8c0e681a49b48fcbe6bf43436759b991d2c8e57111d31ff4e8f020a199",
-      "assetSetTreeSha256": "2190edb25bb846ece5748af91fe1a7c8b2cd2d06d1a052e5b69a9893878fe712",
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
-        "revision": "bae18995d0f00eba35d7b96629a56e051ac3d0df",
-        "version": "0.44.0"
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1963,8 +1919,8 @@
         "license": "CC-BY-4.0"
       }
     },
-    "format": "Registry Studio starter ZIP",
-    "nativeUse": "Extract the archive, follow environmental-permits-starter/README.md, and use its project/ directory as the native starter source with matching Registry Studio and Registry Stack versions."
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open environmental-permits-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   },
   "dhis2-tracker": {
     "sha256": "5aade4a844443f9bc9b8ed3255874771ac3d7a76596bdf7a7d8525d7e2063cc8",
@@ -2001,5 +1957,28 @@
     "format": "Registry Adapter pack source ZIP (AdapterPack v1alpha1)",
     "nativeUse": "Extract the archive, review odk-central/README.md, and pin odk-central/pack.yaml through the normal Adapter job and project workflow. Run adapterctl job check against the adopting job; this source pack has not been exercised against an ODK Central server.",
     "assetPath": "content/downloads/odk-central-adapter-pack.zip"
+  },
+  "programme-enrollment": {
+    "kind": "starter",
+    "assetPath": "content/downloads/programme-enrollment-starter.zip",
+    "sha256": "ad7d933c1b9ff1b1e1bd0e345c6417a080415c445bc7205942e280a9dd98455d",
+    "bytes": 82884,
+    "source": {
+      "kind": "Native BReg project export",
+      "catalogueSha256": "fc7e66e945f33ac8105af5b8431a57890dda5befe0f6fe4a66893b2b88742453",
+      "breg": {
+        "repository": "https://github.com/registrystack/registry-stack.git",
+        "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
+        "version": "0.58.0"
+      },
+      "publicschema": {
+        "repository": "https://github.com/PublicSchema/publicschema.org",
+        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "version": "0.3.0",
+        "license": "CC-BY-4.0"
+      }
+    },
+    "format": "Native BReg project",
+    "nativeUse": "Extract the archive and open programme-enrollment-starter/README.md. Run its checks with Registry Stack 0.58.0 from the directory containing registry.yaml."
   }
 }
