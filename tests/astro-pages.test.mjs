@@ -16,7 +16,9 @@ test('Astro generates all archive-matched starters and rich native detail', () =
     assert.ok(page.includes(starter.source.publicschema.revision), starter.id);
     assert.ok(page.includes('/blob/' + starter.source.breg.revision + '/products/breg/README.md'), starter.id);
     if (starter.format === 'project') {
-      assert.ok(page.includes(starter.source.publicschema.selectionSha256), starter.id);
+      const selection = starter.source.publicschema.selectionSha256;
+      assert.equal(page.includes('PublicSchema selection checksum'), Boolean(selection), starter.id);
+      if (selection) assert.ok(page.includes(selection), starter.id);
       assert.ok(page.includes('Project components'), starter.id);
       assert.ok(instructions.includes('rstack breg check . --runtime-config runtime.example.yaml --deny-warnings'), starter.id);
       assert.ok(!instructions.includes('Studio and native tooling instructions'), starter.id);

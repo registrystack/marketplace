@@ -16,7 +16,7 @@ The default and pull-request builds load no analytics, shared consent bridge, or
 
 ## Catalogue and pages
 
-- 84 registry starters. Fourteen are native Base Registry Engine 0.58.0 projects. The other 70 are templates from the pinned Studio 0.44.0 catalogue. Each starter records its own product and PublicSchema revisions.
+- 84 registry starters. Fourteen native Base Registry Engine 0.58.0 projects include a pinned PublicSchema selection. Reviewed conversions use the same engine and keep their original PublicSchema attribution. Remaining templates use the pinned Studio 0.44.0 catalogue. Each starter records its own product and PublicSchema revisions.
 - Three integration and Evidence source packs, plus one paid service kit marked coming soon.
 - Seven solution collections, covering every starter exactly once and linking to the main website's solution narratives.
 - Static Astro pages generated from checked JSON data, including records, fields, permitted Actions, access profiles, included components, configuration values, references, and attribution.
@@ -55,7 +55,9 @@ To refresh the native projects, start with the existing private template and int
 
     node scripts/sync-starters.mjs --export-root /absolute/export --catalogue-sha256 <reviewed-catalogue-sha256>
 
-The importer checks the catalogue digest, the exact set of project IDs, product revisions, PublicSchema selections, and all 87 archive checksums and contents before writing. It copies native project archives unchanged. Template rows in the upstream export are ignored so the existing template metadata and bytes stay paired. The seven collections and all three integration archives stay in place. Run npm run check after importing.
+To convert additional templates, append `--promote id-one,id-two` with the exact reviewed starter IDs. The export must contain all existing projects and precisely those additions as projects. A missing project, a downgrade to a template, an unrequested project or a renamed project stops the import. Use the existing marketplace IDs to preserve URLs. Review the list in `marketplaceImport.promotedIds` with the metadata changes. Later refreshes require those projects without repeating the flag.
+
+Each conversion retains its original PublicSchema revision and licence. Only projects generated from a PublicSchema selection include a selection checksum and derivation files. The importer checks the catalogue digest, project IDs, product revisions, attribution, applicable selections, and all 87 archive checksums and contents before writing. It copies native project archives unchanged. Template rows in the upstream export are ignored so the existing template metadata and bytes stay paired. The seven collections and all three integration archives stay in place. Run npm run check after importing.
 
 CI and clean-checkout checks do not need the local archives. The explicit check:archives gate still requires all 87 source archives and fails if they are absent. The build generates pages from the checked JSON catalogue.
 
@@ -65,7 +67,7 @@ CI and clean-checkout checks do not need the local archives. The explicit check:
 
 Start npm run dev before test:e2e. Browser checks cover catalogue filters, solution collections, useful old fragments, Studio instructions, contribution drafts, request popups, blocked archive URLs, missing pages, and responsive widths. test:funnel builds a separate temporary fixture and intercepts every canonical website, form, bridge, and analytics request. It checks failed requests, retained fields, successful confirmation, and the two analytics signals without contacting production.
 
-Archive checks prove integrity and native file closure. They do not establish provider connectivity, product runtime success, legal suitability, or production readiness. Compatibility notes identify the bregctl 0.45.0-dev checker limitation for nine date-sensitive templates.
+Archive checks prove integrity and native file closure. They do not establish provider connectivity, product runtime success, legal suitability, or production readiness. Compatibility notes identify the bregctl 0.45.0-dev checker limitation for affected date-sensitive templates.
 
 ## Main-site migration
 

@@ -7,12 +7,13 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const readJson = (path) => JSON.parse(read(path));
 const privateRepository = /github\.com[/:]registrystack\/(?:registry-studio|breg-registry-starters)/i;
 
-test("the mixed catalogue keeps 70 templates and imports 14 native projects", () => {
+test("the mixed catalogue keeps 14 selected projects plus reviewed conversions", () => {
   const catalogue = readJson("data/starter-catalogue.json");
 
   assert.equal(catalogue.schemaVersion, 3);
-  assert.equal(catalogue.starters.filter(row => row.format === "project").length, 14);
-  assert.equal(catalogue.starters.filter(row => row.format === "template").length, 70);
+  const promoted = new Set(catalogue.marketplaceImport.promotedIds ?? []);
+  assert.equal(catalogue.starters.filter(row => row.format === "project").length, 14 + promoted.size);
+  assert.equal(catalogue.starters.filter(row => row.format === "template").length, 70 - promoted.size);
   assert.equal(catalogue.starters.length, 84);
   assert.equal(new Set(catalogue.starters.map(({ id }) => id)).size, 84);
   for (const starter of catalogue.starters) {
@@ -21,7 +22,12 @@ test("the mixed catalogue keeps 70 templates and imports 14 native projects", ()
     assert.equal(starter.source.publicschema.license, "CC-BY-4.0");
     if (project) {
       assert.deepEqual(starter.valuesKeys, []);
-      assert.match(starter.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/);
+      if (promoted.has(starter.id)) {
+        assert.equal(starter.source.publicschema.revision, "e5cfbbc0161e4d2c802d1acd752ec193253f7820");
+        assert.ok(!Object.hasOwn(starter.source.publicschema, "selectionSha256"));
+      } else {
+        assert.match(starter.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/);
+      }
     }
     assert.equal(typeof starter.title, "string", `${starter.id}: title`);
     assert.equal(typeof starter.task, "string", `${starter.id}: task`);

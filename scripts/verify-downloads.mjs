@@ -163,7 +163,15 @@ function verifyStarterArchive(zip, entries, starter, archivePath) {
   if (format === "project") {
     requiredMembers.push("registry.yaml",
       "MODEL.md", "service.yaml", "dev.yaml", "dev-journeys.yaml", "tests/journeys.yaml",
-      "model/selection.yaml", "model/DERIVATION.md", "STARTER-PROVENANCE.json", "runtime.example.yaml");
+      "STARTER-PROVENANCE.json", "runtime.example.yaml");
+    if (starter.source.publicschema.selectionSha256) {
+      requiredMembers.push("model/selection.yaml", "model/DERIVATION.md");
+    } else {
+      requiredMembers.push("review/full-journeys.yaml");
+      for (const name of ["model/selection.yaml", "model/DERIVATION.md"]) {
+        assert.ok(!entries.has(starterPrefix + name), id + ": unexpected selection or derivation");
+      }
+    }
   } else {
     requiredMembers.push("project/registry.yaml");
   }
@@ -184,7 +192,7 @@ function verifyStarterArchive(zip, entries, starter, archivePath) {
   const manifest = JSON.parse(extractZipMember(zip, entries.get(sourceName), sourceName, archivePath));
   const { source, catalogueRows, sourceUrls } = starter;
   assert.deepEqual(manifest, { id, source, catalogueRows, sourceUrls }, id + ": archive attribution");
-  if (format === "project") {
+  if (source.publicschema.selectionSha256) {
     const selection = starterPrefix + "model/selection.yaml";
     assert.equal(sha256(extractZipMember(zip, entries.get(selection), selection, archivePath)),
       starter.source.publicschema.selectionSha256, id + ": PublicSchema selection checksum");

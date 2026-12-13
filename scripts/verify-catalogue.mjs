@@ -40,13 +40,25 @@ const expectedAssetPin = {
   starterCount: 84,
 };
 
-export const projectIds = new Set([
+const pilotIds = new Set([
   "address-building-register", "animal-breeding-organisations", "aquaculture-register",
   "customs-trader-authorisations", "food-feed-authorisations", "immigration-sponsor-licences",
   "mining-cadastre", "pharmaceutical-operator-licensing", "premises-licences",
   "professional-licensing", "road-transport-licensing", "spectrum-assignments",
   "trade-authorizations", "trusted-lists",
 ]);
+
+export function reviewedProjectIds(catalogue, promotedIds = catalogue.marketplaceImport.promotedIds ?? []) {
+  assert.ok(Array.isArray(promotedIds), "Expected a list of reviewed promotions");
+  const starterIds = new Set(catalogue.starters.map(row => row.id));
+  const ids = new Set(pilotIds);
+  for (const id of promotedIds) {
+    assert.ok(starterIds.has(id), id + ": unknown starter promotion");
+    assert.ok(!ids.has(id), id + ": duplicate or pilot promotion");
+    ids.add(id);
+  }
+  return ids;
+}
 
 const projectSource = {
   catalogueVersion: 1,
@@ -106,6 +118,7 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
 
   assert.equal(catalogue.starters.length, 84, "starter catalogue must contain 84 starters");
   const starterById = new Map();
+  const projectIds = reviewedProjectIds(catalogue);
   for (const starter of catalogue.starters) {
     assert.match(starter.id ?? "", starterIdPattern, "invalid starter id");
     assert.ok(!starterById.has(starter.id), `${starter.id}: duplicate starter id`);
@@ -113,11 +126,13 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
     const project = projectIds.has(starter.id);
     assert.equal(starter.format, project ? "project" : "template", starter.id + ": starter format");
     if (project) {
-      const { selectionSha256 } = starter.source.publicschema;
-      assert.match(selectionSha256 ?? "", sha256Pattern, starter.id + ": PublicSchema selection");
-      assert.deepEqual(starter.source, {
-        ...projectSource, publicschema: { ...projectSource.publicschema, selectionSha256 },
-      }, starter.id + ": project provenance");
+      let publicschema = templateSource.publicschema;
+      if (pilotIds.has(starter.id)) {
+        const { selectionSha256 } = starter.source.publicschema;
+        assert.match(selectionSha256 ?? "", sha256Pattern, starter.id + ": PublicSchema selection");
+        publicschema = { ...projectSource.publicschema, selectionSha256 };
+      }
+      assert.deepEqual(starter.source, { ...projectSource, publicschema }, starter.id + ": project provenance");
       assert.deepEqual(starter.valuesKeys, [], starter.id + ": projects have no template values");
     } else {
       assert.deepEqual(starter.source, templateSource, starter.id + ": template provenance");

@@ -42,3 +42,18 @@ test("starter references and attribution must match the archive", () => {
     }
   }
 });
+
+test("a converted project retains its complete native suite", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  const starter = catalogue.starters.find(row => row.format === "project" && !row.source.publicschema.selectionSha256);
+  const entry = readJson("data/downloads.json")[starter.id];
+  const zip = readFileSync(new URL("../../" + entry.assetPath, import.meta.url));
+  const name = "review/full-journeys.yaml";
+  assert.ok(zip.includes(name));
+  for (let offset = zip.indexOf(name); offset !== -1; offset = zip.indexOf(name)) {
+    zip.write("review/lost-journeys.yaml", offset);
+  }
+  const changed = { ...entry, sha256: sha256(zip) };
+  starter.download.sha256 = changed.sha256;
+  assert.throws(() => verifyArchive(starter.id, changed, starter, zip), /missing .*review\/full-journeys.yaml/);
+});

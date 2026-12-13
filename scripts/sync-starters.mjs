@@ -4,25 +4,32 @@ import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { projectIds, verifyCatalogueMetadata } from "./verify-catalogue.mjs";
+import { reviewedProjectIds, verifyCatalogueMetadata } from "./verify-catalogue.mjs";
 import { verifyArchive } from "./verify-downloads.mjs";
 
 const siteRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const dataPath = name => join(siteRoot, "data", name + ".json");
 const readData = async name => JSON.parse(await readFile(dataPath(name), "utf8"));
 
-export function mergeProjects({ catalogue, downloads, collections }, bytes, projectCatalogueSha256) {
+export function mergeProjects({ catalogue, downloads, collections }, bytes, projectCatalogueSha256, promote) {
   assert.equal(createHash("sha256").update(bytes).digest("hex"), projectCatalogueSha256,
     "Export checksum mismatch. Check the reviewed catalogue.json and its SHA-256.");
   const incoming = JSON.parse(bytes);
   assert.equal(incoming.schemaVersion, 3, "Expected a version 3 starter export");
   assert.deepEqual(incoming.source, { catalogueVersion: 1 });
+  const requested = promote === undefined ? [] : promote.split(",");
+  reviewedProjectIds(catalogue, requested);
+  const previous = catalogue.marketplaceImport.promotedIds ?? [];
+  const promotedIds = [...new Set([...previous, ...requested])].sort();
+  const projectIds = reviewedProjectIds(catalogue, promotedIds);
   const projects = new Map();
+  const seen = new Set();
   for (const row of incoming.starters) {
+    assert.ok(!seen.has(row.id), row.id + ": duplicate export ID");
+    seen.add(row.id);
     if (row.format === "template") continue;
     assert.equal(row.format, "project", row.id + ": unexpected starter format");
     assert.ok(projectIds.has(row.id), row.id + ": unexpected project");
-    assert.ok(!projects.has(row.id), row.id + ": duplicate project");
     assert.equal(row.download.path, `downloads/${row.id}-starter.zip`, row.id + ": export path");
     projects.set(row.id, row);
   }
@@ -54,24 +61,25 @@ export function mergeProjects({ catalogue, downloads, collections }, bytes, proj
   catalogue.schemaVersion = incoming.schemaVersion;
   catalogue.source = incoming.source;
   catalogue.marketplaceImport = { templateAssetPin, projectCatalogueSha256 };
+  if (promotedIds.length) catalogue.marketplaceImport.promotedIds = promotedIds;
   verifyCatalogueMetadata({ catalogue, collections, downloads });
   return projects;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values } = parseArgs({
-    options: { "export-root": { type: "string" }, "catalogue-sha256": { type: "string" } },
+    options: { "export-root": { type: "string" }, "catalogue-sha256": { type: "string" }, promote: { type: "string", multiple: true } },
   });
   const exportRoot = values["export-root"];
   const projectCatalogueSha256 = values["catalogue-sha256"];
   assert.ok(exportRoot && projectCatalogueSha256,
-    "Usage: node scripts/sync-starters.mjs --export-root DIR --catalogue-sha256 SHA256");
+    "Usage: node scripts/sync-starters.mjs --export-root DIR --catalogue-sha256 SHA256 [--promote ID,ID,...]");
 
   const bytes = await readFile(join(exportRoot, "catalogue.json"));
   const catalogue = await readData("starter-catalogue");
   const downloads = await readData("downloads");
   const collections = await readData("collections");
-  const projects = mergeProjects({ catalogue, downloads, collections }, bytes, projectCatalogueSha256);
+  const projects = mergeProjects({ catalogue, downloads, collections }, bytes, projectCatalogueSha256, values.promote?.join(","));
 
   // Validate all incoming and retained archives before changing any local file.
   const updates = new Map();

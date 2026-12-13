@@ -171,7 +171,7 @@ const sourceLabel = value => {
         <h3>Built with PublicSchema</h3>
         <p>This starter uses content from PublicSchema {starter.source.publicschema.version}, licensed under CC BY 4.0. Catalogue references: {starter.catalogueRows.join(', ')}. The archive includes the source attribution and licence notices.</p>
         <p>Revision: <code>{starter.source.publicschema.revision}</code></p>
-        {isProject && <details class="mp-checksum">
+        {starter.source.publicschema.selectionSha256 && <details class="mp-checksum">
           <summary>PublicSchema selection checksum</summary>
           <p>SHA-256 of model/selection.yaml</p>
           <code>{starter.source.publicschema.selectionSha256}</code>

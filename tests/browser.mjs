@@ -45,9 +45,12 @@ await page.getByRole("dialog").waitFor();
 assert.equal(await page.getByRole("dialog").getByRole("button", { name: "Send request", exact: true }).isDisabled(), true);
 await page.getByRole("dialog").getByLabel("Email address").fill("preview@example.test");
 await page.getByRole("dialog").getByRole("button", { name: /Close/ }).click();
-await page.goto(origin + "/packs/farmer-registry/");
+const starters = JSON.parse(readFileSync("data/starter-catalogue.json", "utf8")).starters;
+const studioStarter = starters.find(row => row.format === "template" && row.id === "farmer-registry")
+  ?? starters.find(row => row.format === "template");
+await page.goto(origin + "/packs/" + studioStarter.id + "/");
 await page.getByRole("link", { name: "Use in Studio" }).click();
-assert.equal(new URL(page.url()).pathname, "/studio/farmer-registry/");
+assert.equal(new URL(page.url()).pathname, "/studio/" + studioStarter.id + "/");
 await page.getByText("registry-studio start", { exact: true }).waitFor();
 await page.goto(origin + "/packs/professional-licensing/");
 await page.getByRole("link", { name: "Native tooling instructions" }).click();
@@ -115,7 +118,7 @@ for (const width of [1488, 1024, 736, 375, 320]) {
     "/collections/licensing/",
     "/privacy/",
     "/contribute/",
-    "/studio/farmer-registry/",
+    "/studio/" + studioStarter.id + "/",
   ]) {
     await page.goto(origin + path);
     if (path === "/") {
