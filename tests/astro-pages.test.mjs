@@ -78,6 +78,7 @@ test('all native projects distinguish staff configuration from a running interfa
   for (const row of starters) {
     const page = read('dist/packs/' + row.id + '/index.html');
     assert.ok(page.includes('Staff UI configuration'), row.id);
+    assert.ok(!page.includes('<span class="mp-meta-chip"></span>'), row.id);
     assert.equal(page.includes('Client examples</dt><dd>Included'), row.includes.clients, row.id);
     assert.equal(page.includes('requires a compatible host and human sign-in'), row.includes.staffUi, row.id);
   }

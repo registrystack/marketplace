@@ -26,7 +26,7 @@ const sourceLabel = value => {
             <h3>{type.label}</h3>
             <p>{type.description}</p>
             <p class="mp-record-meta">
-              <span class="mp-meta-chip">{classifications[type.classification] || type.classification}</span>
+              {type.classification && <span class="mp-meta-chip">{classifications[type.classification] || type.classification}</span>}
               <span class="mp-meta-chip">{mutationModes[type.mutationMode] || type.mutationMode}</span>
             </p>
           </header>
