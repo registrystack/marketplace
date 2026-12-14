@@ -6,4 +6,39 @@ export function getStaticPaths() { return packs.map(pack => ({params: {id: pack.
 const { pack } = Astro.props;
 const isProject = pack.native?.format === 'project';
 ---
-<Base title={pack.title + (isProject ? ' with BReg' : ' in Studio')} description={(isProject ? 'Native BReg project instructions for ' : 'Studio and native tooling instructions for ') + pack.title} screen="instructions"><div class="mp-wrap mp-section"><a href={`/packs/${pack.id}/`}>← Back to {pack.title}</a><h1>{isProject ? 'Run this project with BReg' : 'Use this pack in Studio'}</h1>{isProject ? <><p class="mp-panel-intro">{pack.download.nativeUse}</p><h2>Check the project locally</h2><p>With BReg installed, run the first check from the project directory. This check runs without Studio.</p><div class="mp-studio-files"><code>rstack breg check . --runtime-config runtime.example.yaml --deny-warnings</code></div></> : pack.type === 'starter' ? <><p class="mp-panel-intro">Studio starts from its checked local catalogue. Web pages cannot launch or import into it automatically.</p><h2>Start local Studio</h2><pre class="mp-studio-files"><code>registry-studio start</code></pre><p>After access is granted, choose {pack.title} in your installed catalogue, answer its questions, and review the generated files and product checks. Your installed catalogue may differ from this download.</p></> : <><p>Studio import for this pack type is coming soon. Use the native product tooling with source assets shared after your request.</p><p>{pack.download?.nativeUse || 'This kit is planned and has no downloadable release.'}</p></>}<aside class="mp-note"><h2>Compatibility</h2><p>{pack.referenceNote}</p></aside><div class="mp-actions">{pack.download && <a class="mp-button mp-button-primary" href={pack.requestHref} data-request-access data-marketplace-action="download_intent" data-pack-id={pack.id}>Download pack ↓</a>}<a class="mp-button" href={pack.source}>Source documentation ↗</a></div></div>{!pack.paid && <PackRequestDialog pack={pack}/>}</Base>
+<Base title={pack.title + (isProject ? ' with BReg' : ' in Studio')} description={(isProject ? 'Native BReg project instructions for ' : 'Studio and native tooling instructions for ') + pack.title} screen="instructions">
+  <div class="mp-wrap mp-section mp-instructions">
+    <a href={`/packs/${pack.id}/`}>← Back to {pack.title}</a>
+    <h1>{isProject ? 'Check this project locally' : 'Use this pack in Studio'}</h1>
+    {isProject ? (
+      <>
+        <p class="mp-panel-intro">{pack.download.nativeUse}</p>
+        <h2>Install Base Registry Engine {pack.native.source.breg.version}</h2>
+        <p>Use the <a href={`https://github.com/registrystack/registry-stack/releases/tag/v${pack.native.source.breg.version}`}>matching Registry Stack release</a>.
+          <a href={`https://github.com/registrystack/registry-stack/blob/v${pack.native.source.breg.version}/release/VERIFY.md`}>Verify the release</a> before installing BReg. The project README includes the installation steps.</p>
+        <h2>Check the configuration</h2>
+        <p>With <code>rstack</code> on your path, run this from the directory containing <code>registry.yaml</code>. This check runs without Studio.</p>
+        <div class="mp-studio-files"><code>rstack breg check . --runtime-config runtime.example.yaml --deny-warnings</code></div>
+        <p>This checks the project configuration and treats warnings as errors. To run the synthetic example, start Docker and follow the project README. Review access and local rules before using real records.</p>
+      </>
+    ) : pack.type === 'starter' ? (
+      <>
+        <p class="mp-panel-intro">Studio starts from its checked local catalogue. Web pages cannot launch or import into it automatically.</p>
+        <h2>Start local Studio</h2><pre class="mp-studio-files"><code>registry-studio start</code></pre>
+        <p>After access is granted, choose {pack.title} in your installed catalogue, answer its questions, and review the generated files and product checks. Your installed catalogue may differ from this download.</p>
+      </>
+    ) : (
+      <>
+        <p>Studio import for this pack type is coming soon. Use the native product tooling with source assets shared after your request.</p>
+        <p>{pack.download?.nativeUse || 'This kit is planned and has no downloadable release.'}</p>
+      </>
+    )}
+    <aside class="mp-note"><h2>Compatibility</h2><p>{pack.referenceNote}</p></aside>
+    {pack.download && <p>We’ll review your request and reply by email.</p>}
+    <div class="mp-actions">
+      {pack.download && <a class="mp-button mp-button-primary" href={pack.requestHref} data-request-access data-marketplace-action="download_intent" data-pack-id={pack.id}>Request free access</a>}
+      <a class="mp-button" href={pack.source}>Source documentation ↗</a>
+    </div>
+  </div>
+  {!pack.paid && <PackRequestDialog pack={pack}/>}
+</Base>

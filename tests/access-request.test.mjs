@@ -11,15 +11,19 @@ test('review output contains no archive bytes or public download links', () => {
 });
 test('every available pack opens a request popup with a main-site fallback', () => {
   for (const pack of packs.filter(pack => !pack.paid)) {
-    const page = read('packs/' + pack.id + '/index.html');
-    assert.match(page, /Download pack/);
-    assert.match(page, /id="mp-request-dialog"/);
-    assert.match(page, /data-marketplace-action="download_intent"/);
-    assert.match(page, /Free on request/);
-    const request = page.match(/href="(https:\/\/registrystack.org\/contact\/\?[^\"]+)"/);
-    assert.ok(request, pack.id);
-    const url = new URL(request[1].replaceAll('&amp;', '&'));
-    assert.equal(url.searchParams.get('type'), 'starter');
-    assert.equal(url.searchParams.get('context'), pack.title);
+    for (const section of ['packs', 'studio']) {
+      const page = read(section + '/' + pack.id + '/index.html');
+      assert.ok(page.includes('Request free access'), pack.id);
+      assert.ok(page.includes('reply by email'), pack.id);
+      assert.ok(!page.includes('Download pack'), pack.id);
+      assert.match(page, /id="mp-request-dialog"/);
+      assert.match(page, /data-marketplace-action="download_intent"/);
+      assert.match(page, /Free on request/);
+      const request = page.match(/href="(https:\/\/registrystack.org\/contact\/\?[^\"]+)"/);
+      assert.ok(request, pack.id);
+      const url = new URL(request[1].replaceAll('&amp;', '&'));
+      assert.equal(url.searchParams.get('type'), 'starter');
+      assert.equal(url.searchParams.get('context'), pack.title);
+    }
   }
 });

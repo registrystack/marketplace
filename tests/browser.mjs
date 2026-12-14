@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { checkDiscovery } from "./discovery.mjs";
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -25,6 +26,19 @@ await page
 await page.getByRole("button", { name: "Tracking preferences", exact: true }).click();
 await page.getByText("Tracking is disabled in local preview.", { exact: false }).waitFor();
 await page.getByRole("button", { name: "Close tracking preferences", exact: true }).click();
+await checkDiscovery(page, origin);
+const fallback = await browser.newPage({ javaScriptEnabled: false });
+await fallback.route("**/*", route => new URL(route.request().url()).origin === new URL(origin).origin
+  ? route.continue() : route.abort());
+for (const section of ["packs", "studio"]) {
+  await fallback.goto(origin + "/" + section + "/programme-enrollment/");
+  const link = fallback.getByRole("link", { name: "Request free access", exact: true });
+  const target = new URL(await link.getAttribute("href"));
+  assert.equal(target.origin + target.pathname, "https://registrystack.org/contact/");
+  assert.equal(target.searchParams.get("context"), "Programme enrollment register");
+}
+await fallback.close();
+await page.goto(origin + "/");
 await page.locator('[data-filter="starter"]').click();
 assert.equal(await page.locator("[data-free-pack]:visible").count(), 84);
 assert.equal(await page.locator("[data-group]:visible").count(), 1);
@@ -40,7 +54,7 @@ await page
   .waitFor();
 assert.equal(new URL(page.url()).pathname, "/packs/dhis2-tracker/");
 await page.getByText("Studio import coming soon", { exact: true }).waitFor();
-await page.getByRole("link", { name: "Download pack", exact: false }).click();
+await page.getByRole("link", { name: "Request free access", exact: false }).click();
 await page.getByRole("dialog").waitFor();
 assert.equal(await page.getByRole("dialog").getByRole("button", { name: "Send request", exact: true }).isDisabled(), true);
 await page.getByRole("dialog").getByLabel("Email address").fill("preview@example.test");
@@ -64,17 +78,20 @@ for (const section of ["packs", "studio"]) {
 await page.goto(origin + "/contribute/?basedOn=social-registry");
 await page.getByText("Based on: " + enrollment.title, { exact: true }).waitFor();
 await page.goto(origin + "/packs/professional-licensing/");
-await page.getByRole("link", { name: "Native tooling instructions" }).click();
+await page.getByRole("link", { name: "Check locally with BReg" }).click();
 await page.getByText(/registry.yaml/).first().waitFor();
 assert.equal(await page.getByText("registry-studio start").count(), 0);
 await page.goto(origin + "/packs/licensing-service/");
 assert.equal(
   await page
-    .getByRole("link", { name: "Download pack", exact: false })
+    .getByRole("link", { name: "Request free access", exact: false })
     .count(),
   0,
 );
 await page.getByText("Coming soon", { exact: true }).waitFor();
+await page.goto(origin + "/packs/public-transport-stops/");
+await page.locator(".mp-record-fields summary").first().press("Space");
+assert.match(await page.locator(".mp-record-fields").ariaSnapshot(), /Code required/);
 await page.goto(origin + "/packs/animal-health-status/");
 await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "02 Records and fields" }).click();
 const record = page.locator("#record-assessment");

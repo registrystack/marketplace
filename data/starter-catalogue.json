@@ -2160,15 +2160,15 @@
       },
       "download": {
         "path": "content/downloads/taxpayer-registration-starter.zip",
-        "sha256": "253293bffff9c9d8168b980c96c51f5928150677e961cc177865dc13c3cfee1d",
-        "bytes": 100659
+        "sha256": "8014243cdabad8879c4fe387b30cf3d13e6b443b712c1ac05f8a62757bd7a1a7",
+        "bytes": 102368
       }
     },
     {
       "id": "rented-housing-registration",
       "title": "Landlord, letting-agent and shared-housing licensing",
-      "task": "Record organization and personal landlords, letting-agent registrations and externally decided letting and shared-housing permissions.",
-      "summary": "Record personal and organization landlords, letting-agent registrations, dwellings, letting authorizations and shared-housing permissions.",
+      "task": "Record organizations and personal landlords, identify dwellings, and link each letting permission or shared housing licence to its holder and dwelling. Record letting agents separately. These are externally supplied decisions. The register does not issue permits or determine whether a dwelling or landlord meets local rules.",
+      "summary": "Record landlords and dwellings, the permissions linking them, and organizations registered as letting agents.",
       "catalogueRows": [
         "R101",
         "R102",
@@ -2194,7 +2194,7 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "An organization that may hold a permission or a letting agent registration.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -2235,7 +2235,7 @@
         {
           "id": "dwelling",
           "label": "Dwelling",
-          "description": "A local pointer to a dwelling whose authoritative building record is external.",
+          "description": "A dwelling identified by external building unit and address references.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -2275,8 +2275,8 @@
         },
         {
           "id": "letting-authorization",
-          "label": "Letting authorization",
-          "description": "A recorded organization-held letting permission for the specified dwelling.",
+          "label": "Organization letting permission",
+          "description": "An external permission for an organization to let one dwelling.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -2357,8 +2357,8 @@
         },
         {
           "id": "person",
-          "label": "Person",
-          "description": "A minimally identified person supplied as a personal landlord.",
+          "label": "Personal landlord",
+          "description": "The person named as the landlord in supplied records.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 4,
@@ -2392,8 +2392,8 @@
         },
         {
           "id": "person-letting-authorization",
-          "label": "Personal letting authorization",
-          "description": "A recorded person-held letting permission for the specified dwelling.",
+          "label": "Personal letting permission",
+          "description": "An external permission for a personal landlord to let one dwelling.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -2475,7 +2475,7 @@
         {
           "id": "letting-agent-registration",
           "label": "Letting agent registration",
-          "description": "A recorded registration of an organization as a letting agent.",
+          "description": "An organization registered for the stated letting agent purpose.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 8,
@@ -2539,8 +2539,8 @@
         },
         {
           "id": "shared-housing-licence",
-          "label": "Shared-housing licence",
-          "description": "A recorded permission for an organization to operate the specified shared dwelling.",
+          "label": "Shared housing licence",
+          "description": "An external licence for an organization to operate a shared dwelling.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -2624,37 +2624,37 @@
         {
           "id": "record-organization",
           "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "description": "Enter an organization name and any known formation date."
         },
         {
           "id": "record-dwelling",
           "label": "Record dwelling",
-          "description": "Record externally supplied dwelling facts without deciding the external process."
+          "description": "Identify a dwelling by its building unit and address references."
         },
         {
           "id": "record-letting-authorization",
-          "label": "Record letting authorization",
-          "description": "Record externally supplied letting authorization facts without deciding the external process."
+          "label": "Record organization letting permission",
+          "description": "Link an organization to a dwelling and record the supplied letting terms."
         },
         {
           "id": "record-person",
-          "label": "Record person",
-          "description": "Record externally supplied personal-landlord facts without deciding legal status."
+          "label": "Record personal landlord",
+          "description": "Enter a supplied name for an individual landlord."
         },
         {
           "id": "record-person-letting-authorization",
-          "label": "Record personal letting authorization",
-          "description": "Record an externally decided person-held letting permission."
+          "label": "Record personal letting permission",
+          "description": "Link the named person to a dwelling and record the supplied letting terms."
         },
         {
           "id": "record-letting-agent-registration",
           "label": "Record letting agent registration",
-          "description": "Record an externally decided organization registration as a letting agent."
+          "description": "Link an organization to its registered letting agent purpose and period."
         },
         {
           "id": "record-shared-housing-licence",
-          "label": "Record shared-housing licence",
-          "description": "Record an externally decided shared-housing permission."
+          "label": "Record shared housing licence",
+          "description": "Record the terms for an organization to operate a dwelling as shared housing."
         }
       ],
       "accessProfiles": [
@@ -2845,15 +2845,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "fc03db7cd52240cc47f9dea5e23b14e7b63b8ecfeece4da3e84598b053d2de74"
         }
       },
       "download": {
         "path": "content/downloads/rented-housing-registration-starter.zip",
-        "sha256": "fcab6c0ade6182a9f192ceabad987de79aa32f5e962ef5de45944105d3881dd5",
-        "bytes": 163810
+        "sha256": "5bac60a79a8b5a6b72ef69a232c1d3584c3468e230d7613c261ecedcf6b409d9",
+        "bytes": 223565
       }
     },
     {
@@ -3098,8 +3099,8 @@
       },
       "download": {
         "path": "content/downloads/statutory-organization-listings-starter.zip",
-        "sha256": "201ab454d1ec9e411c3f5a5f0333774928cf973015fa1ab02cad34182cddf5d7",
-        "bytes": 119744
+        "sha256": "aa0909d07ed9f9a1bd1bdf4933849f84788c213275d0443ca8cef51ec603998e",
+        "bytes": 121591
       }
     },
     {
@@ -4154,8 +4155,8 @@
       },
       "download": {
         "path": "content/downloads/energy-provider-registrations-starter.zip",
-        "sha256": "02cd3021f946eebc233a0782cd550a7bab4cf0f284b12ff6e2b88e0e528912c8",
-        "bytes": 105612
+        "sha256": "8207a56304bd2c12008737296cc824621e58c741bb1205b2b42bbc2dc72ef442",
+        "bytes": 107516
       }
     },
     {
@@ -4701,8 +4702,8 @@
       },
       "download": {
         "path": "content/downloads/medical-device-actors-certificates-starter.zip",
-        "sha256": "3e7e24993e877ac19f59c387d5eac7dec7fae01dca5d6ea00c16acba36674f94",
-        "bytes": 135274
+        "sha256": "068f4c6d08aee09b0328074a1f0188578b4bea6ac5319c0b97a18985b60cd0c0",
+        "bytes": 137160
       }
     },
     {
@@ -6959,8 +6960,8 @@
       },
       "download": {
         "path": "content/downloads/hunter-register-starter.zip",
-        "sha256": "eaa1fe5d311c8f2d1e83ab930da39a8e1d81e3fc4a7fefa4ab61e0f12a6e9245",
-        "bytes": 119099
+        "sha256": "fbed22edaac696bf5240baebe525e23cee6b50f0bb69611f321fa6795f5d23a1",
+        "bytes": 120784
       }
     },
     {
@@ -9591,8 +9592,8 @@
       },
       "download": {
         "path": "content/downloads/land-parcels-starter.zip",
-        "sha256": "989d1483aff75397c13bfca50bb16c31ff9c72d098e9c9fba4ec27fa0b3f1355",
-        "bytes": 168339
+        "sha256": "7d3d024d8d389314582e6b1cdc2cb4fec88f8fbae2ea20aed520627a4b034c54",
+        "bytes": 172684
       }
     },
     {
@@ -9897,15 +9898,15 @@
       },
       "download": {
         "path": "content/downloads/farmer-registry-starter.zip",
-        "sha256": "6291dcd1aa95e7547768581f58cc751cf84d997f7df8c9682084da351e81763c",
-        "bytes": 134942
+        "sha256": "a539183c76860d96f1201c46094c36623e71b12a531ee6277267bdb8b5f61de4",
+        "bytes": 136984
       }
     },
     {
       "id": "social-insurance-contributors",
       "title": "Social-insurance members, employers and contracted providers",
-      "task": "Record employers, member registrations and provider contracts for an explicitly named social-insurance scheme.",
-      "summary": "Record social-insurance members and employers, contracted providers and their source-supplied contracts with the configured scheme authority.",
+      "task": "Record employers, members and contracted providers for a social insurance scheme. First record an organization or a person and reuse its BReg ID. Each registration and contract names the scheme it concerns. The office records a decision that has already been made.",
+      "summary": "Record employer and member registrations and the contracts a social insurance authority makes with service providers.",
       "catalogueRows": [
         "R048",
         "R049",
@@ -9930,7 +9931,7 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "An organization whose registrations and contracts can reuse the same identity.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -9971,7 +9972,7 @@
         {
           "id": "employer-registration",
           "label": "Employer registration",
-          "description": "A recorded employer registration for an explicitly named social-insurance scheme.",
+          "description": "Formal recognition of an employer in a named scheme.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -10048,7 +10049,7 @@
         {
           "id": "person",
           "label": "Person",
-          "description": "A minimally identified person supplied for a member registration.",
+          "description": "The named person who can be registered with a scheme.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 4,
@@ -10083,7 +10084,7 @@
         {
           "id": "member-registration",
           "label": "Member registration",
-          "description": "A recorded person registration for an explicitly named social-insurance scheme.",
+          "description": "Formal recognition of a member in a named scheme.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -10160,10 +10161,10 @@
         {
           "id": "provider-contract",
           "label": "Provider contract",
-          "description": "A recorded external contracting decision linking a provider organization to a scheme.",
+          "description": "An entry about an organization contracted to provide services for a named scheme.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 9,
+          "fieldCount": 10,
           "fields": [
             {
               "id": "contract-code",
@@ -10219,6 +10220,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": [
@@ -10233,27 +10240,27 @@
         {
           "id": "record-organization",
           "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "description": "An organization whose registrations and contracts can reuse the same identity."
         },
         {
           "id": "record-employer-registration",
           "label": "Record employer registration",
-          "description": "Record externally supplied employer registration facts without deciding the external process."
+          "description": "Formal recognition of an employer in a named scheme."
         },
         {
           "id": "record-person",
           "label": "Record person",
-          "description": "Record externally supplied person facts without deciding membership or eligibility."
+          "description": "The named person who can be registered with a scheme."
         },
         {
           "id": "record-member-registration",
           "label": "Record member registration",
-          "description": "Record an externally decided member registration for a named scheme."
+          "description": "Formal recognition of a member in a named scheme."
         },
         {
           "id": "record-provider-contract",
           "label": "Record provider contract",
-          "description": "Record an external provider contracting decision without adjudicating provider status."
+          "description": "An entry about an organization contracted to provide services for a named scheme."
         }
       ],
       "accessProfiles": [
@@ -10404,15 +10411,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "1a5248fd6ad1e369339972f0a793db836c9c0ca2f474d5b72546ad6bbad0f7c6"
         }
       },
       "download": {
         "path": "content/downloads/social-insurance-contributors-starter.zip",
-        "sha256": "63c0a2ba611033d07ee2ee4caf1ef35a03550c3527fbeb7a01ad8066b8bf2e4b",
-        "bytes": 141177
+        "sha256": "522d83098555f4ac5b57c4c3201fdfa7b2a6ca815e1c20c622cb00ada944355b",
+        "bytes": 172673
       }
     },
     {
@@ -12068,8 +12076,8 @@
     {
       "id": "immigration-status",
       "title": "Immigration and international-protection status register",
-      "task": "This starter records visa authorizations, residence statuses and international-protection statuses after the responsible authority has made the underlying decision. It does not adjudicate applications, verify identity, decide asylum claims, record alerts, determine border admissibility or imply eligibility for another service.",
-      "summary": "Records visa authorizations, residence statuses and international-protection statuses after authority decisions.",
+      "task": "Record two issued visas and separately recognized residence and international protection statuses against one person. The responsible authority decides each matter before recording. These entries cannot establish identity, border admissibility, eligibility, current entitlement or the outcome of an asylum application.",
+      "summary": "Record visas, residence and international protection only after the responsible authority has decided.",
       "catalogueRows": [
         "R013",
         "R014",
@@ -12098,7 +12106,7 @@
         {
           "id": "person",
           "label": "Person",
-          "description": "A minimally identified person whose visa authorizations are recorded here.",
+          "description": "A local code and correctable name used only to link immigration records.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -12126,8 +12134,8 @@
         },
         {
           "id": "visa-authorization",
-          "label": "Visa authorization",
-          "description": "Records a visa authorization after the immigration authority has made the grant decision.",
+          "label": "Issued visa",
+          "description": "One person’s visa, including its terms and required final day.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 11,
@@ -12210,7 +12218,7 @@
         {
           "id": "residence-status",
           "label": "Residence status",
-          "description": "Records an externally decided residence status for a local person.",
+          "description": "The authority’s recorded residence status for one person, with any known final day.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 8,
@@ -12275,7 +12283,7 @@
         {
           "id": "international-protection-status",
           "label": "International protection status",
-          "description": "Records an externally decided international-protection status for a local person.",
+          "description": "The authority’s recorded international protection status for one person, with any known final day.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 8,
@@ -12341,28 +12349,28 @@
       "actions": [
         {
           "id": "record-person",
-          "label": "Record a person",
-          "description": "Record the minimal local person entry used to link visa authorizations."
+          "label": "Record person",
+          "description": "Assign the supplied code to one named person."
         },
         {
           "id": "correct-person-name",
-          "label": "Correct a person's name",
-          "description": "Correct the display name on one known person record without changing its local code."
+          "label": "Correct person name",
+          "description": "Change only the recorded name against the current revision in this area."
         },
         {
           "id": "record-issued-visa",
           "label": "Record issued visa",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "description": "Record the terms of an issued visa against its existing holder."
         },
         {
           "id": "record-residence-status",
           "label": "Record residence status",
-          "description": "Record an externally decided residence status as a separate dated fact."
+          "description": "Attach an externally recognized residence category and its effective dates to a person."
         },
         {
           "id": "record-international-protection-status",
-          "label": "Record international protection status",
-          "description": "Record an externally decided international-protection status as a separate dated fact."
+          "label": "Record protection status",
+          "description": "Attach an international protection category after the authority has decided."
         }
       ],
       "accessProfiles": [
@@ -12452,15 +12460,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "9cc7e4c5b0e82020d56027fe7addc61e6e90bec7e5d576ec6668c65b3145bd35"
         }
       },
       "download": {
         "path": "content/downloads/immigration-status-starter.zip",
-        "sha256": "50b7d02ecde7f582fdb62fae7b71886fd5da336a834191688cba528ebb67f753",
-        "bytes": 150113
+        "sha256": "19ff21cf09d9be0a1e3777b3567abf4d269acf0c6d8c056a31325b73f8ca5ed2",
+        "bytes": 167246
       }
     },
     {
@@ -17235,8 +17244,8 @@
       },
       "download": {
         "path": "content/downloads/premises-licences-starter.zip",
-        "sha256": "3bec9f39a12046180ed719a3531a8cc7c0ac5789ecea2c648965a64652bcc2ed",
-        "bytes": 95220
+        "sha256": "6b83e6f8329182a71e8036fb51351ede71582129d86678f405b46598a7a62904",
+        "bytes": 96321
       }
     },
     {
@@ -18907,8 +18916,8 @@
       },
       "download": {
         "path": "content/downloads/address-building-register-starter.zip",
-        "sha256": "d7a7d5535c07094eeeec376cd45935aa1c1eb84c86d276757c6562f3c52b370c",
-        "bytes": 68869
+        "sha256": "db666ba6282f651d160c7e454dc829c9ce99892f8b1655b3d7d6347e0ed6c001",
+        "bytes": 69479
       }
     },
     {
@@ -19620,8 +19629,8 @@
       },
       "download": {
         "path": "content/downloads/qualification-specifications-starter.zip",
-        "sha256": "8af2cdcf4340bb7385f45eba072369a224f69c13dcc2224cdf8cf28cb3f8d727",
-        "bytes": 164672
+        "sha256": "aa0e11d3a325f4f030b038f6db72e08b85475568707106e2a204b3d046997735",
+        "bytes": 168430
       }
     },
     {
@@ -21556,8 +21565,8 @@
     {
       "id": "radiation-protection",
       "title": "Radiation protection: permits, sources, radon sites and dose records",
-      "task": "Record radioactive material sources, radiation permits, radon sites and assessments, and supplied occupational dose results. The starter records decisions and measurements made outside BReg. It does not issue permits, interpret medical risk, recommend remediation, or adjudicate dose limits.",
-      "summary": "Record radiation sources, permits, radon assessments, and supplied occupational dose results.",
+      "task": "Record a material source, a permit already issued by a regulator and a supplied radon assessment linked to its site. Occupational monitoring results have their own restricted roles. The register does not issue permits, evaluate health risks or decide whether a limit has been exceeded.",
+      "summary": "Record material sources, external permits, radon site assessments and separately authorized occupational dose results.",
       "catalogueRows": [
         "R092",
         "R164",
@@ -21583,11 +21592,11 @@
       "recordTypes": [
         {
           "id": "radiation-source",
-          "label": "Radiation source",
-          "description": "Register a radioactive material source with holder, facility, source type, nuclide, activity quantity, source status, and period.",
+          "label": "Registered material source",
+          "description": "A supplied source inventory entry with activity, holder, facility, recorded status and validity dates.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 10,
+          "fieldCount": 11,
           "fields": [
             {
               "id": "source-code",
@@ -21648,6 +21657,12 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -21655,7 +21670,7 @@
         {
           "id": "radiation-permit",
           "label": "Radiation permit",
-          "description": "Records a permission already granted by the responsible authority.",
+          "description": "Permission already granted to a holder for a stated activity at a facility.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 10,
@@ -21726,10 +21741,10 @@
         {
           "id": "radon-site",
           "label": "Radon site",
-          "description": "Records a bounded local site used for radon assessments.",
+          "description": "A named local measurement site with a short location description.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 4,
+          "fieldCount": 5,
           "fields": [
             {
               "id": "site-code",
@@ -21754,6 +21769,12 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -21761,10 +21782,10 @@
         {
           "id": "radon-assessment",
           "label": "Radon assessment",
-          "description": "Records a supplied radon measurement for one local site.",
+          "description": "A reported reading for one site with its method, measurement period and assessment day.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 9,
+          "fieldCount": 10,
           "fields": [
             {
               "id": "assessment-code",
@@ -21820,6 +21841,12 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": [
@@ -21831,11 +21858,11 @@
         },
         {
           "id": "personal-dose-record",
-          "label": "Personal dose record",
-          "description": "Records a supplied occupational monitoring result without medical interpretation.",
+          "label": "Occupational dose result",
+          "description": "One provider’s reported effective dose for a person over a monitoring period.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 8,
+          "fieldCount": 9,
           "fields": [
             {
               "id": "dose-code",
@@ -21884,6 +21911,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -21892,28 +21925,28 @@
       "actions": [
         {
           "id": "record-radiation-source",
-          "label": "Record radiation source",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record material source",
+          "description": "Enter an inventory report without determining whether the source is currently in use."
         },
         {
           "id": "record-radiation-permit",
           "label": "Record radiation permit",
-          "description": "Record a permission already granted outside this registry."
+          "description": "Record the holder, facility and terms supplied by the issuing authority."
         },
         {
           "id": "record-radon-site",
           "label": "Record radon site",
-          "description": "Record the minimal local site used by radon assessments."
+          "description": "Assign a local code to a named measurement site."
         },
         {
           "id": "record-radon-assessment",
           "label": "Record radon assessment",
-          "description": "Record a supplied radon measurement without interpreting health risk or remediation."
+          "description": "Link a reported result to a known site after checking the dates."
         },
         {
           "id": "record-personal-dose",
           "label": "Record personal dose",
-          "description": "Record a supplied occupational dose result without medical interpretation or automatic limit adjudication."
+          "description": "Store an occupational monitoring result under dedicated dose access."
         }
       ],
       "accessProfiles": [
@@ -21930,20 +21963,6 @@
             "record-radiation-permit",
             "record-radon-site",
             "record-radon-assessment"
-          ],
-          "recordTypes": [],
-          "readableFields": {}
-        },
-        {
-          "id": "dose-recorder",
-          "requiredScopes": [
-            "registry:radiation-protection:dose-record"
-          ],
-          "requiredPurposes": [
-            "occupational-dose-monitoring"
-          ],
-          "actions": [
-            "record-personal-dose"
           ],
           "recordTypes": [],
           "readableFields": {}
@@ -22006,6 +22025,20 @@
           }
         },
         {
+          "id": "dose-recorder",
+          "requiredScopes": [
+            "registry:radiation-protection:dose-record"
+          ],
+          "requiredPurposes": [
+            "occupational-dose-monitoring"
+          ],
+          "actions": [
+            "record-personal-dose"
+          ],
+          "recordTypes": [],
+          "readableFields": {}
+        },
+        {
           "id": "dose-reader",
           "requiredScopes": [
             "registry:radiation-protection:dose-read"
@@ -22041,15 +22074,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "68b81d06355aea20688dcd8e822193a6869bce802d67fbaab9f76ca24a8608e2"
         }
       },
       "download": {
         "path": "content/downloads/radiation-protection-starter.zip",
-        "sha256": "a44b24d50841432f345895348a9b36afabcfb3eeed1e4f1bb7503ed4592c63a2",
-        "bytes": 129076
+        "sha256": "2b4a7969ad1944318cdec70e86123503401e45d2990816cbbe439b76c5a8e6f1",
+        "bytes": 166983
       }
     },
     {
@@ -22930,8 +22964,8 @@
     {
       "id": "financial-services-register",
       "title": "Financial services firms, funds, benchmarks and supervisory actions",
-      "task": "Record financial-services organizations, authorizations, funds, benchmarks, and externally issued supervisory actions.",
-      "summary": "Record financial-services organizations, authorizations, funds, benchmarks, and externally issued supervisory actions.",
+      "task": "Record a firm, its service permission and the funds or benchmarks it manages or administers. Record each external supervisory measure against exactly one firm, fund or benchmark.",
+      "summary": "Record a firm, its service permission and the funds or benchmarks it manages or administers. Record each external supervisory measure against exactly one firm, fund or benchmark.",
       "catalogueRows": [
         "R199",
         "R200",
@@ -22969,7 +23003,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -22977,7 +23011,7 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "One named organization, which may hold an authorization, manage a fund or administer a benchmark.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -23018,7 +23052,7 @@
         {
           "id": "financial-service-authorization",
           "label": "Financial service authorization",
-          "description": "A recorded organization-held permission for a stated financial activity.",
+          "description": "A permission granted to one organization for a stated service and conditions.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -23095,10 +23129,10 @@
         {
           "id": "regulated-fund",
           "label": "Regulated fund",
-          "description": "A fund entry and its recorded authorization status from an external authority.",
+          "description": "A snapshot of one fund, its manager and reported authorization status.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 10,
+          "fieldCount": 11,
           "fields": [
             {
               "id": "fund-code",
@@ -23160,6 +23194,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": [
@@ -23172,10 +23212,10 @@
         {
           "id": "financial-benchmark",
           "label": "Financial benchmark",
-          "description": "A benchmark entry and its recorded external status.",
+          "description": "A snapshot of one benchmark, its administrator and reported publication status.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 10,
+          "fieldCount": 11,
           "fields": [
             {
               "id": "benchmark-code",
@@ -23237,6 +23277,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": [
@@ -23249,7 +23295,7 @@
         {
           "id": "supervisory-action",
           "label": "Supervisory action",
-          "description": "An externally issued regulatory measure linked to exactly one recorded subject by its recording action.",
+          "description": "One external measure concerning a single organization, fund or benchmark.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 12,
@@ -23349,38 +23395,38 @@
       "actions": [
         {
           "id": "record-organization",
-          "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "label": "Record an organization",
+          "description": "Record the source facts. One named organization, which may hold an authorization, manage a fund or administer a benchmark."
         },
         {
           "id": "record-financial-service-authorization",
-          "label": "Record financial service authorization",
-          "description": "Record externally supplied financial service authorization facts without deciding the external process."
+          "label": "Record a service authorization",
+          "description": "Record the source facts. A permission granted to one organization for a stated service and conditions."
         },
         {
           "id": "record-regulated-fund",
-          "label": "Record regulated fund",
-          "description": "Record externally supplied fund facts and status without deciding authorization."
+          "label": "Record a fund",
+          "description": "Record the source facts. A snapshot of one fund, its manager and reported authorization status."
         },
         {
           "id": "record-financial-benchmark",
-          "label": "Record financial benchmark",
-          "description": "Record externally supplied benchmark facts and status."
+          "label": "Record a benchmark",
+          "description": "Record the source facts. A snapshot of one benchmark, its administrator and reported publication status."
         },
         {
           "id": "record-organization-supervisory-action",
-          "label": "Record organization supervisory action",
-          "description": "Record an external supervisory measure linked to an organization."
+          "label": "Record a measure concerning an organization",
+          "description": "Record a measure issued by the authority against this organization alone. Preserve the original subject record."
         },
         {
           "id": "record-fund-supervisory-action",
-          "label": "Record fund supervisory action",
-          "description": "Record an external supervisory measure linked to a regulated fund."
+          "label": "Record a measure concerning a fund",
+          "description": "Record a measure issued by the authority against this fund alone. Preserve the original subject record."
         },
         {
           "id": "record-benchmark-supervisory-action",
-          "label": "Record benchmark supervisory action",
-          "description": "Record an external supervisory measure linked to a financial benchmark."
+          "label": "Record a measure concerning a benchmark",
+          "description": "Record a measure issued by the authority against this benchmark alone. Preserve the original subject record."
         }
       ],
       "accessProfiles": [
@@ -23551,15 +23597,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "5d02f85e51c75e3a5a8fb210a65623d987e1459fe1b26633368280fb17565710"
         }
       },
       "download": {
         "path": "content/downloads/financial-services-register-starter.zip",
-        "sha256": "bff6c0c06226a6aa0fe408f431c898861f8e8068e9f1d85a02bf587a83a8e75a",
-        "bytes": 167909
+        "sha256": "26a36b96b75f1c15ac816e36a83d8b228f7476d07af0803af0fd24cb91fdcb06",
+        "bytes": 209168
       }
     },
     {
@@ -24141,22 +24188,17 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "ec5ff85529f2b626be1841f199999d951c58039ce8d33563b322447495e76d6b",
+    "projectCatalogueSha256": "399bc42340ec4120a7282a8b093af48eec6be347bc99eaad20795e2ec63be575",
     "promotedIds": [
       "animal-health-status",
       "business-register",
       "education-institutions",
       "environmental-permits",
-      "financial-services-register",
       "firearms-possessors",
       "health-facilities",
-      "immigration-status",
       "plant-protection-products",
       "population-register",
-      "radiation-protection",
-      "rented-housing-registration",
       "representation-mandates",
-      "social-insurance-contributors",
       "supplier-prequalification"
     ]
   }

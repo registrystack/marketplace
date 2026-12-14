@@ -284,3 +284,30 @@ test("linked registers distinguish direct reads from related animal data", () =>
     }
   }
 });
+
+test("registration and oversight packs restrict each reader to the correct records", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const [id, links] of Object.entries({
+    "social-insurance-contributors": 3,
+    "financial-services-register": 6,
+    "rented-housing-registration": 7,
+    "immigration-status": 3,
+    "radiation-protection": 1,
+  })) {
+    const row = catalogue.starters.find(item => item.id === id);
+    assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
+    const fields = row.recordTypes.flatMap(record => record.fields);
+    assert.equal(fields.filter(field => field.type === "reference").length, links, id);
+    const reader = row.accessProfiles.find(profile => profile.id === "reader");
+    assert.deepEqual(reader.actions, []);
+    for (const profile of row.accessProfiles) {
+      assert.ok(!Object.values(profile.readableFields).flat().includes("register-uri"), id);
+    }
+    if (id === "radiation-protection") {
+      assert.ok(!reader.recordTypes.includes("personal-dose-record"));
+      const dose = row.accessProfiles.find(profile => profile.id === "dose-reader");
+      assert.deepEqual(dose.recordTypes, ["personal-dose-record"]);
+    }
+    if (id === "immigration-status") assert.ok(!reader.recordTypes.includes("person"));
+  }
+});

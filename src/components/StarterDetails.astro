@@ -1,11 +1,12 @@
 ---
 import { words } from '../lib/catalogue.mjs';
+import { components, moduleNames, profileNotes } from '../lib/starter-guidance.mjs';
 const { starter } = Astro.props;
 const isProject = starter.format === 'project';
 const label = id => starter.recordTypes.find(type => type.id === id)?.label || words(id);
 const fieldTypes = { string: 'Text', text: 'Long text', date: 'Date', 'vocabulary-code': 'Code from a list', boolean: 'Yes or no', int64: 'Whole number', decimal: 'Number', 'crs84-point': 'Map point' };
 const classifications = { public: 'Public', internal: 'Internal', restricted: 'Restricted' };
-const parts = { staffUi: 'Staff UI configuration', evidenceCompanion: 'Evidence companion', clients: 'Client examples', statistics: 'Statistics', modules: isProject ? 'Modules enabled by default' : 'Modules' };
+const notes = profileNotes[starter.id] || {};
 const mutationModes = { 'create-only': 'Added once, never changed', mutable: 'Can be changed' };
 const sourceLabel = value => {
   const url = new URL(value);
@@ -36,7 +37,7 @@ const sourceLabel = value => {
               <dl class="mp-fields">
                 {type.fields.map(field => (
                   <div>
-                    <dt>{words(field.id)}{field.required && <span aria-label=" required"> *</span>}</dt>
+                    <dt>{words(field.id)}{field.required && <><span aria-hidden="true"> *</span><span class="mp-sr"> required</span></>}</dt>
                     <dd>
                       {field.type === 'reference'
                         ? <a href={`#record-${field.target}`}>Link to {label(field.target)}</a>
@@ -76,7 +77,9 @@ const sourceLabel = value => {
       <p>These actions record changes under your institution’s rules. Your authority remains responsible for the decisions.</p>
     </header>
     {starter.actions.length === 0 ? (
-      <p class="mp-empty-note">No named Actions are defined in this starter. The native project may grant direct record operations; review those permissions before assigning a profile.</p>
+      <p class="mp-empty-note">No named Actions are defined in this starter. {starter.id === 'public-transport-stops'
+        ? 'The maintainer adds and corrects stops directly within its jurisdiction.'
+        : 'Review direct record permissions in the project before assigning a profile.'}</p>
     ) : (
       <div class="mp-action-list">
         {starter.actions.map(action => (
@@ -96,14 +99,18 @@ const sourceLabel = value => {
     <header class="mp-section-heading">
       <p class="mp-eyebrow mp-section-kind">Access</p>
       <h2 id="access-title">Who can do what.</h2>
-      <p>Open a profile to see its actions and readable record fields. Some profiles allow only a specific lookup. Check the project for permitted requests, purpose, scope and row access rules. Calculated results are outside these field lists.</p>
+      <p>Open a profile for its named actions and direct reads. Linked records and calculated results are separate. Check the project for permitted requests, purpose, scope and row access rules.</p>
     </header>
     <div class="mp-profile-list">
       {starter.accessProfiles.map(profile => (
-        <details class="mp-profile">
+        <details class="mp-profile" data-profile={profile.id}>
           <summary>
             <h3>{words(profile.id)}</h3>
-            <span>{profile.actions.length} named {profile.actions.length === 1 ? 'action' : 'actions'} · {profile.recordTypes.length} readable {profile.recordTypes.length === 1 ? 'record type' : 'record types'}</span>
+            {notes[profile.id] ? (
+              <span class="mp-profile-note">{notes[profile.id]}</span>
+            ) : (
+              <span>{profile.actions.length} named {profile.actions.length === 1 ? 'action' : 'actions'} · {profile.recordTypes.length} directly readable {profile.recordTypes.length === 1 ? 'record type' : 'record types'}</span>
+            )}
           </summary>
           <div class="mp-profile-content">
             <p>Profile: <code>{profile.id}</code></p>
@@ -112,11 +119,11 @@ const sourceLabel = value => {
               {profile.actions.length ? (
                 <ul>{profile.actions.map(id => <li>{starter.actions.find(action => action.id === id)?.label || words(id)} <code>({id})</code></li>)}</ul>
               ) : (
-                <p>None defined for this profile. Direct record operations may still be granted by the native project.</p>
+                <p>None defined for this profile. See the project for direct record operations.</p>
               )}
             </div>
             <div>
-              <h4>Readable record types</h4>
+              <h4>Directly readable record types</h4>
               {profile.recordTypes.length
                 ? <ul>{profile.recordTypes.map(id => {
                     const fields = profile.readableFields?.[id];
@@ -133,7 +140,7 @@ const sourceLabel = value => {
                       </li>
                     );
                   })}</ul>
-                : <p>No readable record types are listed.</p>}
+                : <p>No direct record reads are listed.</p>}
             </div>
             <div>
               <h4>Required scopes</h4>
@@ -163,10 +170,26 @@ const sourceLabel = value => {
     <div class="mp-setup-grid">
       <div class="mp-setup-block">
         <h3>{isProject ? 'Project components' : 'Optional components'}</h3>
-        {starter.includes.staffUi && <p>The staff interface requires a compatible host and human sign-in. See the configuration guide in ui/README.md.</p>}
-        <dl class="mp-fields" data-optional-components>
-          {Object.entries(parts).map(([key, title]) => <div><dt>{title}</dt><dd>{starter.includes[key] ? 'Included' : 'Not included'}</dd></div>)}
-        </dl>
+        <p>The registry project includes its model, access rules and checks.</p>
+        {starter.includes.staffUi && <p>Starting the registry does not start Staff. Follow <code>ui/README.md</code> to connect a host and sign-in.</p>}
+        {starter.includes.evidenceCompanion && <p>{starter.id === 'population-register'
+          ? 'Check adult status and residence area separately with the supplied Evidence examples. Offline checks cannot confirm live issuance.'
+          : 'The optional Evidence project has its own checks. Configure and run it separately.'}</p>}
+        {starter.id === 'health-facilities' && <p>Internal inventory counts cover retained facility records. They do not establish operating status or coverage.</p>}
+        {starter.id === 'public-transport-stops' && <p>Directory counts use current stop records. They do not require a separate statistical dataset.</p>}
+        <details>
+          <summary>Full component list</summary>
+          <dl class="mp-fields" data-optional-components>
+            {Object.entries(components).map(([key, title]) => (
+              <div>
+                <dt>{title}</dt>
+                <dd>{starter.includes[key] ? 'Included' : 'Not included'}{key === 'modules' && starter.includes.modules && moduleNames[starter.id] && (
+                  <small><code>{moduleNames[starter.id]}</code></small>
+                )}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </div>
       <div class="mp-setup-block">
         <h3>Your configuration</h3>
@@ -184,6 +207,9 @@ const sourceLabel = value => {
       </div>
       <div id="publicschema-attribution">
         <h3>Built with PublicSchema</h3>
+        <p>{starter.source.publicschema.selectionSha256
+          ? 'Includes the pinned PublicSchema selection and its checksum.'
+          : 'Uses earlier PublicSchema content with attribution. This archive has no selection file.'}</p>
         <p>This starter uses content from PublicSchema {starter.source.publicschema.version}, licensed under CC BY 4.0. Catalogue references: {starter.catalogueRows.join(', ')}. The archive includes the source attribution and licence notices.</p>
         <p>Revision: <code>{starter.source.publicschema.revision}</code></p>
         {starter.source.publicschema.selectionSha256 && <details class="mp-checksum">

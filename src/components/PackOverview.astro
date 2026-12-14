@@ -1,7 +1,5 @@
 ---
 const { pack, category } = Astro.props;
-const lead = pack.overview.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
-const remainingScope = pack.overview.slice(lead.length).trim();
 const starter = pack.native;
 ---
 <section class="mp-detail-section mp-overview" aria-labelledby="overview-title">
@@ -11,13 +9,9 @@ const starter = pack.native;
   </header>
   <div class="mp-overview-grid">
     <div class="mp-scope">
-      <p class="mp-scope-lead">{lead}</p>
-      {remainingScope && (
-        <details class="mp-scope-details">
-          <summary>Scope and recording rules</summary>
-          <p>{remainingScope}</p>
-        </details>
-      )}
+      {!starter && <p class="mp-scope-lead">{pack.overview}</p>}
+      {starter?.id === 'public-transport-stops' && <p class="mp-scope-lead">The maintainer creates and corrects stops directly within its jurisdiction.</p>}
+      {starter?.id === 'land-parcels' && <p class="mp-scope-lead">Readers can follow a tenure unit to its holders. Listing assertions reveals the unit identifiers needed for that lookup.</p>}
       {starter ? (
         <dl class="mp-starter-counts" aria-label="Starter at a glance">
           <div><dt>Types of record</dt><dd>{starter.recordTypes.length}</dd></div>

@@ -26,14 +26,10 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
   </div>
 
   <div class="mp-dialog-body">
-    <p>
-      The pack is free. Share your email address so the Registry Stack team can review the request
-      and provide access. Optional context helps us understand how you plan to use it.
-    </p>
-
     <form class="mp-form" data-pack-request-form data-endpoint={endpoint}
       aria-labelledby="mp-request-dialog-title">
         <fieldset data-pack-request-fields>
+          <p>We’ll review your request and reply by email. Only your email address is required.</p>
           <label class="mp-field">Email address
             <input name="email" type="email" autocomplete="email" maxlength="254" required
               data-pack-request-email />
@@ -45,8 +41,9 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
             <input name="role" type="text" autocomplete="organization-title" maxlength="200" />
           </label>
           </div><label class="mp-field"><span>What are you trying to do? <small>Optional</small></span>
-            <textarea name="message" rows="3" maxlength="2000"></textarea>
+            <textarea name="message" rows="3" maxlength="2000" aria-describedby="mp-request-guidance"></textarea>
           </label>
+          <span id="mp-request-guidance">Leave out personal records and identifying details.</span>
           <label class="mp-request-honeypot" aria-hidden="true">Leave this empty
             <input name="website" type="text" tabindex="-1" autocomplete="off" />
           </label>
@@ -69,7 +66,7 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
           Sending your request&hellip;
         </p>
         <p data-pack-request-success role="status" aria-live="polite" tabindex="-1" hidden>
-          Request received. The Registry Stack team will review it.
+          We received your request for {pack.title}. We’ll review it and reply by email.
         </p>
         <p data-pack-request-error role="alert" tabindex="-1" hidden>
           We could not confirm your request. Your details are still here. Try again or use the
@@ -77,6 +74,9 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
         </p>
       </form>
 
+    <form method="dialog" data-request-done hidden>
+      <button class="mp-button mp-button-primary" type="submit">Done</button>
+    </form>
     <p class="mp-request-fallback">
       <a href={recoveryHref}>Email contact@registrystack.org about this pack</a>.
     </p>
@@ -103,6 +103,7 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
   const submitting = form?.querySelector<HTMLElement>('[data-pack-request-submitting]');
   const success = form?.querySelector<HTMLElement>('[data-pack-request-success]');
   const error = form?.querySelector<HTMLElement>('[data-pack-request-error]');
+  const done = dialog?.querySelector<HTMLFormElement>('[data-request-done]');
   const canonicalRuntime = window.location.origin === 'https://marketplace.registrystack.org';
   let submissionInProgress = false;
   let submissionController: AbortController | undefined;
@@ -117,7 +118,8 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
       event.preventDefault();
       activeTrigger = trigger;
       if (!dialog.open) dialog.showModal();
-      email?.focus();
+      if (success && !success.hidden) success.focus();
+      else email?.focus();
     });
     dialog.addEventListener('close', () => {
       submissionController?.abort();
@@ -126,7 +128,7 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
     });
   }
 
-  if (form && fieldset && submit && localMessage && unavailable && submitting && success && error) {
+  if (form && fieldset && submit && localMessage && unavailable && submitting && success && error && done) {
     const endpoint = form.dataset.endpoint;
     if (canonicalRuntime && endpoint) submit.disabled = false;
     else if (canonicalRuntime) unavailable.hidden = false;
@@ -134,7 +136,7 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!canonicalRuntime || !endpoint || submissionInProgress || !form.reportValidity()) return;
+      if (!canonicalRuntime || !endpoint || submissionInProgress || !success.hidden || !form.reportValidity()) return;
       const data = new FormData(form);
       submissionInProgress = true;
       const controller = new AbortController();
@@ -158,6 +160,8 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
           sourcePage: new URL(window.location.pathname, window.location.origin).toString(),
         }, { signal: controller.signal });
         submitting.hidden = true;
+        fieldset.hidden = true;
+        done.hidden = false;
         success.hidden = false;
         form.reset();
         trackMarketplaceAction({
@@ -208,6 +212,7 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
     top: auto;
     width: 1px;
   }
+  #mp-request-guidance { margin-top: -10px; font-size: 12px; font-weight: 400; color: var(--mp-secondary); }
   .mp-request-privacy, .mp-request-fallback,
   [data-pack-request-local], [data-pack-request-submitting],
   [data-pack-request-success], [data-pack-request-error] {

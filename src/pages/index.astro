@@ -75,7 +75,16 @@ import { renderCatalogue, renderCategoryIcon } from '../catalogue.js';
               id="mp-search"
               type="search"
               placeholder="Search a register or system…"
+              aria-controls="mp-pack-grid"
             />
+            <div class="mp-search-feedback" hidden>
+              <span id="mp-search-status" role="status" aria-live="polite"></span>
+              <button class="mp-link" type="button" data-jump-results>Jump to results</button>
+              <button class="mp-link" type="button" data-clear-search hidden>Clear search</button>
+            </div>
+            <p class="mp-legacy-hint" hidden>
+              Looking for the former Social registry starter? Programme enrollment records confirmed enrollments. The eligibility decision stays with your programme.
+            </p>
           </div>
         </div>
         <div class="mp-task-choices" aria-label="Choose your task">
@@ -120,22 +129,6 @@ import { renderCatalogue, renderCategoryIcon } from '../catalogue.js';
           </button>
         </div>
         <div class="mp-catalogue" id="mp-pack-grid" aria-label="Free packs" set:html={renderCatalogue(packs)} />
-        <div id="mp-search-empty" class="mp-empty" hidden>
-          <p>No packs match this search.</p>
-          <button
-            class="mp-link cursor-interaction"
-            type="button"
-            data-clear-search
-          >
-            Clear search
-          </button>
-        </div>
-        <span
-          class="mp-sr"
-          id="mp-search-status"
-          role="status"
-          aria-live="polite"
-        ></span>
       </section>
       <section
         class="mp-community"

@@ -16,7 +16,7 @@ The default and pull-request builds load no analytics, shared consent bridge, or
 
 ## Catalogue and pages
 
-- 84 registry starters. Sixty-nine native Base Registry Engine 0.59.0 projects include a pinned PublicSchema selection. The 15 reviewed conversions use the same engine and keep their original PublicSchema attribution. Each starter records its own product and PublicSchema revisions.
+- 84 registry starters. Seventy-four native Base Registry Engine 0.59.0 projects include a pinned PublicSchema selection. The 10 reviewed conversions use the same engine and keep their original PublicSchema attribution. Each starter records its own product and PublicSchema revisions.
 - Three integration and Evidence source packs, plus one paid service kit marked coming soon.
 - Seven solution collections, covering every starter exactly once and linking to the main website's solution narratives.
 - Static Astro pages generated from checked JSON data, including records, fields, permitted Actions, access profiles, included components, configuration values, references, and attribution.
@@ -31,7 +31,7 @@ Solution membership and ordering follow the main website.
 
 ## Access and request funnel
 
-The button reads Download pack and opens a request dialog. Access is free on request. There is no public ZIP route, login system, automatic file delivery, or checkout.
+Request free access opens a form for the selected pack. The team reviews the request and replies by email. Confirmation displays a receipt for that pack. There is no public ZIP route, login system, automatic file delivery, or checkout.
 
 The dialog uses the existing native kiosk request contract when PUBLIC_STARTER_REQUEST_ENDPOINT is explicitly configured. That value must be an HTTPS /form/submit URL with exactly formId and privacy=kiosk. The request contains the contact details, public pack ID and title, and canonical marketplace page. It omits visit identifiers. Confirmation requires the native endpoint to acknowledge every saved field. Failures retain entered details and provide an email recovery option.
 

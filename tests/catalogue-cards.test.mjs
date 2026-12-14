@@ -19,6 +19,7 @@ test("all free catalogue cards keep summaries out of the tinted category header"
   for (const pack of freePacks) {
     const category = categoryFor(pack);
     const catalogue = renderCatalogue([pack]);
+    assert.equal(occurrences(catalogue, 'data-group="'), 1, pack.id + ": omit empty groups");
     const cardMatch = catalogue.match(
       new RegExp(
         `<article class="mp-pack-card" data-free-pack="${pack.id}">` +

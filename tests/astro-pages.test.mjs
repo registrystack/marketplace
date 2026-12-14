@@ -10,7 +10,7 @@ test('Astro generates all archive-matched starters and rich native detail', () =
     for (const anchor of ['starter-title', 'records-title', 'actions-title', 'access-title', 'whats-inside']) assert.ok(page.includes('id="' + anchor + '"'), starter.id + ': ' + anchor);
     for (const type of starter.recordTypes) assert.ok(page.includes('id="record-' + type.id + '"'));
     assert.match(page, /noindex,nofollow/);
-    assert.match(page, /Download pack/);
+    assert.ok(page.includes('Request free access'), starter.id);
     const instructions = read('dist/studio/' + starter.id + '/index.html');
     assert.ok(page.includes('Base Registry Engine ' + starter.source.breg.version), starter.id);
     assert.ok(page.includes(starter.source.publicschema.revision), starter.id);
@@ -19,6 +19,10 @@ test('Astro generates all archive-matched starters and rich native detail', () =
       const selection = starter.source.publicschema.selectionSha256;
       assert.equal(page.includes('PublicSchema selection checksum'), Boolean(selection), starter.id);
       if (selection) assert.ok(page.includes(selection), starter.id);
+      assert.equal(page.includes('Includes the pinned PublicSchema selection'), Boolean(selection), starter.id);
+      assert.equal(page.includes('Uses earlier PublicSchema content with attribution'), !selection, starter.id);
+      assert.ok(page.includes('Check locally with BReg ' + starter.source.breg.version), starter.id);
+      assert.ok(instructions.includes('Verify the release'), starter.id);
       assert.ok(page.includes('Project components'), starter.id);
       assert.ok(instructions.includes('rstack breg check . --runtime-config runtime.example.yaml --deny-warnings'), starter.id);
       assert.ok(!instructions.includes('Studio and native tooling instructions'), starter.id);
@@ -40,7 +44,10 @@ test('solution collections retain all website memberships without moving its sto
   for (const collection of collections) {
     const page = read('dist/collections/' + (collection.id || collection.key) + '/index.html');
     for (const id of collection.starterIds) assert.ok(page.includes('/packs/' + id + '/'), id);
-    assert.match(page, /https:\/\/registrystack.org\/solutions\//);
+    assert.match(page, /https:\/\/registrystack\.org\/solutions\//);
+    assert.deepEqual([...page.matchAll(/data-free-pack="([^"]+)"/g)].map(match => match[1]), collection.starterIds);
+    assert.deepEqual([...page.matchAll(/data-open-first="([^"]+)"/g)].map(match => match[1]), collection.openFirst);
+    assert.ok(!page.includes('data-group="evidence"') && !page.includes('data-group="integration"'));
   }
 });
 test('a starter with direct record operations is not described as having no changes', () => {
@@ -79,7 +86,7 @@ test('all native projects distinguish staff configuration from a running interfa
     const page = read('dist/packs/' + row.id + '/index.html');
     assert.ok(page.includes('Staff UI configuration'), row.id);
     assert.ok(!page.includes('<span class="mp-meta-chip"></span>'), row.id);
-    assert.equal(page.includes('Client examples</dt><dd>Included'), row.includes.clients, row.id);
+    assert.equal(/Client examples<\/dt>\s*<dd>Included<\/dd>/.test(page), row.includes.clients, row.id);
     assert.equal(page.includes('requires a compatible host and human sign-in'), row.includes.staffUi, row.id);
   }
 });

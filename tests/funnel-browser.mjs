@@ -58,6 +58,23 @@ try {
   failRequest = false;
   await dialog.getByRole('button', { name: 'Send request', exact: true }).click();
   await dialog.locator('[data-pack-request-success]').waitFor({ state: 'visible' });
+  const checkReceipt = async title => {
+    const receipt = dialog.locator('[data-pack-request-success]');
+    await receipt.waitFor({ state: 'visible' });
+    assert.ok((await receipt.innerText()).includes(title));
+    assert.match(await receipt.innerText(), /reply by email/);
+    assert.ok(await receipt.evaluate(node => node === document.activeElement));
+    assert.equal(await dialog.getByRole('textbox').count(), 0);
+    assert.equal(await dialog.getByRole('button', { name: 'Send request' }).count(), 0);
+    const trigger = page.getByRole('link', { name: 'Request free access', exact: true });
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    assert.ok(await trigger.evaluate(node => node === document.activeElement));
+    await trigger.press('Enter');
+    assert.ok(await receipt.evaluate(node => node === document.activeElement));
+    await dialog.getByRole('button', { name: 'Done' }).click();
+    await dialog.waitFor({ state: 'hidden' });
+  };
   const events = await page.evaluate(() => window.__analytics);
   assert.deepEqual(events.map(event => event.data.action), ['download_intent', 'request_submitted']);
   for (const event of events) {
@@ -65,6 +82,7 @@ try {
     assert.equal(event.data.source_path, '/packs/professional-licensing/');
     assert.doesNotMatch(JSON.stringify(event), /reader@|Synthetic test|Example institution|secret/);
   }
+  await checkReceipt('Professional licensing');
   assert.equal(submissions.length, 2);
   assert.ok(submissions.every(data => !data.has('mautic_device_id')));
   assert.equal(submissions[1].get('mauticform[source_page]'), 'https://marketplace.registrystack.org/packs/professional-licensing/');
@@ -81,6 +99,24 @@ try {
   assert.equal(submissions[2].get('mauticform[starter_id]'), enrollment.id);
   assert.equal(submissions[2].get('mauticform[request_context]'), enrollment.title);
   assert.equal(submissions[2].get('mauticform[source_page]'), canonical);
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const section of ['packs', 'studio']) {
+    await page.goto('https://marketplace.registrystack.org/' + section + '/' + enrollment.id + '/');
+    const before = submissions.length;
+    await page.getByRole('link', { name: 'Request free access', exact: true }).press('Enter');
+    const email = dialog.getByLabel('Email address');
+    assert.ok(await email.evaluate(node => node === document.activeElement));
+    await email.fill('reader@example.test');
+    failRequest = true;
+    await email.press('Enter');
+    await dialog.getByRole('alert').waitFor();
+    assert.equal(await email.inputValue(), 'reader@example.test');
+    failRequest = false;
+    await dialog.getByRole('button', { name: 'Send request' }).click();
+    await checkReceipt(enrollment.title);
+    assert.equal(submissions.length, before + 2);
+    assert.equal(await page.evaluate(() => window.__analytics.filter(e => e.data.action === 'request_submitted').length), 1);
+  }
   assert.equal(bridgeRequests, 0, "Shared tracking stays disabled on the canonical origin until explicitly configured.");
   assert.deepEqual(unexpected, []);
   assert.deepEqual(errors, []);

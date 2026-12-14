@@ -105,6 +105,7 @@ export function renderCatalogue(packs) {
             '<div class="mp-card-bottom"><span class="mp-publisher">Maintained by Registry Stack</span><span class="mp-badge">Free on request</span></div></div></article>',
         )
         .join("");
+      if (!cards) return "";
       return (
         '<section class="mp-task-group" data-group="' +
         category.id +
