@@ -291,8 +291,8 @@
     {
       "id": "companion-animals",
       "title": "Companion animals and keepers",
-      "task": "This starter supports a small administrative task: record a contact-responsible person, register a companion animal with one 15-digit microchip assignment and first keeper-responsibility period, then record a later keeper handoff without losing the earlier period. The registrar supplies those facts from its external registration or handoff process. The Base Registry Engine records them together, in one step; it does not decide whether the person is an owner, verify identity or contact details, inspect an implanted chip, or establish the legal effect of a handoff.",
-      "summary": "Companion animals, recorded microchips and keeper-responsibility periods.",
+      "task": "Register a microchipped animal and its first keeper. A registrar can then record a handover while retaining each earlier responsibility period. A finder can use a scanned chip to identify the animal without seeing the keeper.",
+      "summary": "Register a chipped animal, follow a scanned chip and record changes of keeper with inclusive dates.",
       "catalogueRows": [
         "R119"
       ],
@@ -313,56 +313,9 @@
       },
       "recordTypes": [
         {
-          "id": "animal",
-          "label": "Companion animal",
-          "description": "One persistently recorded companion animal.",
-          "mutationMode": "mutable",
-          "classification": "restricted",
-          "fieldCount": 5,
-          "fields": [
-            {
-              "id": "animal-code",
-              "type": "string",
-              "required": true,
-              "classification": "internal"
-            },
-            {
-              "id": "name",
-              "type": "string",
-              "required": false,
-              "classification": "internal"
-            },
-            {
-              "id": "species",
-              "type": "vocabulary-code",
-              "required": true,
-              "classification": "internal"
-            },
-            {
-              "id": "latest-recorded-keeper",
-              "type": "reference",
-              "required": true,
-              "classification": "restricted",
-              "target": "keeper"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "internal"
-            }
-          ],
-          "references": [
-            {
-              "field": "latest-recorded-keeper",
-              "target": "keeper"
-            }
-          ]
-        },
-        {
           "id": "keeper",
           "label": "Keeper contact",
-          "description": "A person recorded as contact-responsible for an animal.",
+          "description": "A person who can be contacted about an animal.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 6,
@@ -407,11 +360,58 @@
           "references": []
         },
         {
+          "id": "animal",
+          "label": "Companion animal",
+          "description": "One animal with a local species code and the last keeper recorded.",
+          "mutationMode": "mutable",
+          "classification": "restricted",
+          "fieldCount": 5,
+          "fields": [
+            {
+              "id": "animal-code",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "required": false,
+              "classification": "internal"
+            },
+            {
+              "id": "species",
+              "type": "vocabulary-code",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "latest-recorded-keeper",
+              "type": "reference",
+              "required": true,
+              "classification": "restricted",
+              "target": "keeper"
+            },
+            {
+              "id": "jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            }
+          ],
+          "references": [
+            {
+              "field": "latest-recorded-keeper",
+              "target": "keeper"
+            }
+          ]
+        },
+        {
           "id": "microchip",
-          "label": "Recorded microchip",
-          "description": "A 15-digit identifier recorded in the configured microchip scheme.",
+          "label": "Animal microchip",
+          "description": "The number read from a chip under one configured scheme.",
           "mutationMode": "create-only",
-          "classification": "",
+          "classification": "internal",
           "fieldCount": 3,
           "fields": [
             {
@@ -438,9 +438,9 @@
         {
           "id": "microchip-assignment",
           "label": "Microchip assignment",
-          "description": "The dated association of a recorded microchip with an animal.",
+          "description": "The first day this chip identifies the recorded animal.",
           "mutationMode": "create-only",
-          "classification": "",
+          "classification": "internal",
           "fieldCount": 4,
           "fields": [
             {
@@ -484,7 +484,7 @@
         {
           "id": "keeper-responsibility",
           "label": "Keeper responsibility",
-          "description": "A period of recorded keeper responsibility for one animal.",
+          "description": "The first and optional last day of one keeper’s recorded responsibility for an animal.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 6,
@@ -543,18 +543,18 @@
       "actions": [
         {
           "id": "record-keeper",
-          "label": "Record keeper contact",
-          "description": "Add a contact-responsible person before registering an animal."
+          "label": "Record keeper",
+          "description": "Save a keeper’s local code, name and any supplied contact details."
         },
         {
           "id": "register-animal",
-          "label": "Register companion animal",
-          "description": "Atomically record an animal, microchip, assignment and first keeper responsibility."
+          "label": "Register animal",
+          "description": "Record the animal, chip, assignment and first keeper period together."
         },
         {
           "id": "change-keeper",
-          "label": "Change recorded keeper",
-          "description": "Apply a keeper change immediately and record both responsibility-period boundaries atomically."
+          "label": "Change keeper",
+          "description": "Close the supplied open period, start the next and replace the latest keeper in one transaction."
         }
       ],
       "accessProfiles": [
@@ -572,26 +572,26 @@
             "change-keeper"
           ],
           "recordTypes": [
-            "animal",
             "keeper",
+            "animal",
             "microchip",
             "microchip-assignment",
             "keeper-responsibility"
           ],
           "readableFields": {
-            "animal": [
-              "animal-code",
-              "name",
-              "species",
-              "latest-recorded-keeper",
-              "jurisdiction"
-            ],
             "keeper": [
               "keeper-code",
               "given-name",
               "family-name",
               "phone-number",
               "email-address",
+              "jurisdiction"
+            ],
+            "animal": [
+              "animal-code",
+              "name",
+              "species",
+              "latest-recorded-keeper",
               "jurisdiction"
             ],
             "microchip": [
@@ -663,15 +663,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "e25b6eb654686ce51bf1641b69fd390e2cbbdc4e5e53a587a25e238ff3125ec0"
         }
       },
       "download": {
         "path": "content/downloads/companion-animals-starter.zip",
-        "sha256": "f4dd91fe41444934aa25e4b7f240b81f316e63d2c7a40182c63a3d7b3498f74f",
-        "bytes": 168931
+        "sha256": "92612b2e8d52bb6ef6868afa0edf902546b4bdfec73da584398c1e5b104beb65",
+        "bytes": 156567
       }
     },
     {
@@ -5967,8 +5968,8 @@
     {
       "id": "criminal-records",
       "title": "Criminal records",
-      "task": "This starter records a court conviction after finality and recordability have been determined by the responsible authority. The starter stores special-category data and has no list access. Spent status is represented by the externally determined date; retirement policy must be added for the adopting law.",
-      "summary": "Records a court conviction after finality and recordability have been determined by the responsible authority.",
+      "task": "Record a conviction after the responsible authority confirms finality and recordability. Store a spent date supplied at entry or record it once later. The register calculates no legal dates.",
+      "summary": "Record a final conviction and the spent date supplied by the responsible authority.",
       "catalogueRows": [
         "R235"
       ],
@@ -5991,10 +5992,10 @@
         {
           "id": "conviction-record",
           "label": "Conviction record",
-          "description": "Records a court conviction after finality and recordability have been determined by the responsible authority.",
+          "description": "Record a final conviction and the spent date supplied by the responsible authority.",
           "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "conviction-code",
@@ -6061,6 +6062,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -6069,13 +6076,13 @@
       "actions": [
         {
           "id": "record-final-conviction",
-          "label": "Record final conviction",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a final conviction",
+          "description": "Record a final conviction and the spent date supplied by the responsible authority."
         },
         {
           "id": "record-conviction-spent-date",
-          "label": "Record conviction spent date",
-          "description": "Record an externally determined spent date without calculating it or changing the conviction facts."
+          "label": "Record a spent date",
+          "description": "Add the date and private source of an external decision once. Preserve the original facts."
         }
       ],
       "accessProfiles": [
@@ -6133,15 +6140,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "7b427269ec9488efc19d378c6960afd671cb48572d0ffcd28d04188b7e62309d"
         }
       },
       "download": {
         "path": "content/downloads/criminal-records-starter.zip",
-        "sha256": "745abd03e2b3411661374635d85819377aa1d08f0e5ffc68d1cb8c5f88fa5c51",
-        "bytes": 93139
+        "sha256": "0476180753c69378f63dfa41f27a0c949f929c767e3a7c5adf95f4ec21bb1613",
+        "bytes": 97820
       }
     },
     {
@@ -10634,8 +10642,8 @@
     {
       "id": "livestock-movement",
       "title": "Livestock identification and movement",
-      "task": "Record individual-animal and animal-group identities, then link either kind to a dated movement between agricultural facilities. The legacy Action that accepts an external animal URI remains available.",
-      "summary": "Maintain local animal and group identities and record dated movements between agricultural facilities, with an external-identifier integration path.",
+      "task": "Record an individual animal or group and a movement between agricultural facilities. A movement may instead identify its subject by an external URI.",
+      "summary": "Record an individual animal or group and a movement between agricultural facilities. A movement may instead identify its subject by an external URI.",
       "catalogueRows": [
         "R116",
         "R117"
@@ -10652,7 +10660,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -10660,7 +10668,7 @@
         {
           "id": "individual-animal",
           "label": "Individual animal",
-          "description": "A locally recorded individual animal identity supplied by the operator.",
+          "description": "One animal identified by a supplied code and name.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 4,
@@ -10695,7 +10703,7 @@
         {
           "id": "animal-group",
           "label": "Animal group",
-          "description": "A locally recorded animal group identity supplied by the operator.",
+          "description": "One identified animal group without an inferred membership list.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 4,
@@ -10730,7 +10738,7 @@
         {
           "id": "animal-movement",
           "label": "Animal movement",
-          "description": "Record a dated movement of a locally recorded or externally identified animal or group between agricultural facilities.",
+          "description": "One reported transfer with its departure date and destination.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 12,
@@ -10825,28 +10833,28 @@
       "actions": [
         {
           "id": "record-individual-animal",
-          "label": "Record individual animal",
-          "description": "Record an externally established animal identity without assigning an identifier."
+          "label": "Record an individual animal",
+          "description": "One animal identified by a supplied code and name."
         },
         {
           "id": "record-animal-group",
-          "label": "Record animal group",
-          "description": "Record an externally established animal group identity without assigning an identifier."
+          "label": "Record an animal group",
+          "description": "One identified animal group without an inferred membership list."
         },
         {
           "id": "record-animal-movement",
-          "label": "Record animal movement",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record movement of an external subject",
+          "description": "Store a reported transfer of an external subject between agricultural facilities."
         },
         {
           "id": "record-individual-animal-movement",
-          "label": "Record individual animal movement",
-          "description": "Record externally supplied movement facts linked to an individual animal."
+          "label": "Record movement of one recorded animal",
+          "description": "Store a reported transfer of one recorded animal between agricultural facilities."
         },
         {
           "id": "record-animal-group-movement",
-          "label": "Record animal group movement",
-          "description": "Record externally supplied movement facts linked to an animal group."
+          "label": "Record movement of a whole recorded group",
+          "description": "Store a reported transfer of a whole recorded group between agricultural facilities."
         }
       ],
       "accessProfiles": [
@@ -10937,22 +10945,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "0c708e91c46a904ed766c69143c4182f4a189ab29b7c4015cb11689b9a041cc8"
         }
       },
       "download": {
         "path": "content/downloads/livestock-movement-starter.zip",
-        "sha256": "03265b3fd6fec3b08b4bead630f76b399bef9ec3ad69a7656837d627ad34414d",
-        "bytes": 105650
+        "sha256": "070bc8ded8c387b4820c8f3a622f3de3dc64ffb4b80495ded6123f6c0136e7ea",
+        "bytes": 126666
       }
     },
     {
       "id": "seed-certification",
       "title": "Plant variety catalogue and seed certification",
-      "task": "Record a botanical plant-variety identity separately from its administrative marketing listing, then link physical seed lots and one or more externally issued certifications to that true variety identity.",
-      "summary": "Record botanical variety identities, separate administrative listings, identified seed lots and externally issued lot certifications.",
+      "task": "Record a plant variety separately from its marketing listing. Link a physical lot to its variety and record one or more external certifications for that lot.",
+      "summary": "Record a plant variety separately from its marketing listing. Link a physical lot to its variety and record one or more external certifications for that lot.",
       "catalogueRows": [
         "R124",
         "R125"
@@ -10969,7 +10978,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -10977,7 +10986,7 @@
         {
           "id": "plant-variety",
           "label": "Plant variety",
-          "description": "A botanical plant variety identity distinct from any administrative listing.",
+          "description": "A named botanical variety identified by its own code.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 4,
@@ -11011,8 +11020,8 @@
         },
         {
           "id": "plant-variety-listing",
-          "label": "Plant variety listing",
-          "description": "Record an administrative marketing listing with the variety, maintainer, species, test reference, recorded status and validity dates.",
+          "label": "Plant variety marketing listing",
+          "description": "A time-bounded marketing listing, with the latest status reported by its source.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 11,
@@ -11089,7 +11098,7 @@
         {
           "id": "seed-lot",
           "label": "Seed lot",
-          "description": "A uniquely identified physical seed lot linked to the recorded plant variety it contains.",
+          "description": "A physically identified quantity of seed from one variety.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 4,
@@ -11130,7 +11139,7 @@
         {
           "id": "seed-lot-certification",
           "label": "Seed lot certification",
-          "description": "A recorded certification issued for one seed lot under a stated scheme and scope.",
+          "description": "An external certification concerning one identified seed lot.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 8,
@@ -11196,28 +11205,28 @@
       "actions": [
         {
           "id": "record-plant-variety",
-          "label": "Record plant variety",
-          "description": "Record externally established botanical variety identity facts without creating a listing decision."
+          "label": "Record a plant variety",
+          "description": "A named botanical variety identified by its own code."
         },
         {
           "id": "record-plant-variety-listing",
-          "label": "Record plant variety listing",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a plant variety marketing listing",
+          "description": "A time-bounded marketing listing, with the latest status reported by its source."
         },
         {
           "id": "record-plant-variety-listing-status",
-          "label": "Record plant variety listing status",
-          "description": "Record a later status assertion supplied by the authoritative source."
+          "label": "Record a listing status",
+          "description": "Retain the listing terms while recording the source’s latest status, effective date and reference."
         },
         {
           "id": "record-seed-lot-certification",
-          "label": "Record seed lot certification",
-          "description": "Atomically record an identifiable seed lot and an external certification issued for it."
+          "label": "Record a lot and its first certification",
+          "description": "Record both facts together against an existing botanical variety."
         },
         {
           "id": "record-additional-seed-lot-certification",
-          "label": "Record additional seed lot certification",
-          "description": "Record an external certification for an existing seed lot."
+          "label": "Record another certification",
+          "description": "Link a further external certification to a known lot without changing earlier records."
         }
       ],
       "accessProfiles": [
@@ -11322,15 +11331,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "2cd949ebdb0a1f98a52dd531384630f072b174591555bb956d6e08df2430a5fd"
         }
       },
       "download": {
         "path": "content/downloads/seed-certification-starter.zip",
-        "sha256": "5820e2eead108af0ae0d4ed55981a94c4c499acca21ab0a2383422500477ec9d",
-        "bytes": 137916
+        "sha256": "86dea2c73c3669eccb6b8552920e0842b8cf91bc6d6573b4762c84dd92d4536a",
+        "bytes": 141306
       }
     },
     {
@@ -12456,8 +12466,8 @@
     {
       "id": "alerts-watchlist",
       "title": "Person and object alerts",
-      "task": "This starter records an authority-issued person or object alert for a stated legal purpose and action on hit. An alert is not an assertion of guilt. A missing record or refused lookup is not evidence that no alert exists. Consumers must follow their separately authorized hit-handling procedure.",
-      "summary": "Records an authority-issued person or object alert for a stated legal purpose and action on hit.",
+      "task": "Record an authority-issued person or object alert, then record its withdrawal. The authority decides both facts outside this register. The alert alone establishes neither guilt nor permission to act.",
+      "summary": "Record an alert and its withdrawal while retaining the original dates and instruction.",
       "catalogueRows": [
         "R246",
         "R247",
@@ -12483,10 +12493,10 @@
         {
           "id": "authority-alert",
           "label": "Authority alert",
-          "description": "Records an authority-issued person or object alert for a stated legal purpose and action on hit.",
+          "description": "Record an alert and its withdrawal while retaining the original dates and instruction.",
           "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 13,
+          "fieldCount": 14,
           "fields": [
             {
               "id": "alert-code",
@@ -12565,6 +12575,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -12573,13 +12589,13 @@
       "actions": [
         {
           "id": "record-authority-alert",
-          "label": "Record authority alert",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record an authority alert",
+          "description": "Record an alert and its withdrawal while retaining the original dates and instruction."
         },
         {
           "id": "record-authority-alert-withdrawal",
-          "label": "Record authority alert withdrawal",
-          "description": "Record an externally decided withdrawal without changing the original alert facts."
+          "label": "Record a withdrawal",
+          "description": "Add the date and private source of an external decision once. Preserve the original facts."
         }
       ],
       "accessProfiles": [
@@ -12639,15 +12655,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "2efbeb2d0da3674c009e862c08b49e6e5b0eff80cd564808ab594023cb5e71c5"
         }
       },
       "download": {
         "path": "content/downloads/alerts-watchlist-starter.zip",
-        "sha256": "125379141e9247440536f82ba021aab903e773adf46d9ed4cd5e1c0f45260671",
-        "bytes": 95817
+        "sha256": "496707aa9985c1195d05a15801b55d38a494f68694ab3620baaf5f2c303e7735",
+        "bytes": 99338
       }
     },
     {
@@ -17897,8 +17914,8 @@
     {
       "id": "planning-register",
       "title": "Planning decisions, obligations and development plans",
-      "task": "This starter records externally made planning decisions, adopted development plans, and agreed planning obligations. A plan or obligation may link to an existing planning decision when one applies, or be recorded through an explicit standalone Action when it was independently adopted or agreed. The registry retains the externally identified land subject and records supplied decisions and facts; it does not run application intake, consultation, assessment, negotiation, performance monitoring, enforcement, or appeal.",
-      "summary": "Record externally made planning decisions, adopted development plans and agreed planning obligations for identified land.",
+      "task": "File an external decision about a planning application. Record an adopted development plan or agreed obligation for the same land, or enter either independently. The register takes no planning decisions and confers no right to develop land.",
+      "summary": "File planning decisions, adopted development plans and agreements about land.",
       "catalogueRows": [
         "R107",
         "R108",
@@ -17924,7 +17941,7 @@
         {
           "id": "planning-decision",
           "label": "Planning decision",
-          "description": "Publish an externally made planning decision for an application and land subject, including outcome, decision date, and recorded status.",
+          "description": "A decision by the configured planning authority about an application for specified land.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 8,
@@ -17983,16 +18000,22 @@
         {
           "id": "development-plan",
           "label": "Development plan",
-          "description": "Record an externally adopted development plan for identified land, optionally linked to an approval decision.",
+          "description": "An adopted plan for a land subject with its stated period and any approval decision.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "plan-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "approval-decision",
@@ -18066,16 +18089,22 @@
         {
           "id": "planning-obligation",
           "label": "Planning obligation",
-          "description": "Record an externally agreed planning obligation for identified land, optionally linked to a planning decision.",
+          "description": "An agreed duty for identified land with a responsible party and any related planning decision.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "obligation-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "planning-decision",
@@ -18156,28 +18185,28 @@
       "actions": [
         {
           "id": "record-planning-decision",
-          "label": "Record planning decision",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a planning decision",
+          "description": "Enter a supplied application outcome and the land it concerns."
         },
         {
           "id": "record-development-plan",
-          "label": "Record development plan",
-          "description": "Record externally adopted plan facts without running the planning process."
+          "label": "Record a linked development plan",
+          "description": "Link the development plan to an existing decision for the same land."
         },
         {
           "id": "record-standalone-development-plan",
-          "label": "Record standalone development plan",
-          "description": "Record an externally adopted plan that has no application-oriented decision record in this registry."
+          "label": "Record a standalone development plan",
+          "description": "Enter an independently adopted plan without a decision link."
         },
         {
           "id": "record-planning-obligation",
-          "label": "Record planning obligation",
-          "description": "Record externally agreed obligation facts without managing negotiation, performance, or enforcement."
+          "label": "Record a linked planning obligation",
+          "description": "Link the planning obligation to an existing decision for the same land."
         },
         {
           "id": "record-standalone-planning-obligation",
-          "label": "Record standalone planning obligation",
-          "description": "Record an externally agreed obligation that has no application-oriented decision record in this registry."
+          "label": "Record a standalone planning obligation",
+          "description": "Enter an independently agreed obligation without a decision link."
         }
       ],
       "accessProfiles": [
@@ -18263,15 +18292,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "4d3b0454dbe2483a5d467ce832f6ed92d06470cfe875dff8a956dc94b9b52f5a"
         }
       },
       "download": {
         "path": "content/downloads/planning-register-starter.zip",
-        "sha256": "bf79e34c82a1e4960a10e632471c54a719b54e77d760e435f7fbc3a978bf8655",
-        "bytes": 139268
+        "sha256": "c3dab8ea636c4b1d9b4cea92ce7163e167f46a1daec65805838ec2d6b4d657de",
+        "bytes": 146607
       }
     },
     {
@@ -19214,8 +19244,8 @@
     {
       "id": "qualification-specifications",
       "title": "Regulated qualification specification catalogue",
-      "task": "Record a minimal local awarding organization, reuse it across the regulator's authorizations, and catalogue qualification specifications at supplied framework levels. Where a qualification is credit based, record its units with explicit credit value and credit unit. The registry records definitions and decisions supplied by the regulator. It does not decide whether an organization qualifies, recognize a learner's achievement, award qualifications to learners, or verify civil or company identity.",
-      "summary": "Records awarding organizations, their authorizations, and the qualification specifications and credited units they maintain.",
+      "task": "Keep an awarding organization, two independent permissions and a catalogue of qualifications and credited units together. Record decisions supplied by a regulator. Deciding who qualifies, teaching a course and awarding a qualification to a learner remain outside the register.",
+      "summary": "Record awarding permissions, publish qualification specifications and link each credited unit to its specification.",
       "catalogueRows": [
         "R056",
         "R057",
@@ -19240,7 +19270,7 @@
         {
           "id": "organization",
           "label": "Awarding organization",
-          "description": "A minimally identified organization whose qualification-awarding authorizations are recorded here.",
+          "description": "One organization that can be named on permissions and specifications.",
           "mutationMode": "mutable",
           "classification": "public",
           "fieldCount": 3,
@@ -19268,8 +19298,8 @@
         },
         {
           "id": "awarding-organization-authorization",
-          "label": "Awarding organization authorization",
-          "description": "Records a regulator's authorization of an organization to award qualifications within a stated scope.",
+          "label": "Awarding authorization",
+          "description": "A regulator’s permission for one organization to award within a stated scope and period.",
           "mutationMode": "create-only",
           "classification": "public",
           "fieldCount": 9,
@@ -19340,10 +19370,10 @@
         {
           "id": "qualification-specification",
           "label": "Qualification specification",
-          "description": "A regulator-recorded qualification definition at a supplied framework level and with one responsible awarding organization.",
+          "description": "A catalogue entry describing one qualification, its framework level and responsible awarding organization.",
           "mutationMode": "create-only",
           "classification": "public",
-          "fieldCount": 5,
+          "fieldCount": 6,
           "fields": [
             {
               "id": "specification-code",
@@ -19375,6 +19405,12 @@
               "type": "string",
               "required": true,
               "classification": "public"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": [
@@ -19387,10 +19423,10 @@
         {
           "id": "qualification-unit",
           "label": "Qualification unit",
-          "description": "One credited unit belonging to a qualification specification.",
+          "description": "One catalogue entry for a credited unit within a recorded specification.",
           "mutationMode": "create-only",
           "classification": "public",
-          "fieldCount": 6,
+          "fieldCount": 7,
           "fields": [
             {
               "id": "unit-code",
@@ -19428,6 +19464,12 @@
               "type": "string",
               "required": true,
               "classification": "public"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": [
@@ -19442,27 +19484,27 @@
         {
           "id": "record-organization",
           "label": "Record awarding organization",
-          "description": "Record the minimal local organization entry used by qualification-awarding authorizations."
+          "description": "Assign an organization code to the supplied name."
         },
         {
           "id": "correct-organization-name",
-          "label": "Correct awarding organization name",
-          "description": "Correct the display name on a known organization without changing its local code."
+          "label": "Correct organization name",
+          "description": "Update only the name after checking the organization revision and jurisdiction."
         },
         {
           "id": "record-awarding-organization-authorization",
-          "label": "Record awarding organization authorization",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record awarding authorization",
+          "description": "Attach the regulator’s existing decision to the organization it permits to award qualifications."
         },
         {
           "id": "record-qualification-specification",
           "label": "Record qualification specification",
-          "description": "Record a qualification definition supplied by the responsible regulator."
+          "description": "Link a qualification and framework level to its responsible awarding organization."
         },
         {
           "id": "record-qualification-unit",
-          "label": "Record qualification unit",
-          "description": "Record one credited unit belonging to an existing qualification specification."
+          "label": "Record credited unit",
+          "description": "Record positive credit in the supplied unit for one qualification specification."
         }
       ],
       "accessProfiles": [
@@ -19570,15 +19612,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "d69994f7c3fd8ee86d00599dcca82c5dfff332e07f360d83755a96d92e1cbd98"
         }
       },
       "download": {
         "path": "content/downloads/qualification-specifications-starter.zip",
-        "sha256": "d1ab8382053b87c2c3603cb18588c47e3f5b2cf9604d6e29e0f4dabefe63c24e",
-        "bytes": 162463
+        "sha256": "8af2cdcf4340bb7385f45eba072369a224f69c13dcc2224cdf8cf28cb3f8d727",
+        "bytes": 164672
       }
     },
     {
@@ -22528,8 +22571,8 @@
     {
       "id": "forestry-register",
       "title": "Forestry permissions and forest reproductive material",
-      "task": "Record an issued felling or afforestation permission over an identified land unit, and record certified forest reproductive material with supplied provenance, supplier and lot facts.",
-      "summary": "Record forestry permissions and certified forest reproductive material with supplied provenance, supplier, and lot facts.",
+      "task": "Record a supplied forestry permission and its latest reported status. Separately, register a lot of reproductive material with a certification and add further certifications as needed. The register issues no permissions or certificates and does not verify provenance or restocking.",
+      "summary": "Record forestry permissions and certifications for supplied lots of forest reproductive material.",
       "catalogueRows": [
         "R126",
         "R127"
@@ -22554,7 +22597,7 @@
         {
           "id": "forestry-permission",
           "label": "Forestry permission",
-          "description": "Record an issued felling or afforestation permission over an identified land unit with holder, restocking obligation, source status, and validity.",
+          "description": "A forestry permission with its holder, land, restocking terms and latest reported status.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 12,
@@ -22637,16 +22680,22 @@
         {
           "id": "forest-reproductive-material",
           "label": "Forest reproductive material",
-          "description": "A supplied lot of forest reproductive material with minimal provenance and supplier facts.",
+          "description": "One supplier’s lot of seed, plant parts or planting stock with its stated provenance.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 7,
+          "fieldCount": 8,
           "fields": [
             {
               "id": "material-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "material-kind",
@@ -22690,7 +22739,7 @@
         {
           "id": "forest-material-certification",
           "label": "Forest material certification",
-          "description": "A recorded certification issued for one forest reproductive material record.",
+          "description": "An external certification of one material lot under a specified scheme and scope.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 8,
@@ -22756,23 +22805,23 @@
       "actions": [
         {
           "id": "record-forestry-permission",
-          "label": "Record forestry permission",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a forestry permission",
+          "description": "Enter the supplied holder, land, permitted activity, restocking terms and period."
         },
         {
           "id": "record-forestry-permission-status",
-          "label": "Record forestry permission status",
-          "description": "Record a later status assertion supplied by the authoritative source."
+          "label": "Record a reported status",
+          "description": "Replace the status and record its source and effective day on the selected permission."
         },
         {
           "id": "record-forest-reproductive-material",
-          "label": "Record forest reproductive material",
-          "description": "Atomically record supplied material facts and an external certification issued for that material."
+          "label": "Record a lot and its first certification",
+          "description": "Enter the supplied material lot and linked certification together. A failure leaves neither record."
         },
         {
           "id": "record-additional-forest-material-certification",
-          "label": "Record additional forest material certification",
-          "description": "Record an external certification for existing forest reproductive material."
+          "label": "Add a certification to a lot",
+          "description": "Record another certification for an existing lot without replacing any earlier certification."
         }
       ],
       "accessProfiles": [
@@ -22866,15 +22915,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "c5cca829d268cb9aef1d7aeefe37a09989693590396715a736f3684ce1306065"
         }
       },
       "download": {
         "path": "content/downloads/forestry-register-starter.zip",
-        "sha256": "3474b3717d6238c11cff350a5a26a1cbeee31c35e1ff6602d12276f27ac3010b",
-        "bytes": 138887
+        "sha256": "8cff18413349401aac9768f89ef40349c5819cda9eb9b0769aae3824a0387f3a",
+        "bytes": 162611
       }
     },
     {
@@ -24091,29 +24141,21 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "dbe52a0fa951ab9e56f47b13eaadd453d2a194edb7f8e9b376f586d768070643",
+    "projectCatalogueSha256": "ec5ff85529f2b626be1841f199999d951c58039ce8d33563b322447495e76d6b",
     "promotedIds": [
-      "alerts-watchlist",
       "animal-health-status",
       "business-register",
-      "companion-animals",
-      "criminal-records",
       "education-institutions",
       "environmental-permits",
       "financial-services-register",
       "firearms-possessors",
-      "forestry-register",
       "health-facilities",
       "immigration-status",
-      "livestock-movement",
-      "planning-register",
       "plant-protection-products",
       "population-register",
-      "qualification-specifications",
       "radiation-protection",
       "rented-housing-registration",
       "representation-mandates",
-      "seed-certification",
       "social-insurance-contributors",
       "supplier-prequalification"
     ]

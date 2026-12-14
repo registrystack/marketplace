@@ -257,3 +257,30 @@ test("private archives and filesystem metadata are absent from the built site", 
   }
   assert.ok(!existsSync(new URL("../dist/downloads", import.meta.url)));
 });
+
+test("linked registers distinguish direct reads from related animal data", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const [id, links] of Object.entries({
+    "alerts-watchlist": 0,
+    "criminal-records": 0,
+    "planning-register": 2,
+    "forestry-register": 1,
+    "qualification-specifications": 3,
+    "companion-animals": 5,
+    "livestock-movement": 2,
+    "seed-certification": 2,
+  })) {
+    const row = catalogue.starters.find(item => item.id === id);
+    assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
+    const fields = row.recordTypes.flatMap(record => record.fields);
+    assert.equal(fields.filter(field => field.type === "reference").length, links, id);
+    for (const profile of row.accessProfiles) {
+      assert.ok(!Object.values(profile.readableFields).flat().includes("register-uri"), id);
+    }
+    if (id === "companion-animals") {
+      const finder = row.accessProfiles.find(profile => profile.id === "finder");
+      assert.deepEqual(finder.recordTypes, ["microchip"]);
+      assert.deepEqual(finder.readableFields.microchip, ["microchip-number"]);
+    }
+  }
+});
