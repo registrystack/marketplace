@@ -137,6 +137,38 @@ test("linked registers preserve coverage without granting Actions to readers", (
   }
 });
 
+test("curated directories and preferences keep their distinct reader roles", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const [id, actions] of Object.entries({
+    "programme-enrollment": 2,
+    "industrial-property-rights": 2,
+    "public-organizations": 2,
+    "public-transport-stops": 0,
+    "beneficial-ownership": 2,
+    "vehicle-titles": 1,
+    "donation-preferences-directives": 4,
+    "contact-preferences": 4,
+  })) {
+    const row = catalogue.starters.find(item => item.id === id);
+    assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
+    assert.equal(row.actions.length, actions, id);
+    const readers = row.accessProfiles.filter(p => p.id.endsWith("reader"));
+    assert.ok(readers.length, id);
+    for (const p of readers) assert.deepEqual(p.actions, [], id);
+    if (id === "public-transport-stops") {
+      const map = readers.find(p => p.id === "map-reader");
+      const directory = readers.find(p => p.id === "directory-reader");
+      assert.ok(map.readableFields.stop.includes("location"));
+      assert.ok(!directory.readableFields.stop.includes("location"));
+    }
+    if (id === "donation-preferences-directives" || id === "contact-preferences") {
+      assert.equal(readers.length, 2, id);
+      assert.deepEqual(readers.map(p => p.recordTypes.length), [1, 1], id);
+      assert.notEqual(readers[0].recordTypes[0], readers[1].recordTypes[0], id);
+    }
+  }
+});
+
 test("register-family collections cover every starter exactly once", () => {
   const catalogue = readJson("data/starter-catalogue.json");
   const collections = readJson("data/collections.json");

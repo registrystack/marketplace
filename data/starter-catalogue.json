@@ -3607,8 +3607,8 @@
     {
       "id": "contact-preferences",
       "title": "Official contact-channel preferences: electronic delivery and direct-marketing opt-out",
-      "task": "This starter records two distinct capabilities: a person’s direct-marketing exclusion, and a registration of an electronic endpoint for bounded official delivery. A marketing opt-out never supplies official-delivery consent. Authorized services may retrieve a known record but cannot browse either collection. Neither record is a data-processing ConsentRecord.",
-      "summary": "Records separate direct-marketing exclusions and official electronic-delivery registrations.",
+      "task": "Record a direct-marketing exclusion or a separate registration of an electronic endpoint for official communications. An exclusion cannot authorize delivery. The register sends no messages.",
+      "summary": "Record a direct-marketing exclusion or a separate official electronic-delivery registration, preserving the stated period and any later withdrawal.",
       "catalogueRows": [
         "R265",
         "R267"
@@ -3632,8 +3632,8 @@
       "recordTypes": [
         {
           "id": "marketing-exclusion",
-          "label": "Marketing exclusion",
-          "description": "Records a person’s registered direct-marketing exclusion for one contact point and channel.",
+          "label": "Direct-marketing exclusion",
+          "description": "A person’s registered marketing exclusion for a contact point, channel and scope.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 11,
@@ -3710,7 +3710,7 @@
         {
           "id": "electronic-delivery-registration",
           "label": "Electronic delivery registration",
-          "description": "Records a person's registration of an electronic endpoint for bounded official delivery.",
+          "description": "A registered electronic endpoint for a particular person and class of official communications.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 12,
@@ -3794,23 +3794,23 @@
       "actions": [
         {
           "id": "record-marketing-exclusion",
-          "label": "Record marketing exclusion",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record direct-marketing exclusion",
+          "description": "A person’s registered marketing exclusion for a contact point, channel and scope."
         },
         {
           "id": "record-marketing-exclusion-withdrawal",
-          "label": "Record marketing exclusion withdrawal",
-          "description": "Record an externally decided withdrawal without changing the original exclusion facts."
+          "label": "Record withdrawal of direct-marketing exclusion",
+          "description": "Record the supplied withdrawal date and provenance once, preserving the original direct-marketing exclusion."
         },
         {
           "id": "record-electronic-delivery-registration",
           "label": "Record electronic delivery registration",
-          "description": "Record an externally supplied registration for official electronic delivery."
+          "description": "A registered electronic endpoint for a particular person and class of official communications."
         },
         {
           "id": "record-electronic-delivery-withdrawal",
-          "label": "Record electronic delivery withdrawal",
-          "description": "Record an externally supplied withdrawal without changing the registered endpoint or scope."
+          "label": "Record withdrawal of electronic delivery registration",
+          "description": "Record the supplied withdrawal date and provenance once, preserving the original electronic delivery registration."
         }
       ],
       "accessProfiles": [
@@ -3825,21 +3825,6 @@
           "actions": [
             "record-marketing-exclusion",
             "record-marketing-exclusion-withdrawal"
-          ],
-          "recordTypes": [],
-          "readableFields": {}
-        },
-        {
-          "id": "delivery-recorder",
-          "requiredScopes": [
-            "registry:contact-preferences:delivery-record"
-          ],
-          "requiredPurposes": [
-            "official-electronic-delivery-administration"
-          ],
-          "actions": [
-            "record-electronic-delivery-registration",
-            "record-electronic-delivery-withdrawal"
           ],
           "recordTypes": [],
           "readableFields": {}
@@ -3870,6 +3855,21 @@
               "jurisdiction"
             ]
           }
+        },
+        {
+          "id": "delivery-recorder",
+          "requiredScopes": [
+            "registry:contact-preferences:delivery-record"
+          ],
+          "requiredPurposes": [
+            "official-electronic-delivery-administration"
+          ],
+          "actions": [
+            "record-electronic-delivery-registration",
+            "record-electronic-delivery-withdrawal"
+          ],
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "delivery-reader",
@@ -3910,15 +3910,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "1301c8c16b703a81043b3df7170c3c65a54345c580cd5637bce344148dbe4ec6"
         }
       },
       "download": {
         "path": "content/downloads/contact-preferences-starter.zip",
-        "sha256": "ecfbe4eb359ebdd9463b559c626b752cd95e0463492d1a87c750961b49e5e561",
-        "bytes": 151485
+        "sha256": "833905c7d36ebce7df2b9a91026bcf8e5758ab32edd42880291104867dd8fd39",
+        "bytes": 177494
       }
     },
     {
@@ -4898,8 +4899,8 @@
     {
       "id": "public-organizations",
       "title": "Public authorities and offices",
-      "task": "Record public authorities and their stated public functions as a staff-maintained directory.",
-      "summary": "Record public authorities and their stated public functions as a staff-maintained directory.",
+      "task": "Maintain a staff directory of public bodies. A recorder can update the name, stated function and source while keeping the code and formation date.",
+      "summary": "Maintain the name and stated function of a public body under a stable local code.",
       "catalogueRows": [
         "R044",
         "R268"
@@ -4924,7 +4925,7 @@
         {
           "id": "public-organization",
           "label": "Public organization",
-          "description": "A public-sector organization with a recorded name and stated function.",
+          "description": "A public body and its stated function in a staff directory.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 6,
@@ -4972,13 +4973,13 @@
       "actions": [
         {
           "id": "record-public-organization",
-          "label": "Record public organization",
-          "description": "Record externally supplied public organization facts without deciding the external process."
+          "label": "Record a public body",
+          "description": "Add an organization with a local code, a stated function and any supplied formation date."
         },
         {
           "id": "update-public-organization-directory-entry",
-          "label": "Update public organization directory entry",
-          "description": "Update externally supplied directory facts without changing the organization identity, formation date or jurisdiction."
+          "label": "Update the directory entry",
+          "description": "Replace the supplied name, function and source for the current revision."
         }
       ],
       "accessProfiles": [
@@ -5042,15 +5043,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "c5ca6c85dd087062efc3eb06e585edd5063f5a8ab0473d2b2229fe3ee29a5d98"
         }
       },
       "download": {
         "path": "content/downloads/public-organizations-starter.zip",
-        "sha256": "11c4c9e7577e3651a463fe76aea6598edf6fa9f2fef8d27660075a496bacb6b9",
-        "bytes": 79510
+        "sha256": "d2ecd52818adccf1d44f0b78772006a36f92650014e3dcc4b1d2b93cb462ff97",
+        "bytes": 83709
       }
     },
     {
@@ -7792,8 +7794,8 @@
     {
       "id": "public-transport-stops",
       "title": "Public transport access points",
-      "task": "Record and publish named passenger access points with a local stop type, map coordinates, and the latest source-supplied status stored by this registry. The routine administrative task is to create a stop and later correct or update those supplied facts. The implementing transport authority owns the source process that supplies the code, name, type, status, jurisdiction, and coordinate. The stored status may be stale. It is not real-time service information, a conclusion that a stop is currently operating, or a legal conclusion.",
-      "summary": "Public transport access points and their source-recorded operating status.",
+      "task": "Maintain passenger access points and publish different views for authenticated map and directory services. The stored status is the latest report from the transport office and can be stale. It says nothing about live arrivals or whether service is available now.",
+      "summary": "Maintain passenger access points, show coordinates to map readers and count stop records by type and reported status.",
       "catalogueRows": [
         "R180"
       ],
@@ -7816,7 +7818,7 @@
         {
           "id": "stop",
           "label": "Transport stop",
-          "description": "A physical point where passengers access public transport.",
+          "description": "A named passenger access point with its location and the latest status reported by the transport office.",
           "mutationMode": "mutable",
           "classification": "public",
           "fieldCount": 6,
@@ -7943,15 +7945,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "656b0ab5a37c837dff20319db0c7fe4cc5a4530a7874c89dfc2c83cdea46e351"
         }
       },
       "download": {
         "path": "content/downloads/public-transport-stops-starter.zip",
-        "sha256": "d7124c8e63ee7a4c47ed4ffe3321571a8269329ecbedd43d8fb047a60d5806c1",
-        "bytes": 90224
+        "sha256": "69dd19cf5f4203847b66e8d09a9342ae5604e345faa9cb5de61b33f593e76e31",
+        "bytes": 90093
       }
     },
     {
@@ -10407,8 +10410,8 @@
     {
       "id": "beneficial-ownership",
       "title": "Beneficial ownership and control",
-      "task": "Record a source-reported ownership or control interest and the source’s separately stated beneficial-ownership conclusion under a named definition. The reporting source supplies the holder, entity, interest facts, period and conclusion. The recording authority preserves that report. It does not calculate an indirect route, verify the holder or entity, decide who is a beneficial owner, or claim the report is current.",
-      "summary": "Records a source-reported ownership or control interest and its beneficial-ownership conclusion.",
+      "task": "Record a reported interest, the source’s beneficial ownership conclusion and its definition. Add an end statement only to an open report.",
+      "summary": "Record a reported interest, the source’s beneficial ownership conclusion and its definition. Add an end statement only to an open report.",
       "catalogueRows": [
         "R032",
         "R096"
@@ -10432,8 +10435,8 @@
       "recordTypes": [
         {
           "id": "ownership-interest",
-          "label": "Ownership interest",
-          "description": "Records a source-reported ownership or control interest and its beneficial-ownership conclusion.",
+          "label": "Reported ownership interest",
+          "description": "One source’s interest statement and any later end statement.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 17,
@@ -10529,13 +10532,13 @@
               "classification": "restricted"
             },
             {
-              "id": "recording-authority",
+              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "jurisdiction",
+              "id": "recording-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -10547,13 +10550,13 @@
       "actions": [
         {
           "id": "record-ownership-interest",
-          "label": "Record ownership interest",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record an interest",
+          "description": "Store the supplied facts with the jurisdiction assigned by the registry."
         },
         {
           "id": "record-ownership-interest-end",
-          "label": "Record ownership interest end",
-          "description": "Record a later source statement that the same reported interest ended while retaining the earlier revision."
+          "label": "Record an end statement",
+          "description": "Add the last effective day and the later report’s provenance to an open interest."
         }
       ],
       "accessProfiles": [
@@ -10599,8 +10602,8 @@
               "reporting-source-uri",
               "source-statement-date",
               "end-source-statement-date",
-              "recording-authority",
-              "jurisdiction"
+              "jurisdiction",
+              "recording-authority"
             ]
           }
         }
@@ -10616,15 +10619,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "9137a46e56a40992f54f13a62868915f0ec6efc699df5808ec1c45f2c262db39"
         }
       },
       "download": {
         "path": "content/downloads/beneficial-ownership-starter.zip",
-        "sha256": "9057687341b32963d860ea20ac92a51264653fd7d31b9490ebb41206e3de2676",
-        "bytes": 143959
+        "sha256": "6a7c284858c169f1541a0e978053b6eff0c637db18a477724700aa0895fafdb2",
+        "bytes": 128691
       }
     },
     {
@@ -16674,8 +16678,8 @@
     {
       "id": "vehicle-titles",
       "title": "Road vehicles and keepers",
-      "task": "Record a road vehicle identity and its registered keeper role, registration mark, insurer reference, source status, and period.",
-      "summary": "Record a road vehicle identity and its registered keeper role, registration mark, insurer reference, source status, and period.",
+      "task": "Record the identity of a road vehicle with its registration mark, keeper, insurance reference, source status and registration dates.",
+      "summary": "Record the identity of a road vehicle with its registration mark, keeper, insurance reference, source status and registration dates.",
       "catalogueRows": [
         "R167"
       ],
@@ -16690,7 +16694,7 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
@@ -16698,7 +16702,7 @@
         {
           "id": "vehicle-registration",
           "label": "Vehicle registration",
-          "description": "Record a road vehicle identity and its registered keeper role, registration mark, insurer reference, source status, and period.",
+          "description": "One vehicle and the keeper and registration facts supplied for it.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 12,
@@ -16782,8 +16786,8 @@
       "actions": [
         {
           "id": "record-vehicle-registration",
-          "label": "Record vehicle registration",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a vehicle registration",
+          "description": "Store the supplied facts with the jurisdiction assigned by the registry."
         }
       ],
       "accessProfiles": [
@@ -16842,15 +16846,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "d8acd92054957d9ca656263a6fe0a7da40982e897a681fc24c062837f11568fb"
         }
       },
       "download": {
         "path": "content/downloads/vehicle-titles-starter.zip",
-        "sha256": "f242ab20cccc173741f97e54648fb6ccf4441e73ad709ce84ed305eda36d6b4c",
-        "bytes": 65604
+        "sha256": "9925b961101341f497efb4efeece2ab1b4b13e68b6b4e64e60654cd4ce01967a",
+        "bytes": 81605
       }
     },
     {
@@ -17394,8 +17399,8 @@
     {
       "id": "industrial-property-rights",
       "title": "Industrial property rights and geographical indications",
-      "task": "This starter records a granted patent, utility model, trademark, design, or semiconductor topography right, plus a separate registered geographical indication. It records the competent authority's result without accepting applications or deciding oppositions.",
-      "summary": "Records granted industrial property rights and registered geographical indications.",
+      "task": "Record granted industrial property rights and registered geographical indications. A geographical indication identifies a protected product name and its area.",
+      "summary": "Record granted industrial rights and registered geographical indications. Check the reported dates and the product specification for a protected name.",
       "catalogueRows": [
         "R250",
         "R251",
@@ -17425,7 +17430,7 @@
         {
           "id": "industrial-property-right",
           "label": "Industrial property right",
-          "description": "Records a granted patent, utility model, trademark, design, or semiconductor topography right.",
+          "description": "A right granted under one regime, with its holder, any named creator, filing and grant dates and stated expiry.",
           "mutationMode": "create-only",
           "classification": "public",
           "fieldCount": 12,
@@ -17508,7 +17513,7 @@
         {
           "id": "geographical-indication",
           "label": "Geographical indication",
-          "description": "Records a protected geographical name separately from generic industrial property rights.",
+          "description": "A protected product name, its area, category, applicant and specification, including any stated expiry.",
           "mutationMode": "create-only",
           "classification": "public",
           "fieldCount": 13,
@@ -17598,13 +17603,13 @@
       "actions": [
         {
           "id": "record-granted-industrial-right",
-          "label": "Record granted industrial right",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a granted right",
+          "description": "A right granted under one regime, with its holder, any named creator, filing and grant dates and stated expiry."
         },
         {
           "id": "record-geographical-indication",
-          "label": "Record geographical indication",
-          "description": "Record an external authority's geographical indication registration without deciding protection."
+          "label": "Record a protected geographical name",
+          "description": "A protected product name, its area, category, applicant and specification, including any stated expiry."
         }
       ],
       "accessProfiles": [
@@ -17679,15 +17684,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "24bad175a0cd9d567797921bbded525b2358fc4747aaf23f457f2e0343110573"
         }
       },
       "download": {
         "path": "content/downloads/industrial-property-rights-starter.zip",
-        "sha256": "c0ceb73754ca1c55fda538b2d779a213e4c75e1ec97ea777cb74cb6258f88940",
-        "bytes": 113471
+        "sha256": "bd39d9a6e0f068fb9f95dc79de27580bdf8816e9311b042c7e4bad10f61f3873",
+        "bytes": 127703
       }
     },
     {
@@ -18878,8 +18884,8 @@
     {
       "id": "donation-preferences-directives",
       "title": "Donation preferences and advance directives",
-      "task": "Record a person’s source-backed organ and tissue donation instruction and a later source-backed withdrawal. The person or an authorized upstream process supplies the instruction to the responsible authority. This registry records it and releases the bounded result to an already authorized service. It does not obtain consent, interpret clinical suitability, decide whether an instruction is legally effective, or choose which instruction takes precedence.",
-      "summary": "Records separate organ and tissue donation preferences and bounded source-backed treatment directives.",
+      "task": "Record an externally supplied organ and tissue donation instruction or a separate treatment directive. An authorized service can retrieve an instruction by its record ID. The register can record one withdrawal of each instruction.",
+      "summary": "Record source-backed donation instructions and treatment directives under separate grants. Retain the original instruction when its withdrawal is recorded.",
       "catalogueRows": [
         "R086",
         "R087",
@@ -18905,10 +18911,10 @@
         {
           "id": "donation-preference",
           "label": "Donation preference",
-          "description": "Records a person’s organ and tissue donation instruction as registered by the responsible authority.",
+          "description": "A person’s supplied position on organ and tissue donation, its review marker and any withdrawal.",
           "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "preference-code",
@@ -18975,6 +18981,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -18982,10 +18994,10 @@
         {
           "id": "advance-directive",
           "label": "Advance directive",
-          "description": "Records a bounded source-backed treatment instruction without clinical interpretation.",
+          "description": "A person’s supplied treatment instruction, its stated scope and any withdrawal.",
           "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "directive-code",
@@ -19058,6 +19070,12 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -19067,22 +19085,22 @@
         {
           "id": "record-donation-preference",
           "label": "Record donation preference",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "description": "A person’s supplied position on organ and tissue donation, its review marker and any withdrawal."
         },
         {
           "id": "record-donation-preference-withdrawal",
-          "label": "Record donation preference withdrawal",
-          "description": "Record an externally supplied withdrawal without changing the original instruction."
+          "label": "Record withdrawal of donation preference",
+          "description": "Record the supplied withdrawal date and provenance once, preserving the original donation preference."
         },
         {
           "id": "record-advance-directive",
           "label": "Record advance directive",
-          "description": "Record a bounded externally supplied advance directive."
+          "description": "A person’s supplied treatment instruction, its stated scope and any withdrawal."
         },
         {
           "id": "record-advance-directive-withdrawal",
-          "label": "Record advance directive withdrawal",
-          "description": "Record an externally supplied withdrawal without changing the directive."
+          "label": "Record withdrawal of advance directive",
+          "description": "Record the supplied withdrawal date and provenance once, preserving the original advance directive."
         }
       ],
       "accessProfiles": [
@@ -19097,21 +19115,6 @@
           "actions": [
             "record-donation-preference",
             "record-donation-preference-withdrawal"
-          ],
-          "recordTypes": [],
-          "readableFields": {}
-        },
-        {
-          "id": "directive-recorder",
-          "requiredScopes": [
-            "registry:donation-preferences:directive-record"
-          ],
-          "requiredPurposes": [
-            "authorized-advance-directive-use"
-          ],
-          "actions": [
-            "record-advance-directive",
-            "record-advance-directive-withdrawal"
           ],
           "recordTypes": [],
           "readableFields": {}
@@ -19141,6 +19144,21 @@
               "jurisdiction"
             ]
           }
+        },
+        {
+          "id": "directive-recorder",
+          "requiredScopes": [
+            "registry:donation-preferences:directive-record"
+          ],
+          "requiredPurposes": [
+            "authorized-advance-directive-use"
+          ],
+          "actions": [
+            "record-advance-directive",
+            "record-advance-directive-withdrawal"
+          ],
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "directive-reader",
@@ -19181,15 +19199,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "43e7c70d54fb81dda98ea9569d6c62c34f19f5dc67c16c5de3cc9d54861c5114"
         }
       },
       "download": {
         "path": "content/downloads/donation-preferences-directives-starter.zip",
-        "sha256": "47e3c94715115db5c0d31d58e2dfaa4c21f5fc2a113c15286f6fa6ee50be2742",
-        "bytes": 174702
+        "sha256": "afc682e2f0d58391e02135b08b15d562948307bfd8d562f77b415289ce5a7904",
+        "bytes": 193082
       }
     },
     {
@@ -20986,8 +21005,8 @@
     {
       "id": "programme-enrollment",
       "title": "Programme enrollment register",
-      "task": "This starter records a confirmed social-protection programme enrollment after the responsible authority has made the eligibility and enrollment decisions. It does not assess eligibility, calculate benefits, or disclose household profiles. Beneficiary and decision URIs remain external references.",
-      "summary": "A register of confirmed programme enrollments, recorded after the responsible authority has decided eligibility.",
+      "task": "Record a confirmed programme enrollment and subsequent decisions to change its status. The programme, beneficiary and eligibility decision stay in their own systems.",
+      "summary": "Record a confirmed programme enrollment and later status changes reported by the programme authority.",
       "catalogueRows": [
         "R046",
         "R047",
@@ -21016,7 +21035,7 @@
         {
           "id": "programme-enrollment",
           "label": "Programme enrollment",
-          "description": "Records a confirmed social-protection programme enrollment after the responsible authority has made the eligibility and enrollment decisions.",
+          "description": "A beneficiary’s confirmed enrollment, including the eligibility decision and latest status supplied by the responsible authority.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 10,
@@ -21088,13 +21107,13 @@
       "actions": [
         {
           "id": "record-confirmed-enrollment",
-          "label": "Record confirmed enrollment",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a confirmed enrollment",
+          "description": "A beneficiary’s confirmed enrollment, including the eligibility decision and latest status supplied by the responsible authority."
         },
         {
           "id": "record-enrollment-status",
-          "label": "Record enrollment status",
-          "description": "Record a later enrollment status decided by the programme authority together with its effective date and source reference."
+          "label": "Record a status change",
+          "description": "Update the status, effective date and restricted decision reference while retaining the confirmed enrollment facts."
         }
       ],
       "accessProfiles": [
@@ -21151,15 +21170,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "a10d7bd1dc272835ba652a13a8e8269e61104836159408489019fcf5f6f947b7"
         }
       },
       "download": {
         "path": "content/downloads/programme-enrollment-starter.zip",
-        "sha256": "b9e65cd9811b0bb6fda0e49326cba06aa407bb9267bbbbe6144447a26408bc10",
-        "bytes": 82884
+        "sha256": "28d5fd2abde41b25d784e17ac1d171dbffe8cf31f7281c1275a82293732ad15a",
+        "bytes": 89404
       }
     },
     {
@@ -24071,16 +24091,13 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "ab8001f78699e0c1e8b62d1ca47609dda760c23886e12ab4a72cfbb1592d4ad9",
+    "projectCatalogueSha256": "dbe52a0fa951ab9e56f47b13eaadd453d2a194edb7f8e9b376f586d768070643",
     "promotedIds": [
       "alerts-watchlist",
       "animal-health-status",
-      "beneficial-ownership",
       "business-register",
       "companion-animals",
-      "contact-preferences",
       "criminal-records",
-      "donation-preferences-directives",
       "education-institutions",
       "environmental-permits",
       "financial-services-register",
@@ -24088,22 +24105,17 @@
       "forestry-register",
       "health-facilities",
       "immigration-status",
-      "industrial-property-rights",
       "livestock-movement",
       "planning-register",
       "plant-protection-products",
       "population-register",
-      "programme-enrollment",
-      "public-organizations",
-      "public-transport-stops",
       "qualification-specifications",
       "radiation-protection",
       "rented-housing-registration",
       "representation-mandates",
       "seed-certification",
       "social-insurance-contributors",
-      "supplier-prequalification",
-      "vehicle-titles"
+      "supplier-prequalification"
     ]
   }
 }

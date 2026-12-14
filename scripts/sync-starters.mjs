@@ -28,6 +28,9 @@ function promoteEnrollment({ catalogue, downloads, collections }, incoming, requ
     enrollmentId + ": promotion requires a native project");
 
   // Only the reviewed replacement is allowed to change a catalogue key.
+  // The selection list already includes enrollment. Consume the rename once
+  // so a repeated request still fails the duplicate promotion check.
+  requested.splice(requested.indexOf(enrollmentId), 1);
   former.id = enrollmentId;
   delete downloads[formerId];
   for (const collection of collections) {

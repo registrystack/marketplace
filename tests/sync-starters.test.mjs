@@ -133,7 +133,7 @@ function finalBatch() {
   const local = current.catalogue.starters.find(row => [old, id].includes(row.id));
   const metadata = current.catalogue.marketplaceImport;
   // Exercise the original published route even after every project is native.
-  metadata.promotedIds = metadata.promotedIds.filter(key => key !== id);
+  metadata.promotedIds = (metadata.promotedIds ?? []).filter(key => key !== id);
   local.id = old;
   local.format = "template";
   local.download = { path: "content/downloads/social-registry-starter.zip", bytes: 34435,
@@ -152,7 +152,13 @@ function finalBatch() {
     if (row.format !== "template" && row.id !== id) continue;
     row.format = "project";
     row.valuesKeys = [];
-    row.source = source;
+    row.source = structuredClone(source);
+    if (row.id === id) {
+      // The reviewed rename now leads directly to a selected starter.
+      const pilot = incoming.starters.find(item => item.id === "professional-licensing");
+      row.source = structuredClone(pilot.source);
+      row.source.publicschema.selectionSha256 = digest("enrollment selection");
+    }
     row.download = { path: "downloads/" + row.id + "-starter.zip", sha256: digest(row.id), bytes: 2048 };
     ids.push(row.id);
   }
@@ -166,6 +172,8 @@ test("explicit enrollment promotion moves exactly one membership and leaves no t
   assert.ok(current.catalogue.starters.every(row => row.format === "project" && row.id !== old));
   assert.equal(Object.keys(current.downloads).length, 87);
   assert.ok(!current.downloads[old]);
+  assert.ok(!current.catalogue.marketplaceImport.promotedIds?.includes(id));
+  assert.equal(current.downloads[id].source.publicschema.selectionSha256, digest("enrollment selection"));
   assert.equal(current.downloads[id].assetPath, "content/downloads/programme-enrollment-starter.zip");
   assert.ok(!Object.hasOwn(current.catalogue.marketplaceImport, "templateAssetPin"));
   assert.equal(current.collections.flatMap(c => c.starterIds).filter(key => key === id).length, 1);
@@ -176,6 +184,14 @@ test("explicit enrollment promotion moves exactly one membership and leaves no t
   assert.deepEqual(current, expected);
   incoming.starters.push({ id: old, format: "template" });
   assert.throws(() => sync(current, incoming), /social-registry/);
+});
+
+test("enrollment rename requires a selection and consumes only one explicit rename", () => {
+  const { current, incoming, id } = finalBatch();
+  assert.throws(() => sync(structuredClone(current), incoming, id + "," + id), /duplicate or pilot/);
+  const enrollment = incoming.starters.find(row => row.id === id);
+  enrollment.source = conversionSource(enrollment);
+  assert.throws(() => sync(current, incoming, id), /PublicSchema selection/);
 });
 
 test("a renamed template stays put until explicit promotion and cannot coexist with its successor", () => {
