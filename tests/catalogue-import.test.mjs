@@ -21,7 +21,7 @@ test("all 84 projects retain the reviewed source for their delivery method", () 
   assert.equal(new Set(catalogue.starters.map(({ id }) => id)).size, 84);
   for (const starter of catalogue.starters) {
     const project = starter.format === "project";
-    assert.equal(starter.source.breg.version, project ? "0.58.0" : "0.44.0");
+    assert.equal(starter.source.breg.version, project ? "0.59.0" : "0.44.0");
     assert.equal(starter.source.publicschema.license, "CC-BY-4.0");
     if (project) {
       assert.deepEqual(starter.valuesKeys, []);
@@ -86,6 +86,27 @@ test("standalone decision registers keep submission separate from direct reads",
     assert.deepEqual(recorder.recordTypes, [], id);
     assert.deepEqual(reader.actions, [], id);
     assert.deepEqual(reader.recordTypes, [row.recordTypes[0].id], id);
+  }
+});
+
+test("curated updates preserve the separate recording and reading roles", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const [id, actions] of Object.entries({
+    "bank-account-register": 2,
+    "public-disclosure-filings": 2,
+    "medicine-shortages": 3,
+    "public-funding-state-aid": 1,
+    "water-bodies-and-monitoring-sites": 4,
+    "geographic-reference": 3,
+  })) {
+    const row = catalogue.starters.find(item => item.id === id);
+    assert.ok(row.source.publicschema.selectionSha256, id);
+    assert.equal(row.recordTypes.length, 1, id);
+    assert.equal(row.actions.length, actions, id);
+    assert.deepEqual(row.accessProfiles.find(p => p.id === "reader").actions, [], id);
+    assert.equal(row.includes.clients, id !== "bank-account-register", id);
+    assert.equal(row.includes.staffUi, id === "public-funding-state-aid", id);
+    assert.equal(row.includes.statistics, id === "public-funding-state-aid", id);
   }
 });
 

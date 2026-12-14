@@ -272,8 +272,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -284,7 +284,7 @@
       },
       "download": {
         "path": "content/downloads/animal-health-status-starter.zip",
-        "sha256": "80ae91ab6fc84a1ea9a1dd2bea300bcc789de3dc340d3cb3501b5a4cf9509b56",
+        "sha256": "9d452d54c88922b91293f38806b770e0dd7ba43b1bdab938f1c7f28706cdda77",
         "bytes": 153129
       }
     },
@@ -658,8 +658,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -670,7 +670,7 @@
       },
       "download": {
         "path": "content/downloads/companion-animals-starter.zip",
-        "sha256": "06cc3ea9b02922dbc7c51c3b43b27df5127c36dd32823702d840189cb57e1e49",
+        "sha256": "f4dd91fe41444934aa25e4b7f240b81f316e63d2c7a40182c63a3d7b3498f74f",
         "bytes": 168931
       }
     },
@@ -1197,8 +1197,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1209,7 +1209,7 @@
       },
       "download": {
         "path": "content/downloads/emas-register-starter.zip",
-        "sha256": "79681821450571ae4df80e06d70132892ea690ffcef0d0486013b16a1391d199",
+        "sha256": "e16ea535bb3e08b79bd894dc81b2e4228a848eb4a12183a835c84e9642dfd1f6",
         "bytes": 145885
       }
     },
@@ -1399,8 +1399,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1412,7 +1412,7 @@
       },
       "download": {
         "path": "content/downloads/identity-documents-starter.zip",
-        "sha256": "eb2fe40b3c71115e175d7ffd962c69f5a04570747cfc0d82797d0ba0867984ed",
+        "sha256": "6c4d08de407fce17f1c53ced685ed3f2c1352c01e765d98cacd0f541c86c4aa8",
         "bytes": 96770
       }
     },
@@ -1917,8 +1917,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -1929,7 +1929,7 @@
       },
       "download": {
         "path": "content/downloads/supplier-prequalification-starter.zip",
-        "sha256": "b60e6e78ec8d1ddc2ab5120d1088f67f99e814d2b4a977588f7b607d38214870",
+        "sha256": "0cdf7eaf8233eb5bc8317ca409522bc8681c5f4409146f945bf8c85f1393243e",
         "bytes": 211140
       }
     },
@@ -2145,8 +2145,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -2158,7 +2158,7 @@
       },
       "download": {
         "path": "content/downloads/taxpayer-registration-starter.zip",
-        "sha256": "375a0034cd769e5b517f56430c608ebb17bbed7f863b9096b4d94af7a7c5e181",
+        "sha256": "253293bffff9c9d8168b980c96c51f5928150677e961cc177865dc13c3cfee1d",
         "bytes": 100659
       }
     },
@@ -2838,8 +2838,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -2850,7 +2850,7 @@
       },
       "download": {
         "path": "content/downloads/rented-housing-registration-starter.zip",
-        "sha256": "e0b28a8a5e355f9e485d6a09ca9ba0309e9816b29353f9f3b2d3f68ac0d08586",
+        "sha256": "fcab6c0ade6182a9f192ceabad987de79aa32f5e962ef5de45944105d3881dd5",
         "bytes": 163810
       }
     },
@@ -3083,8 +3083,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -3096,7 +3096,7 @@
       },
       "download": {
         "path": "content/downloads/statutory-organization-listings-starter.zip",
-        "sha256": "01972ee93540bcb0cab8803bded06a81c7fc5cd64f23149489119ae900ad2764",
+        "sha256": "201ab454d1ec9e411c3f5a5f0333774928cf973015fa1ab02cad34182cddf5d7",
         "bytes": 119744
       }
     },
@@ -3342,8 +3342,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -3355,7 +3355,7 @@
       },
       "download": {
         "path": "content/downloads/animal-breeding-organisations-starter.zip",
-        "sha256": "7f1790ad8b580742a2ae65a79fbb7c495f1ab8328de165e015ddd72764b6e387",
+        "sha256": "89af49ae531b1fb094a9aa14eb8a66e66db0908e9b1ec06b40672b5a19e2e4c7",
         "bytes": 83260
       }
     },
@@ -3586,8 +3586,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -3599,7 +3599,7 @@
       },
       "download": {
         "path": "content/downloads/driver-licensing-starter.zip",
-        "sha256": "1b6ee2ca1b1f44f2f9e45f21ba06c65e723f1e250173765af8b9af76ed560054",
+        "sha256": "df0acae72ef0fb14f4d6d5e93f1586550e9c09b09d65a19c399b1cbb8a0cd7e3",
         "bytes": 121607
       }
     },
@@ -3904,8 +3904,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -3916,7 +3916,7 @@
       },
       "download": {
         "path": "content/downloads/contact-preferences-starter.zip",
-        "sha256": "3c90cee0d7c63f2a07604b08ff815db1d30c17a14a06cc3cd9aef8df2f072734",
+        "sha256": "ecfbe4eb359ebdd9463b559c626b752cd95e0463492d1a87c750961b49e5e561",
         "bytes": 151485
       }
     },
@@ -4138,8 +4138,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -4151,7 +4151,7 @@
       },
       "download": {
         "path": "content/downloads/energy-provider-registrations-starter.zip",
-        "sha256": "b4f4c440c4206f9999bed745377bfeb10a2b0cebdf082cfdff38a52566574a72",
+        "sha256": "02cd3021f946eebc233a0782cd550a7bab4cf0f284b12ff6e2b88e0e528912c8",
         "bytes": 105612
       }
     },
@@ -4379,8 +4379,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -4392,7 +4392,7 @@
       },
       "download": {
         "path": "content/downloads/learner-records-starter.zip",
-        "sha256": "018d77d37c74461e453cb7651fd70b0daca3cac304c6c188450cfc402a776023",
+        "sha256": "992bf3eedfdfa57c1e0c82394073399237d83c476b6477ac7628e155b11c0263",
         "bytes": 156675
       }
     },
@@ -4685,8 +4685,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -4697,15 +4697,15 @@
       },
       "download": {
         "path": "content/downloads/medical-device-actors-certificates-starter.zip",
-        "sha256": "28fab122db357a38ed1fd299400624aedacd9f608f0c2e22a7bce8e69123a5ce",
+        "sha256": "92e74168b3460a352ec5632c675dbf22933d4f2c6d1f1090736da9f7ac41204d",
         "bytes": 136250
       }
     },
     {
       "id": "public-funding-state-aid",
       "title": "Public funding programmes and state-aid awards",
-      "task": "This starter records an aid award after the competent authority has made the administrative decision. The register discloses a decision already made. It does not accept applications, determine eligibility, execute payments, or decide recovery.",
-      "summary": "Records an aid award after the competent authority has made the administrative decision.",
+      "task": "Record a funding decision that an authority has already made. An authorized reader can review the awards in its area and check monthly counts by instrument.",
+      "summary": "Record a public funding award decided by an authority. Authorized readers can inspect individual awards and count decisions by month and instrument.",
       "catalogueRows": [
         "R272",
         "R273"
@@ -4730,7 +4730,7 @@
         {
           "id": "aid-award-decision",
           "label": "Aid award decision",
-          "description": "Records an aid award after the competent authority has made the administrative decision.",
+          "description": "One reported award to a beneficiary under a funding programme, including the stated amount, objective and decision date.",
           "mutationMode": "create-only",
           "classification": "public",
           "fieldCount": 13,
@@ -4820,8 +4820,8 @@
       "actions": [
         {
           "id": "record-aid-award",
-          "label": "Record aid award",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record an aid award",
+          "description": "Add one decided award to the disclosure register without approving an application or transferring money."
         }
       ],
       "accessProfiles": [
@@ -4876,20 +4876,21 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "cc67dce17eecec4e08463c9162c69a2b855754f5a293805094935642049cce82"
         }
       },
       "download": {
         "path": "content/downloads/public-funding-state-aid-starter.zip",
-        "sha256": "8666d3c3ff14e43d284200bc455e1a94a0599c2523aa7e688b14a373a09e73ea",
-        "bytes": 95451
+        "sha256": "e9df3c84dde283caa5eda05aec03905b7e4def508030811665e671fd83a2a4a3",
+        "bytes": 112948
       }
     },
     {
@@ -5034,8 +5035,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -5046,7 +5047,7 @@
       },
       "download": {
         "path": "content/downloads/public-organizations-starter.zip",
-        "sha256": "abb3ed41f44dc6e17ec087bd2b163b41a4bced2ec164c427a554b5b100aff4c1",
+        "sha256": "11c4c9e7577e3651a463fe76aea6598edf6fa9f2fef8d27660075a496bacb6b9",
         "bytes": 79510
       }
     },
@@ -5216,8 +5217,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -5229,15 +5230,15 @@
       },
       "download": {
         "path": "content/downloads/aircraft-register-starter.zip",
-        "sha256": "4c59e517514e9efe619fb8e2e4a054164e00883d5f5ba162ebf18bd5fb7a9acb",
+        "sha256": "00106b68fa2294f9def71426ed6c4e2a0e4417cd98e1d06a14c682586d37017a",
         "bytes": 75333
       }
     },
     {
       "id": "bank-account-register",
       "title": "Bank account register",
-      "task": "This starter records account ownership metadata reported by a financial institution without balances or transactions. It never stores balance, transaction, credential, or authentication data. Access is limited to known records and a named statutory purpose.",
-      "summary": "Records account ownership metadata reported by a financial institution without balances or transactions.",
+      "task": "Record one payment account, its provider, a named party and that party’s role. Record a later closure reported by the provider.",
+      "summary": "Record one payment account, its provider, a named party and that party’s role. Record a later closure reported by the provider.",
       "catalogueRows": [
         "R224"
       ],
@@ -5259,14 +5260,20 @@
       "recordTypes": [
         {
           "id": "payment-account-registration",
-          "label": "Payment account registration",
-          "description": "Records account ownership metadata reported by a financial institution without balances or transactions.",
+          "label": "Payment account report",
+          "description": "One provider’s report of an account with a named party, the party’s role and the reported opening and closure dates.",
           "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "registration-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -5338,13 +5345,13 @@
       "actions": [
         {
           "id": "record-payment-account",
-          "label": "Record payment account",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a payment account",
+          "description": "Enter a provider report naming one party and role, including any closure known at the time of reporting."
         },
         {
           "id": "record-payment-account-closure",
-          "label": "Record payment account closure",
-          "description": "Record an externally supplied closure without changing the original account facts."
+          "label": "Record a reported closure",
+          "description": "Add one externally reported closure date and source reference and set the account status to closed. Preserve the account and party details."
         }
       ],
       "accessProfiles": [
@@ -5397,20 +5404,21 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "5b64f0b002df8473bec806fae8d1d754c5a1c77fa017f6cd38d92c61ac35b41d"
         }
       },
       "download": {
         "path": "content/downloads/bank-account-register-starter.zip",
-        "sha256": "7b0cce29fd1c456b999be210fc8d52849a527ab6b60d9d111b2ca78b3b1d732e",
-        "bytes": 92289
+        "sha256": "4048c05109ca2a9931d0c23ab22381ecb727f2ee9db42fa58ac217ce01249828",
+        "bytes": 108411
       }
     },
     {
@@ -5578,8 +5586,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -5591,7 +5599,7 @@
       },
       "download": {
         "path": "content/downloads/central-credit-register-starter.zip",
-        "sha256": "8e6afb3471e4f3d19328a2e90c09579805407b624da6aa32bb8e074830ecb351",
+        "sha256": "5e1d8e04b2345c4328308cb89a9b0e1ab1956eba2f3f6bce8202a505f5edc3e7",
         "bytes": 75916
       }
     },
@@ -5767,8 +5775,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -5780,7 +5788,7 @@
       },
       "download": {
         "path": "content/downloads/clinical-trials-starter.zip",
-        "sha256": "b60f9f5f8d6bd83e190fbb75368a8e5b2f43d915f6e815d68bed980284a6dd6e",
+        "sha256": "f75c6b6a39838608470815303db27121e136767e368878f9f6ddd9a299bd92d1",
         "bytes": 75644
       }
     },
@@ -5935,8 +5943,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -5948,7 +5956,7 @@
       },
       "download": {
         "path": "content/downloads/cooling-towers-starter.zip",
-        "sha256": "2483fe8a9925bc610aa0a41519f55b3ecb95970ef8860daa03131d76cf0f8502",
+        "sha256": "4ff1d4b888d68a87e34a82293de19d4c9c5c9b604c25f6904fcfaeb703ac7f3d",
         "bytes": 68894
       }
     },
@@ -6116,8 +6124,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6128,7 +6136,7 @@
       },
       "download": {
         "path": "content/downloads/criminal-records-starter.zip",
-        "sha256": "aba7d6a2c93ed8d2333d5d736a9033cf0be4abc9f93e13f86ea275276b128d54",
+        "sha256": "745abd03e2b3411661374635d85819377aa1d08f0e5ffc68d1cb8c5f88fa5c51",
         "bytes": 93139
       }
     },
@@ -6332,8 +6340,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6345,7 +6353,7 @@
       },
       "download": {
         "path": "content/downloads/diplomatic-accreditation-starter.zip",
-        "sha256": "c02996ba781e372d847074c332bcd22efe257010a1ea4f8cea569e85b83b8dad",
+        "sha256": "7b07188644056b62627e5ca074eab274717beef00ee738902b8d2a3cbb7c28ad",
         "bytes": 103664
       }
     },
@@ -6514,8 +6522,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6527,7 +6535,7 @@
       },
       "download": {
         "path": "content/downloads/energy-performance-certificates-starter.zip",
-        "sha256": "ae9fe708ffd879645690f8114ee8c73378e188ce66043158c03adb266c756684",
+        "sha256": "9ed6a3503a479d09f4c0971c196d8dfae520e242b485a7da56ba6de138920699",
         "bytes": 97761
       }
     },
@@ -6690,8 +6698,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6703,7 +6711,7 @@
       },
       "download": {
         "path": "content/downloads/environmental-enforcement-starter.zip",
-        "sha256": "04a67dc8c69ace44173b32dda1b94d17d18f0fcd28f56ce16c7df1b2eb9f10b6",
+        "sha256": "b9fe904ffb810988adc5a066a9a7dd3b1be5f613968966f54197416b3b8ab5c7",
         "bytes": 92642
       }
     },
@@ -6926,8 +6934,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -6939,7 +6947,7 @@
       },
       "download": {
         "path": "content/downloads/hunter-register-starter.zip",
-        "sha256": "0c0bb62df57dc77fde73ca85dce8c6bc00381b539e22a6f3d1404dc28556ae00",
+        "sha256": "eaa1fe5d311c8f2d1e83ab930da39a8e1d81e3fc4a7fefa4ab61e0f12a6e9245",
         "bytes": 119099
       }
     },
@@ -7206,8 +7214,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -7219,15 +7227,15 @@
       },
       "download": {
         "path": "content/downloads/immigration-sponsor-licences-starter.zip",
-        "sha256": "7c9b0a24e3246d9ad2e4239ca0893561c288623b3a45ac7616db6bdd6b0873d6",
+        "sha256": "13148863fbe7879ac1b36d679925aa28a3bae03f3125d918cd48fc2268bc9f8a",
         "bytes": 89106
       }
     },
     {
       "id": "medicine-shortages",
       "title": "Medicine shortages register",
-      "task": "This starter records an officially recognized medicine supply disruption for a referenced FHIR medicinal product definition. This record describes an authority-recognized product status, not warehouse stock or a guarantee of availability. The medicine is an external FHIR MedicinalProductDefinition URI.",
-      "summary": "Records an officially recognized medicine supply disruption for a referenced FHIR medicinal product definition.",
+      "task": "Record a notice for a medicinal product. When the authority reports a resolution or withdraws an active notice, record that change once and keep the original estimate.",
+      "summary": "Record an authority’s report of a disruption affecting a medicinal product, then record its resolution or withdrawal when the authority acts.",
       "catalogueRows": [
         "R081"
       ],
@@ -7250,16 +7258,22 @@
         {
           "id": "supply-disruption",
           "label": "Medicine supply disruption",
-          "description": "Records an officially recognized medicine supply disruption for a referenced FHIR medicinal product definition.",
+          "description": "One supply notice for a referenced medicinal product with the authority’s recorded status, severity and any end estimate.",
           "mutationMode": "mutable",
           "classification": "public",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "notice-code",
               "type": "string",
               "required": true,
               "classification": "public"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "medicinal-product-uri",
@@ -7328,18 +7342,18 @@
       "actions": [
         {
           "id": "record-supply-disruption",
-          "label": "Record supply disruption",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a supply disruption",
+          "description": "Add a notice with the supplied status and recognition date. The expected end can remain unknown."
         },
         {
           "id": "close-supply-disruption",
-          "label": "Close supply disruption",
-          "description": "Record an external authority's resolution fact without inferring medicine availability."
+          "label": "Record a resolution",
+          "description": "Close an active notice with the authority’s resolution date and private source reference."
         },
         {
           "id": "withdraw-supply-disruption-notice",
-          "label": "Withdraw supply disruption notice",
-          "description": "Record an external authority's withdrawal fact without inferring medicine availability."
+          "label": "Record withdrawal of a notice",
+          "description": "Withdraw an active notice on the authority’s instructions, retaining the date and private reference."
         }
       ],
       "accessProfiles": [
@@ -7393,20 +7407,21 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "5b0ff6be48676e96bc2f07945795b9755f841c4b45b365e62ffca322ded48180"
         }
       },
       "download": {
         "path": "content/downloads/medicine-shortages-starter.zip",
-        "sha256": "7c23eb5acf8a9e8b521ab68115159c07564fa99beede01940010291512242869",
-        "bytes": 138359
+        "sha256": "3c0463961cbf3a5257727649a4536bea5efdbbfa6f640ea7e00d7cc952f3ad13",
+        "bytes": 133908
       }
     },
     {
@@ -7580,8 +7595,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -7593,7 +7608,7 @@
       },
       "download": {
         "path": "content/downloads/mining-cadastre-starter.zip",
-        "sha256": "f0997a6e5b8af6d11778bbc030ffca961218241fbddc830dc71ab865f0c7da6a",
+        "sha256": "305f538e84b14c841a3b74b919b4e5efac0517630ed9a19631ea2967cc238dac",
         "bytes": 67244
       }
     },
@@ -7755,8 +7770,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -7768,7 +7783,7 @@
       },
       "download": {
         "path": "content/downloads/property-valuations-starter.zip",
-        "sha256": "d977f3b3d9f4c147d33a164620b3359d29d177e27f0de2c382abf4a8529e0421",
+        "sha256": "5e3d6c0a70ef6a33d545e28da8377f3ae9716063614bf4bf17da1b97cdaeb20c",
         "bytes": 93433
       }
     },
@@ -7921,8 +7936,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -7933,8 +7948,8 @@
       },
       "download": {
         "path": "content/downloads/public-transport-stops-starter.zip",
-        "sha256": "6b3d69c4a95e0867c5faa0e43f255edaa19f1a56210b2d79ad1479a0864da4ec",
-        "bytes": 90065
+        "sha256": "d7124c8e63ee7a4c47ed4ffe3321571a8269329ecbedd43d8fb047a60d5806c1",
+        "bytes": 90224
       }
     },
     {
@@ -8140,8 +8155,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -8152,7 +8167,7 @@
       },
       "download": {
         "path": "content/downloads/representation-mandates-starter.zip",
-        "sha256": "3335123d30354b590fd7d5a052dadd1986ee0fe36140b7c663fb3c351444a42e",
+        "sha256": "875f752f4fc1bc0acb345ea30305c835aff333a97baca09e47cab1929b7aee57",
         "bytes": 187146
       }
     },
@@ -8328,8 +8343,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -8341,7 +8356,7 @@
       },
       "download": {
         "path": "content/downloads/tax-regime-catalogue-starter.zip",
-        "sha256": "5c53e7fb6ffe91770ba66f18138bb05c015135dfd66562e26bff5a5a8d638457",
+        "sha256": "a6d0fa1503aaa864aa56a20da9bf230c198a9420109f6aafb470c6f30f05c7d1",
         "bytes": 74914
       }
     },
@@ -8660,8 +8675,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -8673,7 +8688,7 @@
       },
       "download": {
         "path": "content/downloads/trusted-lists-starter.zip",
-        "sha256": "00b75fa92632c89f803573a4369a94d5e0e76e191b6049f44781e0bbf9dc62d7",
+        "sha256": "35f7db04c607f75bfced81cc2d64741e3ab9fef2a7ea42f1548bd42bea4e7c4e",
         "bytes": 80738
       }
     },
@@ -9220,8 +9235,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -9233,7 +9248,7 @@
       },
       "download": {
         "path": "content/downloads/professional-licensing-starter.zip",
-        "sha256": "327a1d6942585a7e62f310d89d091352697c169d251eee8d4c350adb3e4ce3ac",
+        "sha256": "8282d7cd6a3268c325ebd2f09f155700479a2a6c72c25bf387b94f093b9bc1de",
         "bytes": 186906
       }
     },
@@ -9550,8 +9565,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -9562,7 +9577,7 @@
       },
       "download": {
         "path": "content/downloads/land-parcels-starter.zip",
-        "sha256": "eac602cc942a10f77705ba97a76fbb958179c363c68c07230ed41806e38594e0",
+        "sha256": "7d7d6ac11ecb05c349b844a50adc1fafc4ef33f44db264beb2bd37d2c95ffa3c",
         "bytes": 175634
       }
     },
@@ -9855,8 +9870,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -9867,7 +9882,7 @@
       },
       "download": {
         "path": "content/downloads/farmer-registry-starter.zip",
-        "sha256": "ea0143e91f3a2726c0d4ccd9d2b3b2852cf49169d67834a7d01ee10b666c2bcc",
+        "sha256": "6f70ebb4dfe8a1b6a7517bae888c6e73ca4a790d2b4ad6cf9b1054cb94f34974",
         "bytes": 150485
       }
     },
@@ -10369,8 +10384,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -10381,7 +10396,7 @@
       },
       "download": {
         "path": "content/downloads/social-insurance-contributors-starter.zip",
-        "sha256": "298c826f7e0a31b2470f6468e3c8f741de825ef9df65de281cfebb4366262982",
+        "sha256": "63c0a2ba611033d07ee2ee4caf1ef35a03550c3527fbeb7a01ad8066b8bf2e4b",
         "bytes": 141177
       }
     },
@@ -10592,8 +10607,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -10604,7 +10619,7 @@
       },
       "download": {
         "path": "content/downloads/beneficial-ownership-starter.zip",
-        "sha256": "37a91cc846503d8be4789492a37d2c0abc24ee125e0843ce5a12f27ccb6f1cdd",
+        "sha256": "9057687341b32963d860ea20ac92a51264653fd7d31b9490ebb41206e3de2676",
         "bytes": 143959
       }
     },
@@ -10909,8 +10924,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -10921,7 +10936,7 @@
       },
       "download": {
         "path": "content/downloads/livestock-movement-starter.zip",
-        "sha256": "51ba4f67f58cb7e39118354809dab2c6a9e1e73c9c076561d510c8049d8aafd2",
+        "sha256": "03265b3fd6fec3b08b4bead630f76b399bef9ec3ad69a7656837d627ad34414d",
         "bytes": 105650
       }
     },
@@ -11294,8 +11309,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -11306,7 +11321,7 @@
       },
       "download": {
         "path": "content/downloads/seed-certification-starter.zip",
-        "sha256": "3c9061063a880098e6dd731a36e74dbba31e0b61f72a9b61312c209a0a108f99",
+        "sha256": "5820e2eead108af0ae0d4ed55981a94c4c499acca21ab0a2383422500477ec9d",
         "bytes": 137916
       }
     },
@@ -11519,8 +11534,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -11532,7 +11547,7 @@
       },
       "download": {
         "path": "content/downloads/voter-registration-starter.zip",
-        "sha256": "cf3b0092996a711aa29d9b940477885af9c00f7be54f37af647efed87ee2d511",
+        "sha256": "e7d9c8ad24936c011145ebe3f0a8444fc8d96c758eea61a19ef76f69bfdd9806",
         "bytes": 105516
       }
     },
@@ -12015,8 +12030,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -12028,7 +12043,7 @@
       },
       "download": {
         "path": "content/downloads/customs-trader-authorisations-starter.zip",
-        "sha256": "765463b6e9bb5c1a4497672247ef560c0ec75d1eb64547f30ef318a58c4f30ef",
+        "sha256": "d0d0cb679ca6e20c9e4ecce2bcf6abfe79120d1923ecb9f4bee4e11f709e2c94",
         "bytes": 108116
       }
     },
@@ -12414,8 +12429,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -12426,7 +12441,7 @@
       },
       "download": {
         "path": "content/downloads/immigration-status-starter.zip",
-        "sha256": "769a96483c0b1b50148a5283c5978d629701fca127028de0eadd13d0a4eff0ff",
+        "sha256": "50b7d02ecde7f582fdb62fae7b71886fd5da336a834191688cba528ebb67f753",
         "bytes": 150113
       }
     },
@@ -12611,8 +12626,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -12623,7 +12638,7 @@
       },
       "download": {
         "path": "content/downloads/alerts-watchlist-starter.zip",
-        "sha256": "6c2be8af28da4ed7b6d5a834140e5a0efae12fdb9a57f67bffcf24d5f238f915",
+        "sha256": "125379141e9247440536f82ba021aab903e773adf46d9ed4cd5e1c0f45260671",
         "bytes": 95817
       }
     },
@@ -13344,8 +13359,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -13356,7 +13371,7 @@
       },
       "download": {
         "path": "content/downloads/population-register-starter.zip",
-        "sha256": "749706498ea6409c26c0ae78b217751c99f44a9e186e043b21979374b0282d7e",
+        "sha256": "b29cf44cef1bd8afe6851241e55ba8a850414dabdf03558a7157cc77c4763be3",
         "bytes": 771831
       }
     },
@@ -13685,8 +13700,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -13698,7 +13713,7 @@
       },
       "download": {
         "path": "content/downloads/pharmaceutical-operator-licensing-starter.zip",
-        "sha256": "90888ca9a4fd016f523ee008aaf3aee9a65a5e29077d3e2199fdfc8bfda1c285",
+        "sha256": "cc507b4c3ba95dd361c4b647ede2cc30d0b2a61f67d8ca25618975238367e67e",
         "bytes": 83550
       }
     },
@@ -14005,8 +14020,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -14017,7 +14032,7 @@
       },
       "download": {
         "path": "content/downloads/food-business-establishments-starter.zip",
-        "sha256": "bd6d4a28e4fa1adb3dbb5bd09ef619b847bd0db28e8afe7d89e1796c97eba7d5",
+        "sha256": "ca74e7f240ca11a782e0662713d266089dc1cf25bcfb1e0030c84b1abab54913",
         "bytes": 102599
       }
     },
@@ -14307,8 +14322,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -14319,7 +14334,7 @@
       },
       "download": {
         "path": "content/downloads/insolvency-and-inhibitions-starter.zip",
-        "sha256": "67bb5a155fd74472c4016d84437d09cd92be033e30efb1647eae6cc6ef58b3a9",
+        "sha256": "d904d09c94f78869108506863bdee2bfbaff677e4b4332b82362d37f2d336094",
         "bytes": 150643
       }
     },
@@ -14488,8 +14503,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -14501,7 +14516,7 @@
       },
       "download": {
         "path": "content/downloads/aviation-obstacles-starter.zip",
-        "sha256": "432ec4a6c860358cffe0350ba148a40ff635d3888bcba6cc3832f3ea3ab0f119",
+        "sha256": "6c61d369547c67bd6216dc33b631c2c69bae6a73a976647848219d424e04a3be",
         "bytes": 73962
       }
     },
@@ -14677,8 +14692,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -14690,7 +14705,7 @@
       },
       "download": {
         "path": "content/downloads/guarantees-of-origin-starter.zip",
-        "sha256": "d31bc5088553ab79080e83bf1fbec3c16b0bbeed7810ea37d77b257c5a3be8bf",
+        "sha256": "5b43c36a65a808bd51ce7473e4ad6ad10a15ed67cefd00c14161c653e42e3cb3",
         "bytes": 110741
       }
     },
@@ -14852,8 +14867,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -14865,7 +14880,7 @@
       },
       "download": {
         "path": "content/downloads/reservoirs-starter.zip",
-        "sha256": "fc1e2c01cdd2e5a03db302ea64bd50b3e44511671730d1978524f4baea49c491",
+        "sha256": "e99ba31abcae26793adcc2f9c4c19aac6bfe272f16c3b3146b7af82f183ae42f",
         "bytes": 73634
       }
     },
@@ -15049,8 +15064,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -15062,7 +15077,7 @@
       },
       "download": {
         "path": "content/downloads/ship-register-starter.zip",
-        "sha256": "5611c6813548558938d002359442df4be1da50b8e3679f8d37db9ba81c6eee13",
+        "sha256": "315119e9976363f1c057cb54c68dc1cbad52e4aade40ae62c2461065e88a3706",
         "bytes": 82234
       }
     },
@@ -15292,8 +15307,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -15305,15 +15320,15 @@
       },
       "download": {
         "path": "content/downloads/trade-authorizations-starter.zip",
-        "sha256": "5bab9c15ef0d1afc3186e2a72da5ff79d32f244f834a4f96525a21120043a49b",
+        "sha256": "ed63f8d58517804676b52351cd33948102d97a7122f6a1de81cda550df3357eb",
         "bytes": 85012
       }
     },
     {
       "id": "water-bodies-and-monitoring-sites",
       "title": "Water bodies and monitoring sites",
-      "task": "Maintain a small source-reported directory of identified surface water bodies, groundwater bodies, and monitoring sites. An authorized recorder supplies the code, kind, geometry reference, responsible organization, recorded status, and source-effective period after the owning external process has accepted them. A monitoring site may also name a parent water body and monitoring network.",
-      "summary": "Maintain a typed water-body or monitoring-site reference with identifier, geometry, network or parent water body, responsible organization, designation, and period.",
+      "task": "Maintain a directory of surface water bodies, groundwater bodies and monitoring sites with external geometry, organization and optional network and parent references.",
+      "summary": "Maintain a directory of surface water bodies, groundwater bodies and monitoring sites with external geometry, organization and optional network and parent references.",
       "catalogueRows": [
         "R158"
       ],
@@ -15335,11 +15350,11 @@
       "recordTypes": [
         {
           "id": "water-reference",
-          "label": "Water reference",
-          "description": "Maintain a typed water-body or monitoring-site reference with identifier, geometry, network or parent water body, responsible organization, designation, and period.",
+          "label": "Water directory entry",
+          "description": "One water body or monitoring site with its external references and reported status for an inclusive period.",
           "mutationMode": "mutable",
           "classification": "internal",
-          "fieldCount": 10,
+          "fieldCount": 11,
           "fields": [
             {
               "id": "reference-code",
@@ -15400,6 +15415,12 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -15408,23 +15429,23 @@
       "actions": [
         {
           "id": "record-water-reference",
-          "label": "Record water reference",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a directory entry",
+          "description": "Add one water body or monitoring site using the code, references and dates accepted by the source."
         },
         {
           "id": "update-water-reference",
-          "label": "Update water reference",
-          "description": "Update current source-supplied directory facts without changing the reference identity, kind, start date or jurisdiction."
+          "label": "Update a directory entry",
+          "description": "Record revised geometry, organization and status. Preserve optional references and end date when omitted."
         },
         {
           "id": "clear-parent-water-body-reference",
-          "label": "Clear parent water-body reference",
-          "description": "Record a source decision to remove this supplied reference while preserving the other directory facts."
+          "label": "Remove the parent reference",
+          "description": "Remove only the supplied link to the parent water body."
         },
         {
           "id": "clear-monitoring-network-reference",
-          "label": "Clear monitoring-network reference",
-          "description": "Record a source decision to remove this supplied reference while preserving the other directory facts."
+          "label": "Remove the network reference",
+          "description": "Remove only the supplied link to the monitoring network."
         }
       ],
       "accessProfiles": [
@@ -15479,20 +15500,21 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "f65a17424d81e29edbdff621e30488d8271aa039f86e2f5f819d5717c7a78832"
         }
       },
       "download": {
         "path": "content/downloads/water-bodies-and-monitoring-sites-starter.zip",
-        "sha256": "642627db5b5004ce2511d7df49ed1e14d4e49e4684ed93df2156f27ef644e87d",
-        "bytes": 167546
+        "sha256": "9d1a28c76424523e56aab6072545435b575a7f0ddd5bbb9f680715c5fc8ec9d6",
+        "bytes": 157259
       }
     },
     {
@@ -15925,8 +15947,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -15937,8 +15959,8 @@
       },
       "download": {
         "path": "content/downloads/health-facilities-starter.zip",
-        "sha256": "b855eb31ec3384fe25e594005003582fa7669457bc8e5a970fef8545cc1c3db0",
-        "bytes": 310068
+        "sha256": "d751bc55ca74ce0764e09a05698362c506002b2df48eda77af0a4b448f58d8cd",
+        "bytes": 310104
       }
     },
     {
@@ -16279,8 +16301,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -16291,7 +16313,7 @@
       },
       "download": {
         "path": "content/downloads/education-institutions-starter.zip",
-        "sha256": "0cbe1f48c2661a3c7606979ab590407609d3d788bda8bea2d578c83f30d16afd",
+        "sha256": "5ac69a211f7ec4c0b8c296887fc5ef11ed68f0a0d98e353d838d74d9d33874e9",
         "bytes": 173710
       }
     },
@@ -16596,8 +16618,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -16608,7 +16630,7 @@
       },
       "download": {
         "path": "content/downloads/collateral-interests-starter.zip",
-        "sha256": "6909c4db75f53f5749d75f9a475ff415c6229d3481a73060523fa2138748d25c",
+        "sha256": "2b6d9fdf98b16795c3d92616c140af0d1af612c37ec17e3afe5423c8fa278782",
         "bytes": 167452
       }
     },
@@ -16778,8 +16800,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -16790,7 +16812,7 @@
       },
       "download": {
         "path": "content/downloads/vehicle-titles-starter.zip",
-        "sha256": "f0140c25edeaa1d1f8b1d3c6ed1b303c00296d14a3b6980800af60757edc13f8",
+        "sha256": "f242ab20cccc173741f97e54648fb6ccf4441e73ad709ce84ed305eda36d6b4c",
         "bytes": 65604
       }
     },
@@ -17141,8 +17163,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -17154,7 +17176,7 @@
       },
       "download": {
         "path": "content/downloads/premises-licences-starter.zip",
-        "sha256": "7a706075c34755cb366b4b81fd31a51dd49b45b491605d877e2b81f7e39be99f",
+        "sha256": "3bec9f39a12046180ed719a3531a8cc7c0ac5789ecea2c648965a64652bcc2ed",
         "bytes": 95220
       }
     },
@@ -17315,8 +17337,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -17328,7 +17350,7 @@
       },
       "download": {
         "path": "content/downloads/land-environmental-designations-starter.zip",
-        "sha256": "2f89f42a8e6b740b1afa0072c517fa4cecfd1d687f0fdf05df6a24b379db585f",
+        "sha256": "43e3d3d4a7332442f6142256a88d9173510ac11dc943744c37228aeeb0fb0344",
         "bytes": 88857
       }
     },
@@ -17615,8 +17637,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -17627,15 +17649,15 @@
       },
       "download": {
         "path": "content/downloads/industrial-property-rights-starter.zip",
-        "sha256": "88d897af13410b03597ac863444cbc54aa9e4a8e6ffecbcfcd81dd7eaaf23e4f",
+        "sha256": "c0ceb73754ca1c55fda538b2d779a213e4c75e1ec97ea777cb74cb6258f88940",
         "bytes": 113471
       }
     },
     {
       "id": "public-disclosure-filings",
       "title": "Public disclosure and statutory filings register",
-      "task": "Record receipt of a filing for a completed reporting period, then record changes to its externally decided review and publication statuses. The receiving authority or its integration supplies these facts. The registry neither reviews the filing nor publishes its document.",
-      "summary": "Record one received public-interest filing with its filer, filing kind, reporting period, public document reference, receipt date, review state, and publication state.",
+      "task": "Record receipt of a filing for a completed period. Update its reported review and publication statuses without publishing the document.",
+      "summary": "Record receipt of a filing for a completed period. Update its reported review and publication statuses without publishing the document.",
       "catalogueRows": [
         "R021",
         "R022",
@@ -17668,16 +17690,22 @@
         {
           "id": "regulatory-filing",
           "label": "Regulatory filing",
-          "description": "Record one received public-interest filing with its filer, filing kind, reporting period, public document reference, receipt date, review state, and publication state.",
+          "description": "One filing with a document reference, reporting period, receipt date and the latest externally supplied statuses.",
           "mutationMode": "mutable",
           "classification": "internal",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "filing-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "filing-kind",
@@ -17746,13 +17774,13 @@
       "actions": [
         {
           "id": "record-regulatory-filing",
-          "label": "Record regulatory filing",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record receipt of a filing",
+          "description": "Store the supplied document reference and receipt details for a completed reporting period."
         },
         {
           "id": "update-regulatory-filing-status",
-          "label": "Record filing review and publication status",
-          "description": "Record the latest externally supplied statuses without changing the received filing or publishing its document."
+          "label": "Update filing statuses",
+          "description": "Record the external review and publication statuses together. The receipt and document details stay fixed."
         }
       ],
       "accessProfiles": [
@@ -17806,20 +17834,21 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "7c57241821e2439c30366505d07554183614a766bf9f4e9f6ce6acb57fe10aea"
         }
       },
       "download": {
         "path": "content/downloads/public-disclosure-filings-starter.zip",
-        "sha256": "8758372c00a2a458f11bb844098f5f55a31475ddc30ff97d8b85e95370002fda",
-        "bytes": 129265
+        "sha256": "9a3e011ec4109906b6981d1d83cfc6d4f344685d8a1408b0b6a7fbe4c7e58ed6",
+        "bytes": 125200
       }
     },
     {
@@ -18186,8 +18215,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -18198,7 +18227,7 @@
       },
       "download": {
         "path": "content/downloads/planning-register-starter.zip",
-        "sha256": "051005d480fe634c8ad92548f042b5c60928fd40f38e95f3f09dcd86608615c5",
+        "sha256": "bf79e34c82a1e4960a10e632471c54a719b54e77d760e435f7fbc3a978bf8655",
         "bytes": 139268
       }
     },
@@ -18365,8 +18394,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -18378,7 +18407,7 @@
       },
       "download": {
         "path": "content/downloads/registered-legal-instruments-starter.zip",
-        "sha256": "fc2aafd6bab20853b42d68195fa163834f4bd10136e281bef5bd3c7aa8b73672",
+        "sha256": "af87e64d9a274827eec4f7846092b556a7cc9e04c337ecf762ee476fa84ce58e",
         "bytes": 73946
       }
     },
@@ -18628,8 +18657,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -18641,7 +18670,7 @@
       },
       "download": {
         "path": "content/downloads/road-transport-licensing-starter.zip",
-        "sha256": "a9e1f6a69f994e01e7e64fe4a1568689a74d0b2c3dfff6207072cb1866935216",
+        "sha256": "adfe6a1513bd815365dfc5b1474a5eb7ee1a92560541052264884caa3fc46f35",
         "bytes": 82721
       }
     },
@@ -18792,8 +18821,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -18805,7 +18834,7 @@
       },
       "download": {
         "path": "content/downloads/address-building-register-starter.zip",
-        "sha256": "bc44b81904cecef3c6bb561c7edcace657025e12e413b3861ac802652b161bbd",
+        "sha256": "d7a7d5535c07094eeeec376cd45935aa1c1eb84c86d276757c6562f3c52b370c",
         "bytes": 68869
       }
     },
@@ -19110,8 +19139,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -19122,7 +19151,7 @@
       },
       "download": {
         "path": "content/downloads/donation-preferences-directives-starter.zip",
-        "sha256": "a6706f640185e399875aa385d2c9d9ab9ede0cbfb3ea7f67cc2e6b44477b2f9a",
+        "sha256": "47e3c94715115db5c0d31d58e2dfaa4c21f5fc2a113c15286f6fa6ee50be2742",
         "bytes": 174702
       }
     },
@@ -19480,8 +19509,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -19492,7 +19521,7 @@
       },
       "download": {
         "path": "content/downloads/qualification-specifications-starter.zip",
-        "sha256": "04da18cab289b9d605e80f9b184d55ab330faa678783aff8e4b42adfa536cb4d",
+        "sha256": "d1ab8382053b87c2c3603cb18588c47e3f5b2cf9604d6e29e0f4dabefe63c24e",
         "bytes": 162463
       }
     },
@@ -19783,8 +19812,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -19796,7 +19825,7 @@
       },
       "download": {
         "path": "content/downloads/spectrum-assignments-starter.zip",
-        "sha256": "7a154a15f7efcc8efc20fe2b6e1bb658b4082ea617d263e7fce6c1311be72980",
+        "sha256": "8c5e46b1a3980bda7300a9df503e15d748a3195e272d0bb85861c936e3a277ae",
         "bytes": 88938
       }
     },
@@ -19974,8 +20003,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -19987,15 +20016,15 @@
       },
       "download": {
         "path": "content/downloads/administrative-metadata-catalogue-starter.zip",
-        "sha256": "983162d35c121cda6f150280eb5cca30cb241744b12bdc5f7120c10936fd5abf",
+        "sha256": "cc0b2536ae9cd9fa01b238bea61b9eb62aae11dec68e984771db423039140b9a",
         "bytes": 80303
       }
     },
     {
       "id": "geographic-reference",
       "title": "Administrative territories and official place names",
-      "task": "Maintain an institution's official area list: each area's code, name, level, local parent, naming status and recorded period. The institution decides the facts; this registry records them and lets authenticated consumers find them.",
-      "summary": "The official list of administrative areas: each area's code, name, level, parent and the dates it applies.",
+      "task": "Maintain an area directory with official codes, names and parent links. Record a correction or retirement supplied by the responsible authority.",
+      "summary": "Maintain an area directory with official codes, names and parent links. Record a correction or retirement supplied by the responsible authority.",
       "catalogueRows": [
         "R269",
         "R270"
@@ -20019,8 +20048,8 @@
       "recordTypes": [
         {
           "id": "location-reference",
-          "label": "Location reference",
-          "description": "Record a named geographic or administrative area with official code, administrative level, parent and geometry references, naming status, and effective period.",
+          "label": "Official area",
+          "description": "An area with its stable code, recorded name, optional parent, effective dates and current source reference.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 11,
@@ -20104,18 +20133,18 @@
       "actions": [
         {
           "id": "record-location-reference",
-          "label": "Record location reference",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record an area",
+          "description": "Add an official area with its source and an optional link to an existing parent."
         },
         {
           "id": "correct-location-name",
-          "label": "Correct an area name",
-          "description": ""
+          "label": "Correct a recorded name",
+          "description": "Fix a transcription error and cite the correction source. The code and parent stay fixed."
         },
         {
           "id": "record-location-retirement",
           "label": "Record an area retirement",
-          "description": ""
+          "description": "Record the final day and source of an externally decided retirement for an active area."
         }
       ],
       "accessProfiles": [
@@ -20185,20 +20214,21 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "feeddc54466c2859e59f7d73db0b4b7a5ede7c43a3dd3da45324f35fd18afe9f"
         }
       },
       "download": {
         "path": "content/downloads/geographic-reference-starter.zip",
-        "sha256": "83efbbf5c4261fcb89e4db0b74e2b0b946ec1b819d689630ad4faf66540fd531",
-        "bytes": 118853
+        "sha256": "1c4162fe8c06c5e7a5895c4afb57617f177ab6065845cb35234ac85a38ddebaf",
+        "bytes": 123902
       }
     },
     {
@@ -20393,8 +20423,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -20405,7 +20435,7 @@
       },
       "download": {
         "path": "content/downloads/plant-protection-products-starter.zip",
-        "sha256": "c6ff2571606e8c021915d6cb0ed19166090d4386bb719ce33e05b960e6360088",
+        "sha256": "65d8979a972828882e5f2bfd16adabc83c3cf4572960bf370c0e96550ff8e3d3",
         "bytes": 146386
       }
     },
@@ -20651,8 +20681,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -20663,7 +20693,7 @@
       },
       "download": {
         "path": "content/downloads/firearms-possessors-starter.zip",
-        "sha256": "684edd22c5b9bc096e533aec3e50e0182734288743d534ec1441db422084815f",
+        "sha256": "37858a058e128eb25face99c54d5e0929b0d4276daa3a674571604b7c199610b",
         "bytes": 85175
       }
     },
@@ -20893,8 +20923,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -20905,7 +20935,7 @@
       },
       "download": {
         "path": "content/downloads/statistical-business-register-starter.zip",
-        "sha256": "42bcfd7f7499d4cdf4c2736d71ca89556bca7b4e4564583d3da8e6b500973227",
+        "sha256": "7f490ef21b5259b2d562a667e418c0fdd63aecbf72f7bf7bf1e3c823627f9fc3",
         "bytes": 78242
       }
     },
@@ -21072,8 +21102,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -21084,7 +21114,7 @@
       },
       "download": {
         "path": "content/downloads/programme-enrollment-starter.zip",
-        "sha256": "ad7d933c1b9ff1b1e1bd0e345c6417a080415c445bc7205942e280a9dd98455d",
+        "sha256": "b9e65cd9811b0bb6fda0e49326cba06aa407bb9267bbbbe6144447a26408bc10",
         "bytes": 82884
       }
     },
@@ -21400,8 +21430,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -21412,7 +21442,7 @@
       },
       "download": {
         "path": "content/downloads/business-register-starter.zip",
-        "sha256": "436cba65dbefd1cf9ed54d119283c41d8c86ae153a80d28d8fb879499857d293",
+        "sha256": "5bf5783195add401c9516706bfce15fb1da9007c498d92113c5b54d2891e2bdd",
         "bytes": 245138
       }
     },
@@ -21899,8 +21929,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -21911,7 +21941,7 @@
       },
       "download": {
         "path": "content/downloads/radiation-protection-starter.zip",
-        "sha256": "4e90b0d4ef5f3106baeda97eda45dc22915c5cebc9e67e545b78be2603a1e2e8",
+        "sha256": "a44b24d50841432f345895348a9b36afabcfb3eeed1e4f1bb7503ed4592c63a2",
         "bytes": 129076
       }
     },
@@ -22072,8 +22102,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -22085,7 +22115,7 @@
       },
       "download": {
         "path": "content/downloads/railway-registers-starter.zip",
-        "sha256": "fbc65138f182ed19fc2b974955dc0c8ca504f11cee6c370b0f04bc2fb9e27a70",
+        "sha256": "afd5245713569368b1d0aa3129bb3215fc1b58409f3d6b54f82743f78b2c9e45",
         "bytes": 71932
       }
     },
@@ -22414,8 +22444,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -22427,7 +22457,7 @@
       },
       "download": {
         "path": "content/downloads/aquaculture-register-starter.zip",
-        "sha256": "aabfd7077a70060ab0edf8da84c86ec63704ef395e4c8e0182b35dd83f9e0698",
+        "sha256": "529f123e9111e1746bc5b15b713a99fecbba068350989e548098c3985bc2fad7",
         "bytes": 84851
       }
     },
@@ -22767,8 +22797,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -22779,7 +22809,7 @@
       },
       "download": {
         "path": "content/downloads/forestry-register-starter.zip",
-        "sha256": "403913f5f1790883610693c2c3b51315c9ebdafc8c27f1e11eb03a5eef9abe66",
+        "sha256": "3474b3717d6238c11cff350a5a26a1cbeee31c35e1ff6602d12276f27ac3010b",
         "bytes": 138887
       }
     },
@@ -23402,8 +23432,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -23414,7 +23444,7 @@
       },
       "download": {
         "path": "content/downloads/financial-services-register-starter.zip",
-        "sha256": "da46b887faf1fa1be7bd43769cf532026d9b3bb99ba147f0a07b68757b74fdda",
+        "sha256": "bff6c0c06226a6aa0fe408f431c898861f8e8068e9f1d85a02bf587a83a8e75a",
         "bytes": 167909
       }
     },
@@ -23595,8 +23625,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -23608,7 +23638,7 @@
       },
       "download": {
         "path": "content/downloads/food-feed-authorisations-starter.zip",
-        "sha256": "7c653bbfaf591ac8797bb86e9a5982237dcd573e046c39702c38188d9f9775d5",
+        "sha256": "8d1b4e58fe4752a8056fd24081758a1b83c99b6b78749722d79cb920443287d2",
         "bytes": 69815
       }
     },
@@ -23979,8 +24009,8 @@
         "catalogueVersion": 1,
         "breg": {
           "repository": "https://github.com/registrystack/registry-stack.git",
-          "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
-          "version": "0.58.0"
+          "revision": "c8d81624248168d0beb1758cbf89cac76bba3887",
+          "version": "0.59.0"
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
@@ -23991,17 +24021,16 @@
       },
       "download": {
         "path": "content/downloads/environmental-permits-starter.zip",
-        "sha256": "7a7662d3b1cdab8a307db581bd7dbb5f622f68dc055747142a75cef55cb2ae8b",
+        "sha256": "418b0d21922b5e09fe8d703fa563b893fc22a26846e99a43973a6d42b0b0b073",
         "bytes": 242407
       }
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
+    "projectCatalogueSha256": "51f7350a14fd5dc01b3b0899f70402676175d40457a7b1d803c42c5802432c09",
     "promotedIds": [
       "alerts-watchlist",
       "animal-health-status",
-      "bank-account-register",
       "beneficial-ownership",
       "business-register",
       "collateral-interests",
@@ -24017,7 +24046,6 @@
       "firearms-possessors",
       "food-business-establishments",
       "forestry-register",
-      "geographic-reference",
       "health-facilities",
       "immigration-status",
       "industrial-property-rights",
@@ -24025,13 +24053,10 @@
       "land-parcels",
       "livestock-movement",
       "medical-device-actors-certificates",
-      "medicine-shortages",
       "planning-register",
       "plant-protection-products",
       "population-register",
       "programme-enrollment",
-      "public-disclosure-filings",
-      "public-funding-state-aid",
       "public-organizations",
       "public-transport-stops",
       "qualification-specifications",
@@ -24042,8 +24067,7 @@
       "social-insurance-contributors",
       "statistical-business-register",
       "supplier-prequalification",
-      "vehicle-titles",
-      "water-bodies-and-monitoring-sites"
+      "vehicle-titles"
     ]
   }
 }

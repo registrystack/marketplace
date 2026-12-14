@@ -43,17 +43,19 @@ const expectedAssetPin = {
 const selectionIds = new Set([
   "address-building-register", "administrative-metadata-catalogue", "aircraft-register",
   "animal-breeding-organisations", "aquaculture-register", "aviation-obstacles",
-  "central-credit-register", "clinical-trials", "cooling-towers",
-  "customs-trader-authorisations", "diplomatic-accreditation", "driver-licensing",
-  "energy-performance-certificates", "energy-provider-registrations", "environmental-enforcement",
-  "food-feed-authorisations", "guarantees-of-origin", "hunter-register",
-  "identity-documents", "immigration-sponsor-licences", "land-environmental-designations",
-  "learner-records", "mining-cadastre", "pharmaceutical-operator-licensing",
+  "bank-account-register", "central-credit-register", "clinical-trials",
+  "cooling-towers", "customs-trader-authorisations", "diplomatic-accreditation",
+  "driver-licensing", "energy-performance-certificates", "energy-provider-registrations",
+  "environmental-enforcement", "food-feed-authorisations", "geographic-reference",
+  "guarantees-of-origin", "hunter-register", "identity-documents",
+  "immigration-sponsor-licences", "land-environmental-designations", "learner-records",
+  "medicine-shortages", "mining-cadastre", "pharmaceutical-operator-licensing",
   "premises-licences", "professional-licensing", "property-valuations",
-  "railway-registers", "registered-legal-instruments", "reservoirs",
-  "road-transport-licensing", "ship-register", "spectrum-assignments",
-  "statutory-organization-listings", "tax-regime-catalogue", "taxpayer-registration",
-  "trade-authorizations", "trusted-lists", "voter-registration",
+  "public-disclosure-filings", "public-funding-state-aid", "railway-registers",
+  "registered-legal-instruments", "reservoirs", "road-transport-licensing",
+  "ship-register", "spectrum-assignments", "statutory-organization-listings",
+  "tax-regime-catalogue", "taxpayer-registration", "trade-authorizations",
+  "trusted-lists", "voter-registration", "water-bodies-and-monitoring-sites",
 ]);
 
 export function reviewedProjectIds(catalogue, promotedIds = catalogue.marketplaceImport.promotedIds ?? []) {
@@ -72,8 +74,8 @@ const projectSource = {
   catalogueVersion: 1,
   breg: {
     repository: templateSource.breg.repository,
-    revision: "47cf21c6619282455da0b706958f4b5c9e68af06",
-    version: "0.58.0",
+    revision: "c8d81624248168d0beb1758cbf89cac76bba3887",
+    version: "0.59.0",
   },
   publicschema: {
     ...templateSource.publicschema,
