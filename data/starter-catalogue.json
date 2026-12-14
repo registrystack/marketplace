@@ -1042,8 +1042,8 @@
     {
       "id": "identity-documents",
       "title": "Identity document register",
-      "task": "This starter records a minimally identified person and identity documents after an issuing authority has made the issuance decision. Staff can find one exact local person code, correct the display name and reuse that person across documents within one verified jurisdiction. It does not issue a document, verify its holder, store biometrics, or decide whether an expired or cancelled document may be accepted for a particular transaction.",
-      "summary": "A restricted staff register of identity documents already issued by the authority.",
+      "task": "Record an issued passport or national ID card against one person. Staff can find the person by exact local code, correct a display name and reuse the same reference. A document reader can see the holder ID but cannot retrieve that person's name.",
+      "summary": "Record passports and national ID cards already issued to a local holder.",
       "catalogueRows": [
         "R012"
       ],
@@ -1065,8 +1065,8 @@
       "recordTypes": [
         {
           "id": "person",
-          "label": "Person",
-          "description": "A minimally identified person whose documents are recorded here.",
+          "label": "Document holder",
+          "description": "A local code and display name that let staff reuse one person across entries.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -1095,7 +1095,7 @@
         {
           "id": "identity-document",
           "label": "Identity document",
-          "description": "One physical or digital identity document already issued to one party.",
+          "description": "One document number and type with an issue date and any supplied expiry date.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 7,
@@ -1126,12 +1126,6 @@
               "classification": "restricted"
             },
             {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
               "id": "issue-date",
               "type": "date",
               "required": true,
@@ -1141,6 +1135,12 @@
               "id": "expiry-date",
               "type": "date",
               "required": false,
+              "classification": "restricted"
+            },
+            {
+              "id": "jurisdiction",
+              "type": "string",
+              "required": true,
               "classification": "restricted"
             }
           ],
@@ -1156,17 +1156,17 @@
         {
           "id": "record-person",
           "label": "Record a person",
-          "description": "Record the minimal local person entry used to link identity documents."
+          "description": "Store a local code and name for use when recording linked entries."
         },
         {
           "id": "correct-person-name",
-          "label": "Correct a person's name",
-          "description": "Correct the display name on one known person record without changing its local code."
+          "label": "Correct a person's display name",
+          "description": "Check the current revision and update only the display name, keeping existing links intact."
         },
         {
           "id": "record-issued-document",
-          "label": "Record issued document",
-          "description": "Record a document issuance decision already made by the authority."
+          "label": "Record an issued document",
+          "description": "Link an issued document to the holder and check the order of the supplied dates."
         }
       ],
       "accessProfiles": [
@@ -1212,15 +1212,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "bbe313b8e554cef37ed6c0128223f601da7efa141ac991f62022759301ad57d9"
         }
       },
       "download": {
         "path": "content/downloads/identity-documents-starter.zip",
-        "sha256": "b23c24236b2d5bf3f518fb489049793fc86a4bc638206aff47763f9d77f43d42",
-        "bytes": 89534
+        "sha256": "eb2fe40b3c71115e175d7ffd962c69f5a04570747cfc0d82797d0ba0867984ed",
+        "bytes": 96770
       }
     },
     {
@@ -1644,7 +1645,7 @@
       "id": "taxpayer-registration",
       "title": "Taxpayer and VAT registration",
       "task": "Record a tax authority's decision to register an organization for one tax. A reader who knows the registration code can retrieve the decision and follow the link to the organization. The same organization can have separate entries for different taxes.",
-      "summary": "",
+      "summary": "Record an organization’s separate registrations for VAT, income tax or payroll tax.",
       "catalogueRows": [
         "R035",
         "R036"
@@ -1668,8 +1669,8 @@
       "recordTypes": [
         {
           "id": "organization",
-          "label": "organization",
-          "description": "",
+          "label": "Organization",
+          "description": "The supplied organization code, name and any known formation date.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -1709,8 +1710,8 @@
         },
         {
           "id": "tax-registration",
-          "label": "tax-registration",
-          "description": "",
+          "label": "Tax registration",
+          "description": "One tax authority decision for an organization, tax and period.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
@@ -1783,12 +1784,12 @@
         {
           "id": "record-organization",
           "label": "Record an organization",
-          "description": ""
+          "description": "Store the supplied organization details for later registrations."
         },
         {
           "id": "record-tax-registration",
           "label": "Record recognition for a tax",
-          "description": ""
+          "description": "Link a tax registration to an existing organization and record the supplied dates."
         }
       ],
       "accessProfiles": [
@@ -1842,8 +1843,8 @@
       },
       "download": {
         "path": "content/downloads/taxpayer-registration-starter.zip",
-        "sha256": "7f8110324a8a1a8c485100168a32cd3df183f4ff36d79d08e9ec5bbec09eda66",
-        "bytes": 100159
+        "sha256": "375a0034cd769e5b517f56430c608ebb17bbed7f863b9096b4d94af7a7c5e181",
+        "bytes": 100659
       }
     },
     {
@@ -2412,8 +2413,8 @@
     {
       "id": "statutory-organization-listings",
       "title": "Statutory listings of political parties, trade unions and employers' associations",
-      "task": "Record an organization and its statutory listing in a specified category.",
-      "summary": "Record an organization and its statutory listing in a specified category.",
+      "task": "Record an organization and its listing in one statutory category after the listing authority has made a decision. An authorized reader can find the listing by code and follow its link to the organization. The three examples show a political party, a trade union and an employers’ association.",
+      "summary": "Record statutory listings for political parties, trade unions and employers’ associations.",
       "catalogueRows": [
         "R020",
         "R233",
@@ -2439,13 +2440,13 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "The supplied organization code, name and any known formation date.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
           "fields": [
             {
-              "id": "record-code",
+              "id": "organization-code",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -2463,13 +2464,13 @@
               "classification": "restricted"
             },
             {
-              "id": "source-reference",
+              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "jurisdiction",
+              "id": "source-reference",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -2480,32 +2481,38 @@
         {
           "id": "statutory-listing",
           "label": "Statutory listing",
-          "description": "A recorded listing for a political party, trade union or employers association.",
+          "description": "A listing decision for one organization and category, with its purpose and period.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
           "fields": [
             {
-              "id": "record-code",
+              "id": "listing-code",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "organization",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "organization"
             },
             {
-              "id": "authority",
+              "id": "registration-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "purpose",
+              "id": "registration-jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "registration-purpose",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -2533,17 +2540,11 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "organization",
+              "field": "registered-subject",
               "target": "organization"
             }
           ]
@@ -2552,13 +2553,13 @@
       "actions": [
         {
           "id": "record-organization",
-          "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "label": "Record an organization",
+          "description": "Store the supplied organization details for later registrations."
         },
         {
           "id": "record-statutory-listing",
-          "label": "Record statutory listing",
-          "description": "Record externally supplied statutory listing facts without deciding the external process."
+          "label": "Record a statutory listing",
+          "description": "Link an organization to a statutory category and record the authority’s decision."
         }
       ],
       "accessProfiles": [
@@ -2605,15 +2606,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "c440d5c744fe509277b51ffd25602545012f73765828578caea4a80a2d05ba22"
         }
       },
       "download": {
         "path": "content/downloads/statutory-organization-listings-starter.zip",
-        "sha256": "4c8c2b8e47309149281555d781264bafbd830025d1f7511e4911abade4d32789",
-        "bytes": 88047
+        "sha256": "01972ee93540bcb0cab8803bded06a81c7fc5cd64f23149489119ae900ad2764",
+        "bytes": 119744
       }
     },
     {
@@ -2837,7 +2839,7 @@
       "id": "driver-licensing",
       "title": "Driver licensing",
       "task": "Record one person and link separately issued driving entitlements to that person. Each entry covers a single vehicle category. A recorder can correct the display name without replacing the holder reference. A reader can retrieve an entitlement without seeing the name or the private source reference.",
-      "summary": "",
+      "summary": "Record driving entitlements by holder, vehicle category and validity period.",
       "catalogueRows": [
         "R168"
       ],
@@ -2852,15 +2854,15 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": false,
+        "clients": true,
         "statistics": false,
         "modules": false
       },
       "recordTypes": [
         {
           "id": "person",
-          "label": "person",
-          "description": "",
+          "label": "Driver",
+          "description": "A local code and display name that let staff reuse one person across entries.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -2888,8 +2890,8 @@
         },
         {
           "id": "driving-entitlement",
-          "label": "driving-entitlement",
-          "description": "",
+          "label": "Driving entitlement",
+          "description": "One category of driving authorized for a holder, with its conditions and any probation end date.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 11,
@@ -2974,17 +2976,17 @@
         {
           "id": "record-person",
           "label": "Record a driver",
-          "description": ""
+          "description": "Store a local code and name for use when recording linked entries."
         },
         {
           "id": "correct-person-name",
           "label": "Correct a driver's display name",
-          "description": ""
+          "description": "Check the current revision and update only the display name, keeping existing links intact."
         },
         {
           "id": "record-driving-entitlement",
           "label": "Record one driving entitlement",
-          "description": ""
+          "description": "Link the licensing authority’s decision to a driver and record the category and dates."
         }
       ],
       "accessProfiles": [
@@ -3039,8 +3041,8 @@
       },
       "download": {
         "path": "content/downloads/driver-licensing-starter.zip",
-        "sha256": "a680b8b06bd79f8bc320b151c1a8ef8e0358b9427ce78ddf987bc94d3bdf1914",
-        "bytes": 116251
+        "sha256": "1b6ee2ca1b1f44f2f9e45f21ba06c65e723f1e250173765af8b9af76ed560054",
+        "bytes": 121607
       }
     },
     {
@@ -3334,7 +3336,7 @@
       "id": "energy-provider-registrations",
       "title": "Energy and biofuel provider registrations",
       "task": "Record an energy provider and its recognition under a named scheme. An authorized reader can look up a registration by code and follow its link to the provider. Here, one cooperative participates as a producer in a biofuel scheme and as a trader in a different energy scheme.",
-      "summary": "",
+      "summary": "Record how an energy or biofuel provider participates in each scheme.",
       "catalogueRows": [
         "R161",
         "R163"
@@ -3357,8 +3359,8 @@
       "recordTypes": [
         {
           "id": "energy-provider",
-          "label": "energy-provider",
-          "description": "",
+          "label": "Energy provider",
+          "description": "The supplied organization code, name and any known formation date.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -3398,8 +3400,8 @@
         },
         {
           "id": "scheme-registration",
-          "label": "scheme-registration",
-          "description": "",
+          "label": "Scheme registration",
+          "description": "One recognition of the provider in a named scheme, with the participant type and period.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -3478,12 +3480,12 @@
         {
           "id": "record-energy-provider",
           "label": "Record an energy provider",
-          "description": ""
+          "description": "Store the supplied organization details for later registrations."
         },
         {
           "id": "record-scheme-registration",
           "label": "Record participation in a scheme",
-          "description": ""
+          "description": "Link an existing provider to the scheme and record its role and recognition dates."
         }
       ],
       "accessProfiles": [
@@ -3537,15 +3539,15 @@
       },
       "download": {
         "path": "content/downloads/energy-provider-registrations-starter.zip",
-        "sha256": "0a65f70207a8f022740cf8fb01e7dd74a2ea7aef84a5bbd67eac4f9fdb6dac3b",
-        "bytes": 105097
+        "sha256": "b4f4c440c4206f9999bed745377bfeb10a2b0cebdf082cfdff38a52566574a72",
+        "bytes": 105612
       }
     },
     {
       "id": "learner-records",
       "title": "Learner identifiers and awarded qualifications",
-      "task": "This starter records a minimally identified learner and an organization’s official confirmation that the learner earned a qualification. The local person code and display name let the recorder find, confirm and reuse one learner across awards without claiming a verified civil identity. It records attainment, not permission to practice a profession. Most records are personal data, and the default reader cannot list the collection.",
-      "summary": "Records an organization’s official confirmation that a learner earned a qualification.",
+      "task": "Record two qualifications for one learner. A recorder can correct the display name without replacing the learner's ID. A reader can retrieve a known award. A separate Evidence service can look up one award by exact code without receiving the learner link.",
+      "summary": "Record qualifications awarded to a learner and look up selected award facts by code.",
       "catalogueRows": [
         "R059",
         "R060"
@@ -3568,8 +3570,8 @@
       "recordTypes": [
         {
           "id": "person",
-          "label": "Person",
-          "description": "A minimally identified learner whose awards are recorded here.",
+          "label": "Learner",
+          "description": "A local code and display name that let staff reuse one person across entries.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -3598,7 +3600,7 @@
         {
           "id": "awarded-qualification",
           "label": "Awarded qualification",
-          "description": "Records an organization’s official confirmation that a learner earned a qualification.",
+          "description": "One award with a title, definition, awarding organization, issue date and result.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
@@ -3671,17 +3673,17 @@
         {
           "id": "record-person",
           "label": "Record a person",
-          "description": "Record the minimal local person entry used to link awarded qualifications."
+          "description": "Store a local code and name for use when recording linked entries."
         },
         {
           "id": "correct-person-name",
-          "label": "Correct a person's name",
-          "description": "Correct the display name on one known person record without changing its local code."
+          "label": "Correct a person's display name",
+          "description": "Check the current revision and update only the display name, keeping existing links intact."
         },
         {
           "id": "record-awarded-qualification",
-          "label": "Record awarded qualification",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record an awarded qualification",
+          "description": "Link an award to an existing learner using the code supplied by the register."
         }
       ],
       "accessProfiles": [
@@ -3740,15 +3742,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "87011b1c275a7eb51031b6e36bd3b021d3cadeef669fb69fb625ee369b5bfa67"
         }
       },
       "download": {
         "path": "content/downloads/learner-records-starter.zip",
-        "sha256": "15b0322ca0e8321f3b41eccbf0a11f2331472ce33cd4861bb1966fb17c418584",
-        "bytes": 159415
+        "sha256": "6fbb5039826bb8830f75568b8c16250c233ef6ff89f29704952cb9dafb57195c",
+        "bytes": 156490
       }
     },
     {
@@ -4325,8 +4328,8 @@
     {
       "id": "aircraft-register",
       "title": "Civil aircraft register",
-      "task": "Record a civil aircraft identity, registration mark, owner and operator references, aircraft type, source status, and registration period.",
-      "summary": "Record a civil aircraft identity, registration mark, owner and operator references, aircraft type, source status, and registration period.",
+      "task": "Record a civil aviation authority’s registration of an aircraft. A reader with a known record ID can retrieve its registration mark, serial number, aircraft type and reported status, together with the owner and operator references.",
+      "summary": "Record civil aircraft registrations and retrieve the mark, serial number, aircraft type, owner and operator references, status and registration dates for a known aircraft.",
       "catalogueRows": [
         "R173"
       ],
@@ -4348,14 +4351,44 @@
       "recordTypes": [
         {
           "id": "aircraft-registration",
-          "label": "Aircraft registration",
-          "description": "Record a civil aircraft identity, registration mark, owner and operator references, aircraft type, source status, and registration period.",
+          "label": "Civil aircraft registration",
+          "description": "One civil aircraft registration with the aircraft's mark and serial number, the recorded owner and operator, and the applicable period.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 10,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "aircraft-code",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "registration-authority",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "registration-purpose",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "valid-from",
+              "type": "date",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "valid-to",
+              "type": "date",
+              "required": false,
+              "classification": "internal"
+            },
+            {
+              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "internal"
@@ -4395,24 +4428,6 @@
               "type": "vocabulary-code",
               "required": true,
               "classification": "internal"
-            },
-            {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "internal"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
-              "classification": "internal"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "internal"
             }
           ],
           "references": []
@@ -4421,8 +4436,8 @@
       "actions": [
         {
           "id": "record-aircraft-registration",
-          "label": "Record aircraft registration",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record an aircraft registration",
+          "description": "Record an existing registration for one aircraft under the configured civil aviation authority."
         }
       ],
       "accessProfiles": [
@@ -4464,15 +4479,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "a86ca1d180e88e001746d9eed0acc164772c1a5545d28425994165909d61b959"
         }
       },
       "download": {
         "path": "content/downloads/aircraft-register-starter.zip",
-        "sha256": "27bc9de5ab2ec9091807563a6026585ad96ed0b5919a5bae904893de1129bd56",
-        "bytes": 64488
+        "sha256": "4c59e517514e9efe619fb8e2e4a054164e00883d5f5ba162ebf18bd5fb7a9acb",
+        "bytes": 75333
       }
     },
     {
@@ -4967,8 +4983,8 @@
     {
       "id": "cooling-towers",
       "title": "Cooling towers and evaporative condensers",
-      "task": "Register a cooling tower or evaporative condenser with site, operator, notification date, equipment kind, source status, and active period.",
-      "summary": "Register a cooling tower or evaporative condenser with site, operator, notification date, equipment kind, source status, and active period.",
+      "task": "Record a cooling tower or evaporative condenser with the site, operator and notification date supplied by the source. A reader can check the reported status and operating dates for one known unit.",
+      "summary": "Record a cooling tower or evaporative condenser with its site, operator, notification date, reported status and operating period.",
       "catalogueRows": [
         "R198"
       ],
@@ -4991,16 +5007,22 @@
         {
           "id": "cooling-equipment",
           "label": "Cooling equipment",
-          "description": "Register a cooling tower or evaporative condenser with site, operator, notification date, equipment kind, source status, and active period.",
+          "description": "One unit at a referenced site, with its notification date kept separate from its operating dates.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 9,
+          "fieldCount": 10,
           "fields": [
             {
               "id": "equipment-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "equipment-kind",
@@ -5058,7 +5080,7 @@
         {
           "id": "record-cooling-equipment",
           "label": "Record cooling equipment",
-          "description": "Record source facts already decided or observed outside this registry."
+          "description": "Add one notified unit, its operator and the operating dates supplied by the source."
         }
       ],
       "accessProfiles": [
@@ -5100,15 +5122,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "77e71ec35ddc60e1b7ca4ceee552a33a292c5cc7b92805154ea9d7686143fce0"
         }
       },
       "download": {
         "path": "content/downloads/cooling-towers-starter.zip",
-        "sha256": "0580bd7a1965b6c9cfe30d4b1f07ba129252b07c833ef216acc01c9bca82c52e",
-        "bytes": 61530
+        "sha256": "2483fe8a9925bc610aa0a41519f55b3ecb95970ef8860daa03131d76cf0f8502",
+        "bytes": 68894
       }
     },
     {
@@ -5279,8 +5302,8 @@
     {
       "id": "diplomatic-accreditation",
       "title": "Diplomatic and consular accreditation",
-      "task": "This starter records a minimal local person and the receiving authority’s formal accreditation of that person while attached to a diplomatic mission. It records a receiving authority decision. It does not appoint the diplomat, issue an identity card, or decide privileges in a particular incident.",
-      "summary": "Records the receiving authority’s formal accreditation of a person attached to a diplomatic mission.",
+      "task": "Record a receiving authority's decision to accredit a person attached to a diplomatic mission. Reuse the same local person when the authority records another accreditation. In the example, the first entry records a counsellor and the next records a minister at the same mission.",
+      "summary": "Record diplomatic accreditations by person, mission and period.",
       "catalogueRows": [
         "R018"
       ],
@@ -5302,8 +5325,8 @@
       "recordTypes": [
         {
           "id": "person",
-          "label": "Person",
-          "description": "A minimally identified person whose diplomatic accreditations are recorded here.",
+          "label": "Accredited person",
+          "description": "A local code and display name that let staff reuse one person across entries.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -5332,7 +5355,7 @@
         {
           "id": "diplomatic-accreditation",
           "label": "Diplomatic accreditation",
-          "description": "Records the receiving authority’s formal accreditation of a person attached to a diplomatic mission.",
+          "description": "One receiving authority decision with the mission, rank and immunity category.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
@@ -5344,11 +5367,35 @@
               "classification": "restricted"
             },
             {
-              "id": "person",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "person"
+            },
+            {
+              "id": "registration-authority",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "registration-jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "valid-from",
+              "type": "date",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "valid-to",
+              "type": "date",
+              "required": false,
+              "classification": "restricted"
             },
             {
               "id": "mission-uri",
@@ -5367,35 +5414,11 @@
               "type": "vocabulary-code",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
-              "classification": "restricted"
-            },
-            {
-              "id": "registration-authority",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "person",
+              "field": "registered-subject",
               "target": "person"
             }
           ]
@@ -5404,18 +5427,18 @@
       "actions": [
         {
           "id": "record-person",
-          "label": "Record person",
-          "description": "Record the minimal local person entry used to link diplomatic accreditations."
+          "label": "Record a person",
+          "description": "Store a local code and name for use when recording linked entries."
         },
         {
           "id": "correct-person-name",
-          "label": "Correct person name",
-          "description": "Correct the display name on one known person without changing its local code."
+          "label": "Correct a display name",
+          "description": "Check the current revision and update only the display name, keeping existing links intact."
         },
         {
           "id": "record-diplomatic-accreditation",
-          "label": "Record diplomatic accreditation",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a diplomatic accreditation",
+          "description": "Link an accreditation to an existing person and record the terms supplied by the authority."
         }
       ],
       "accessProfiles": [
@@ -5461,15 +5484,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "c966d4056119710ac67ece1eac63d96ae0b2b82fe1dfd63fcc68f140224e580b"
         }
       },
       "download": {
         "path": "content/downloads/diplomatic-accreditation-starter.zip",
-        "sha256": "ad4e12a38dcb7d3009385f097af7be6dbbe6913ec9f20bf6f32ccc8d22b1f96e",
-        "bytes": 94976
+        "sha256": "c02996ba781e372d847074c332bcd22efe257010a1ea4f8cea569e85b83b8dad",
+        "bytes": 103664
       }
     },
     {
@@ -5634,8 +5658,8 @@
     {
       "id": "environmental-enforcement",
       "title": "Environmental enforcement and sanctions",
-      "task": "Record an externally decided environmental regulatory action with subject, authority, action type, legal resource, dates, description, and recorded status.",
-      "summary": "Record an externally decided environmental regulatory action with subject, authority, action type, legal resource, dates, description, and recorded status.",
+      "task": "Record an environmental measure decided by an authority. An authorized reader can check the subject, the legal provision, what the authority decided, when it acted and the period of the measure.",
+      "summary": "Record a measure decided by an environmental authority, the subject it concerns, its legal basis and its stated period of effect.",
       "catalogueRows": [
         "R153"
       ],
@@ -5658,9 +5682,9 @@
         {
           "id": "enforcement-action",
           "label": "Environmental enforcement action",
-          "description": "Record an externally decided environmental regulatory action with subject, authority, action type, legal resource, dates, description, and recorded status.",
+          "description": "One externally decided measure with a decision date, description and recorded status.",
           "mutationMode": "create-only",
-          "classification": "internal",
+          "classification": "restricted",
           "fieldCount": 11,
           "fields": [
             {
@@ -5685,7 +5709,7 @@
               "id": "action-type",
               "type": "vocabulary-code",
               "required": true,
-              "classification": "internal"
+              "classification": "restricted"
             },
             {
               "id": "legal-resource-uri",
@@ -5715,7 +5739,7 @@
               "id": "action-description",
               "type": "text",
               "required": true,
-              "classification": "internal"
+              "classification": "restricted"
             },
             {
               "id": "recorded-status",
@@ -5736,8 +5760,8 @@
       "actions": [
         {
           "id": "record-enforcement-action",
-          "label": "Record environmental enforcement action",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record an enforcement action",
+          "description": "Enter the supplied measure and legal reference under the configured authority and jurisdiction."
         }
       ],
       "accessProfiles": [
@@ -5779,22 +5803,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "010098a37b10f8e6f2788dd80573e09a5ac3043eea71b41543acfce8585ac750"
         }
       },
       "download": {
         "path": "content/downloads/environmental-enforcement-starter.zip",
-        "sha256": "afe416cf41c172c2d648eff26c21d81ad8d5c07a5f0beffb235acaf3b6a44fff",
-        "bytes": 67080
+        "sha256": "04a67dc8c69ace44173b32dda1b94d17d18f0fcd28f56ce16c7df1b2eb9f10b6",
+        "bytes": 92642
       }
     },
     {
       "id": "hunter-register",
       "title": "Hunter register",
-      "task": "Record a hunter registration after the external authority has decided the registration.",
-      "summary": "Record a hunter registration after the external authority has decided the registration.",
+      "task": "Record an authority’s decision to register a person as a hunter. A recorder can find the person by local code, correct the display name and link two separate decisions to the same person. A reader can check a registration without seeing the person’s name or the private source reference.",
+      "summary": "Record hunter registrations and the qualification and insurance references for each period.",
       "catalogueRows": [
         "R123"
       ],
@@ -5816,8 +5841,8 @@
       "recordTypes": [
         {
           "id": "person",
-          "label": "Person",
-          "description": "A minimally identified person whose hunter registrations are recorded here.",
+          "label": "Registered person",
+          "description": "A local code and display name that let staff reuse one person across entries.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -5846,7 +5871,7 @@
         {
           "id": "hunter-registration",
           "label": "Hunter registration",
-          "description": "A recorded administrative recognition of one hunter.",
+          "description": "An authority’s registration decision for one person with references to the supporting records.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -5858,20 +5883,26 @@
               "classification": "restricted"
             },
             {
-              "id": "holder",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "person"
             },
             {
-              "id": "authority",
+              "id": "registration-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "purpose",
+              "id": "registration-jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "registration-purpose",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -5905,17 +5936,11 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "holder",
+              "field": "registered-subject",
               "target": "person"
             }
           ]
@@ -5925,17 +5950,17 @@
         {
           "id": "record-person",
           "label": "Record a person",
-          "description": "Record the minimal local person entry used to link hunter registrations."
+          "description": "Store a local code and name for use when recording linked entries."
         },
         {
           "id": "correct-person-name",
-          "label": "Correct a person's name",
-          "description": "Correct the display name on one known person record without changing its local code."
+          "label": "Correct a person’s name",
+          "description": "Check the current revision and update only the display name, keeping existing links intact."
         },
         {
           "id": "record-hunter-registration",
-          "label": "Record hunter registration",
-          "description": "Record externally supplied hunter registration facts without deciding the external process."
+          "label": "Record a hunter registration",
+          "description": "Link a registration to an existing person and store its purpose, period and references."
         }
       ],
       "accessProfiles": [
@@ -5982,15 +6007,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "76e30a3303a668b9dd8a0ec35503309ad8e9afbf4165ae7545bf71202da37e59"
         }
       },
       "download": {
         "path": "content/downloads/hunter-register-starter.zip",
-        "sha256": "50299ed078488c1f4e47bc5727a8b1bc7116db994bde745eb46bdfaf0f678775",
-        "bytes": 112095
+        "sha256": "0c0bb62df57dc77fde73ca85dce8c6bc00381b539e22a6f3d1404dc28556ae00",
+        "bytes": 119099
       }
     },
     {
@@ -9735,8 +9761,8 @@
     {
       "id": "voter-registration",
       "title": "Electoral roll and electoral geography",
-      "task": "Record a minimal local person and reuse that person across an electoral authority's voter-registration records. The registry records recognition already made by the authority. It does not decide electoral eligibility, verify civil identity, calculate election-specific franchise, or publish an electoral roll.",
-      "summary": "Records a minimal local person and an electoral authority's recognition that the person is entered in its register for a district.",
+      "task": "Record an electoral authority's recognition of one person for a district, polling station and period. Reuse that person's local record for a later period. The example records a second period with postal voting and an opt-out from the open register.",
+      "summary": "Record electoral registrations and the district and polling point for each period.",
       "catalogueRows": [
         "R024",
         "R025"
@@ -9760,8 +9786,8 @@
       "recordTypes": [
         {
           "id": "person",
-          "label": "Person",
-          "description": "A minimally identified person whose voter registrations are recorded here.",
+          "label": "Registered person",
+          "description": "A local code and display name that let staff reuse one person across entries.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -9790,7 +9816,7 @@
         {
           "id": "voter-registration",
           "label": "Voter registration",
-          "description": "Records an electoral authority's recognition that a person is entered in its register for a district.",
+          "description": "A district registration with its polling point, voting arrangement and open register preference.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -9802,11 +9828,35 @@
               "classification": "restricted"
             },
             {
-              "id": "person",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "person"
+            },
+            {
+              "id": "registration-authority",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "registration-jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "valid-from",
+              "type": "date",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "valid-to",
+              "type": "date",
+              "required": false,
+              "classification": "restricted"
             },
             {
               "id": "electoral-district-uri",
@@ -9831,35 +9881,11 @@
               "type": "boolean",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
-              "classification": "restricted"
-            },
-            {
-              "id": "registration-authority",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "person",
+              "field": "registered-subject",
               "target": "person"
             }
           ]
@@ -9868,18 +9894,18 @@
       "actions": [
         {
           "id": "record-person",
-          "label": "Record person",
-          "description": "Record the minimal local person entry used to link voter registrations."
+          "label": "Record a person",
+          "description": "Store a local code and name for use when recording linked entries."
         },
         {
           "id": "correct-person-name",
-          "label": "Correct person name",
-          "description": "Correct the display name on one known person without changing its local code."
+          "label": "Correct a display name",
+          "description": "Check the current revision and update only the display name, keeping existing links intact."
         },
         {
           "id": "record-voter-registration",
-          "label": "Record voter registration",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a voter registration",
+          "description": "Link the electoral authority’s registration to a person and store the supplied arrangements."
         }
       ],
       "accessProfiles": [
@@ -9925,15 +9951,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "10a760307d63107ffd4ee0be8f4534ae80f2ad4266a0988b05e9fe3f2cefdb46"
         }
       },
       "download": {
         "path": "content/downloads/voter-registration-starter.zip",
-        "sha256": "f552797e419fc3263e34b504d375d12cfe890213fc407cf00df681dbef7beea1",
-        "bytes": 102552
+        "sha256": "cf3b0092996a711aa29d9b940477885af9c00f7be54f37af647efed87ee2d511",
+        "bytes": 105516
       }
     },
     {
@@ -12340,8 +12367,8 @@
     {
       "id": "aviation-obstacles",
       "title": "Aviation obstacles",
-      "task": "Register an aviation obstacle with location/geometry reference, type, height, marking, lighting, operator, source status, and validity.",
-      "summary": "Register an aviation obstacle with location/geometry reference, type, height, marking, lighting, operator, source status, and validity.",
+      "task": "Record an aviation obstacle with its geometry reference, type, reported height, marking, lighting, operator, status and listing period. An authorized reader can retrieve those facts for one known obstacle.",
+      "summary": "Record an aviation obstacle with a geometry reference, type, height, marking, lighting, operator, status and listing period.",
       "catalogueRows": [
         "R181"
       ],
@@ -12364,15 +12391,33 @@
         {
           "id": "aviation-obstacle",
           "label": "Aviation obstacle",
-          "description": "Register an aviation obstacle with location/geometry reference, type, height, marking, lighting, operator, source status, and validity.",
+          "description": "One obstacle listing with its stated height in metres and a reference to geometry held elsewhere.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "obstacle-code",
               "type": "string",
               "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "valid-from",
+              "type": "date",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "valid-to",
+              "type": "date",
+              "required": false,
               "classification": "internal"
             },
             {
@@ -12418,18 +12463,6 @@
               "classification": "internal"
             },
             {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "internal"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
-              "classification": "internal"
-            },
-            {
               "id": "jurisdiction",
               "type": "string",
               "required": true,
@@ -12442,8 +12475,8 @@
       "actions": [
         {
           "id": "record-aviation-obstacle",
-          "label": "Record aviation obstacle",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record an aviation obstacle",
+          "description": "Add an obstacle and its reported physical characteristics, operator and listing dates."
         }
       ],
       "accessProfiles": [
@@ -12485,22 +12518,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "fc52a359ad5e778078762cba53cbed4465a35cdbf391e13cd716dab795c31d01"
         }
       },
       "download": {
         "path": "content/downloads/aviation-obstacles-starter.zip",
-        "sha256": "e0697a9223751744ba0aaba766b12fa8782acff78b15f2c4a8aa6fd9fbfd64fa",
-        "bytes": 66346
+        "sha256": "432ec4a6c860358cffe0350ba148a40ff635d3888bcba6cc3832f3ea3ab0f119",
+        "bytes": 73962
       }
     },
     {
       "id": "guarantees-of-origin",
       "title": "Guarantees and certificates of origin",
-      "task": "Record an origin certificate unit with producer/facility, energy quantity, production period, holder, source status, and certificate validity.",
-      "summary": "Record an origin certificate unit with producer/facility, energy quantity, production period, holder, source status, and certificate validity.",
+      "task": "Record one externally issued energy origin certificate unit. An authorized reader can check the producer, facility, energy quantity, holder, status and the separate production and validity periods.",
+      "summary": "Record a unit of certified energy output, its producer, facility, quantity, holder and dates as supplied by the issuing register.",
       "catalogueRows": [
         "R162"
       ],
@@ -12522,17 +12556,23 @@
       "recordTypes": [
         {
           "id": "origin-certificate",
-          "label": "Origin certificate",
-          "description": "Record an origin certificate unit with producer/facility, energy quantity, production period, holder, source status, and certificate validity.",
+          "label": "Origin certificate unit",
+          "description": "One externally issued origin certificate unit with a production period, a separate validity period and a recorded status.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "certificate-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "producer-uri",
@@ -12607,8 +12647,8 @@
       "actions": [
         {
           "id": "record-origin-certificate",
-          "label": "Record origin certificate",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record an origin certificate",
+          "description": "Enter an issued unit with its quantity, holder and dates without making a transfer or verifying a cancellation."
         }
       ],
       "accessProfiles": [
@@ -12650,22 +12690,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "1d243b7a7aee1cad933dd7f120efeb6ef32260ef4e2646ab1cbb01e16c10aa7a"
         }
       },
       "download": {
         "path": "content/downloads/guarantees-of-origin-starter.zip",
-        "sha256": "2bfe9c9353b3461d9e2f6202c868f6a3f52d2c99fc4eca3477617c588900092f",
-        "bytes": 66702
+        "sha256": "d31bc5088553ab79080e83bf1fbec3c16b0bbeed7810ea37d77b257c5a3be8bf",
+        "bytes": 110741
       }
     },
     {
       "id": "reservoirs",
       "title": "Reservoir safety register",
-      "task": "Register a reservoir with location, undertaker, capacity, risk designation, latest assessment reference, source status, and period.",
-      "summary": "Register a reservoir with location, undertaker, capacity, risk designation, latest assessment reference, source status, and period.",
+      "task": "Record a reservoir with its location, undertaker, capacity, reported risk designation, latest assessment reference, status and listing period. The reader can retrieve the reference with the other facts for one known reservoir.",
+      "summary": "Record a reservoir, its location, undertaker, capacity, risk designation, assessment reference, status and listing period.",
       "catalogueRows": [
         "R157"
       ],
@@ -12688,15 +12729,33 @@
         {
           "id": "reservoir",
           "label": "Reservoir",
-          "description": "Register a reservoir with location, undertaker, capacity, risk designation, latest assessment reference, source status, and period.",
+          "description": "One reservoir listing with a reported capacity in cubic metres and a required assessment reference.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 10,
+          "fieldCount": 11,
           "fields": [
             {
               "id": "reservoir-code",
               "type": "string",
               "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "valid-from",
+              "type": "date",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "valid-to",
+              "type": "date",
+              "required": false,
               "classification": "internal"
             },
             {
@@ -12736,18 +12795,6 @@
               "classification": "internal"
             },
             {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "internal"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
-              "classification": "internal"
-            },
-            {
               "id": "jurisdiction",
               "type": "string",
               "required": true,
@@ -12760,8 +12807,8 @@
       "actions": [
         {
           "id": "record-reservoir",
-          "label": "Record reservoir",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a reservoir",
+          "description": "Add the supplied reservoir facts, including the assessment reference even when risk has not been assessed."
         }
       ],
       "accessProfiles": [
@@ -12803,22 +12850,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "89a203dd72575ca0b4f7a9cf9ea0a8962af3e247c7fe86a63a07721ed8d0758e"
         }
       },
       "download": {
         "path": "content/downloads/reservoirs-starter.zip",
-        "sha256": "d9762a5acaec1934bb58d168d4b46b58e28e8b8baf8d94f75f9d80fde0de9f2e",
-        "bytes": 65949
+        "sha256": "fc1e2c01cdd2e5a03db302ea64bd50b3e44511671730d1978524f4baea49c491",
+        "bytes": 73634
       }
     },
     {
       "id": "ship-register",
       "title": "Ship and vessel register",
-      "task": "Record a vessel identity, port of registry, owner and operator references, ownership shares, source status, and period.",
-      "summary": "Record a vessel identity, port of registry, owner and operator references, ownership shares, source status, and period.",
+      "task": "Record a vessel at its port of registry, together with the operator, one owner and that owner's share in sixty-fourths. A reader needs the record ID to retrieve the entry.",
+      "summary": "Record vessel registrations with the port, IMO number, vessel type, owner and operator references, ownership share, status and registration dates.",
       "catalogueRows": [
         "R174"
       ],
@@ -12841,13 +12889,43 @@
         {
           "id": "vessel-registration",
           "label": "Vessel registration",
-          "description": "Record a vessel identity, port of registry, owner and operator references, ownership shares, source status, and period.",
+          "description": "One vessel registered at a named port, with one owner's share in sixty-fourths and a separate operator reference.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 12,
+          "fieldCount": 14,
           "fields": [
             {
               "id": "vessel-code",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "registration-authority",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "registration-purpose",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "valid-from",
+              "type": "date",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "valid-to",
+              "type": "date",
+              "required": false,
+              "classification": "internal"
+            },
+            {
+              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "internal"
@@ -12899,24 +12977,6 @@
               "type": "vocabulary-code",
               "required": true,
               "classification": "internal"
-            },
-            {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "internal"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
-              "classification": "internal"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "internal"
             }
           ],
           "references": []
@@ -12925,8 +12985,8 @@
       "actions": [
         {
           "id": "record-vessel-registration",
-          "label": "Record vessel registration",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a vessel registration",
+          "description": "Record one vessel and its supplied ownership share under the configured registry authority."
         }
       ],
       "accessProfiles": [
@@ -12968,15 +13028,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "e6de0339d95ac8b6df2d1928a2950adebe391523580bba1c3ec445cc860ed0d6"
         }
       },
       "download": {
         "path": "content/downloads/ship-register-starter.zip",
-        "sha256": "278938aee5c202fb669b499298a6829af3781c23f541c043db98634bc611de6e",
-        "bytes": 69039
+        "sha256": "5611c6813548558938d002359442df4be1da50b8e3679f8d37db9ba81c6eee13",
+        "bytes": 82234
       }
     },
     {
@@ -14780,8 +14841,8 @@
     {
       "id": "land-environmental-designations",
       "title": "Land, environmental and heritage designations",
-      "task": "Record an authority designation over a spatial subject with kind, legal basis, qualifying features or grade, source status, and effective period.",
-      "summary": "Record an authority designation over a spatial subject with kind, legal basis, qualifying features or grade, source status, and effective period.",
+      "task": "Record an authority’s designation of a place or asset. An authorized reader can check the external subject, legal provision, stated features or grade, category, reported status and effective period.",
+      "summary": "Record an authority’s designation of a place or asset, including the legal basis, qualifying features and dates supplied by the source.",
       "catalogueRows": [
         "R106",
         "R111",
@@ -14815,10 +14876,10 @@
       "recordTypes": [
         {
           "id": "designation",
-          "label": "Designation",
-          "description": "Record an authority designation over a spatial subject with kind, legal basis, qualifying features or grade, source status, and effective period.",
+          "label": "Land, environmental or heritage designation",
+          "description": "One designation decision about a spatial subject, with its category, stated features or grade, status and effective period.",
           "mutationMode": "create-only",
-          "classification": "internal",
+          "classification": "restricted",
           "fieldCount": 9,
           "fields": [
             {
@@ -14831,7 +14892,7 @@
               "id": "subject-uri",
               "type": "string",
               "required": true,
-              "classification": "internal"
+              "classification": "restricted"
             },
             {
               "id": "designation-kind",
@@ -14882,8 +14943,8 @@
       "actions": [
         {
           "id": "record-designation",
-          "label": "Record designation",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a designation",
+          "description": "Link an existing designation decision to an external spatial reference and one legal provision."
         }
       ],
       "accessProfiles": [
@@ -14925,15 +14986,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "40ae26505f4ab13cf1257799c8a97a85fca91a01f6377b2035ab7ce0321154a6"
         }
       },
       "download": {
         "path": "content/downloads/land-environmental-designations-starter.zip",
-        "sha256": "98845e753fd1b02ed3d3dccd706034e26321bc260c6fc56f0814cd7bc7eb94c5",
-        "bytes": 64876
+        "sha256": "2f89f42a8e6b740b1afa0072c517fa4cecfd1d687f0fdf05df6a24b379db585f",
+        "bytes": 88857
       }
     },
     {
@@ -18969,8 +19031,8 @@
     {
       "id": "railway-registers",
       "title": "Railway vehicles, vehicle types and participants",
-      "task": "Record a railway vehicle identity, keeper, design-type reference, participant code, authorization status, and validity.",
-      "summary": "Record a railway vehicle identity, keeper, design-type reference, participant code, authorization status, and validity.",
+      "task": "Record a rail vehicle, its keeper, participant code and design type. An authorized reader with the record ID can see the supplied validity period and the authorization status reported by the source. These are separate facts.",
+      "summary": "Record rail vehicles with the European vehicle number, keeper, participant code, design type, reported authorization status and registration dates.",
       "catalogueRows": [
         "R175",
         "R176",
@@ -18998,14 +19060,38 @@
       "recordTypes": [
         {
           "id": "rail-vehicle-registration",
-          "label": "Rail vehicle registration",
-          "description": "Record a railway vehicle identity, keeper, design-type reference, participant code, authorization status, and validity.",
+          "label": "Rail vehicle entry",
+          "description": "One rail vehicle entry identified by a local code. The keeper and design type are external references.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 9,
+          "fieldCount": 10,
           "fields": [
             {
               "id": "vehicle-code",
+              "type": "string",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "valid-from",
+              "type": "date",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "id": "valid-to",
+              "type": "date",
+              "required": false,
+              "classification": "internal"
+            },
+            {
+              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "internal"
@@ -19039,24 +19125,6 @@
               "type": "vocabulary-code",
               "required": true,
               "classification": "internal"
-            },
-            {
-              "id": "valid-from",
-              "type": "date",
-              "required": true,
-              "classification": "internal"
-            },
-            {
-              "id": "valid-to",
-              "type": "date",
-              "required": false,
-              "classification": "internal"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "internal"
             }
           ],
           "references": []
@@ -19065,8 +19133,8 @@
       "actions": [
         {
           "id": "record-rail-vehicle-registration",
-          "label": "Record rail vehicle registration",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a rail vehicle entry",
+          "description": "Record the supplied details and authorization status of one rail vehicle without deciding whether it may operate."
         }
       ],
       "accessProfiles": [
@@ -19108,15 +19176,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "5b29ce9ff48636b063cafef18cf3bcca0ea97e621957867cb152f273f0819742"
         }
       },
       "download": {
         "path": "content/downloads/railway-registers-starter.zip",
-        "sha256": "5608186ebbf320d10ee7b573efe2619285f069956a36f8fb3d2de00cf5570978",
-        "bytes": 63096
+        "sha256": "fbc65138f182ed19fc2b974955dc0c8ca504f11cee6c370b0f04bc2fb9e27a70",
+        "bytes": 71932
       }
     },
     {
@@ -20755,13 +20824,11 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "da345e82296b10252223a262109ed64c9b83d3e830db7af9b267e3fe85eef47b",
+    "projectCatalogueSha256": "52c6382c4ff5d970b77bf5b3716a75de4e545e065febeb04021d969babce4293",
     "promotedIds": [
       "administrative-metadata-catalogue",
-      "aircraft-register",
       "alerts-watchlist",
       "animal-health-status",
-      "aviation-obstacles",
       "bank-account-register",
       "beneficial-ownership",
       "business-register",
@@ -20770,14 +20837,11 @@
       "collateral-interests",
       "companion-animals",
       "contact-preferences",
-      "cooling-towers",
       "criminal-records",
-      "diplomatic-accreditation",
       "donation-preferences-directives",
       "education-institutions",
       "emas-register",
       "energy-performance-certificates",
-      "environmental-enforcement",
       "environmental-permits",
       "farmer-registry",
       "financial-services-register",
@@ -20785,16 +20849,11 @@
       "food-business-establishments",
       "forestry-register",
       "geographic-reference",
-      "guarantees-of-origin",
       "health-facilities",
-      "hunter-register",
-      "identity-documents",
       "immigration-status",
       "industrial-property-rights",
       "insolvency-and-inhibitions",
-      "land-environmental-designations",
       "land-parcels",
-      "learner-records",
       "livestock-movement",
       "medical-device-actors-certificates",
       "medicine-shortages",
@@ -20809,20 +20868,15 @@
       "public-transport-stops",
       "qualification-specifications",
       "radiation-protection",
-      "railway-registers",
       "registered-legal-instruments",
       "rented-housing-registration",
       "representation-mandates",
-      "reservoirs",
       "seed-certification",
-      "ship-register",
       "social-insurance-contributors",
       "statistical-business-register",
-      "statutory-organization-listings",
       "supplier-prequalification",
       "tax-regime-catalogue",
       "vehicle-titles",
-      "voter-registration",
       "water-bodies-and-monitoring-sites"
     ]
   }

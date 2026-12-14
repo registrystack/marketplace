@@ -51,10 +51,18 @@ test("import refuses an unreviewed digest, partial project set, or a mismatched 
   assert.throws(() => mergeProjects(current, incomplete, digest(incomplete)), /every reviewed project/);
 });
 
+// Historical import tests must not borrow provenance from a live listing.
+// The selected starter can itself become a PublicSchema project.
+function conversionSource(project) {
+  const source = structuredClone(project.source);
+  delete source.publicschema.selectionSha256;
+  source.publicschema.revision = "e5cfbbc0161e4d2c802d1acd752ec193253f7820";
+  return source;
+}
+
 function promotionFixture() {
   const { current, incoming } = fixture();
   const ids = ["business-register", "health-facilities"];
-  const original = current.catalogue.starters.find(row => row.id === "guarantees-of-origin");
   const pilot = incoming.starters.find(row => row.id === "professional-licensing");
   const { marketplaceImport } = current.catalogue;
   marketplaceImport.promotedIds = (marketplaceImport.promotedIds ?? []).filter(id => !ids.includes(id));
@@ -62,10 +70,10 @@ function promotionFixture() {
     const row = incoming.starters.find(row => row.id === id);
     const local = current.catalogue.starters.find(row => row.id === id);
     local.format = "template";
-    local.source = original.source;
+    local.source = conversionSource(pilot);
     row.format = "project";
     row.valuesKeys = [];
-    row.source = { ...original.source, breg: pilot.source.breg };
+    row.source = conversionSource(pilot);
     row.download.sha256 = digest(id);
   }
   return { current, incoming, ids };
@@ -78,7 +86,8 @@ function sync(current, incoming, promote) {
 
 test("explicit promotions preserve routes, retain prior conversions and reject a later downgrade", () => {
   const { current, incoming, ids } = promotionFixture();
-  const retained = structuredClone(current.downloads["guarantees-of-origin"]);
+  const [previous] = current.catalogue.marketplaceImport.promotedIds;
+  const retained = structuredClone(current.downloads[previous]);
   const projects = sync(current, incoming, ids.join(","));
   for (const id of ids) {
     assert.equal(projects.get(id).id, id);
@@ -87,7 +96,7 @@ test("explicit promotions preserve routes, retain prior conversions and reject a
     assert.equal(current.downloads[id].source.publicschema.selectionSha256, undefined);
     assert.ok(current.catalogue.marketplaceImport.promotedIds.includes(id));
   }
-  assert.deepEqual(current.downloads["guarantees-of-origin"].sha256, retained.sha256);
+  assert.deepEqual(current.downloads[previous].sha256, retained.sha256);
   const result = structuredClone(current);
   sync(current, incoming);
   assert.deepEqual(current, result);
@@ -136,7 +145,7 @@ function finalBatch() {
       if (collection[key]) collection[key] = collection[key].map(value => value === id ? old : value);
     }
   }
-  const source = incoming.starters.find(row => row.id === "guarantees-of-origin").source;
+  const source = conversionSource(incoming.starters.find(row => row.id === "professional-licensing"));
   const ids = [];
   for (const row of incoming.starters) {
     if (row.id === old) row.id = id;
@@ -186,8 +195,7 @@ test("a reviewed rebuild moves one conversion to its pinned selection and cannot
   const { marketplaceImport } = current.catalogue;
   const row = incoming.starters.find(entry => entry.id === id);
   const selected = incoming.starters.find(entry => entry.id === "professional-licensing");
-  const converted = incoming.starters.find(entry => entry.id === "guarantees-of-origin");
-  const original = structuredClone(converted.source);
+  const original = conversionSource(selected);
   current.catalogue.starters.find(entry => entry.id === id).source = original;
   if (!marketplaceImport.promotedIds.includes(id)) marketplaceImport.promotedIds.push(id);
   row.source = structuredClone(selected.source);

@@ -13,6 +13,7 @@ test("all 84 projects retain the reviewed source for their delivery method", () 
   assert.equal(catalogue.schemaVersion, 3);
   const promoted = new Set(catalogue.marketplaceImport.promotedIds ?? []);
   assert.ok(!promoted.has("taxpayer-registration"));
+  assert.ok(!promoted.has("statutory-organization-listings"));
   assert.equal(promoted.size, catalogue.starters.filter(row => !row.source.publicschema.selectionSha256).length);
   assert.equal(catalogue.starters.filter(row => row.format === "project").length, 84);
   assert.equal(catalogue.starters.filter(row => row.format === "template").length, 0);
@@ -29,6 +30,11 @@ test("all 84 projects retain the reviewed source for their delivery method", () 
         assert.ok(!Object.hasOwn(starter.source.publicschema, "selectionSha256"));
       } else {
         assert.match(starter.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/);
+        assert.ok(starter.summary.trim(), starter.id);
+        for (const item of [...starter.recordTypes, ...starter.actions]) {
+          assert.notEqual(item.label, item.id, starter.id);
+          assert.ok(item.description.trim(), starter.id + ": " + item.id);
+        }
       }
     }
     assert.equal(typeof starter.title, "string", `${starter.id}: title`);
@@ -44,6 +50,40 @@ test("all 84 projects retain the reviewed source for their delivery method", () 
   }
 
   assert.doesNotMatch(JSON.stringify(catalogue), privateRepository);
+});
+
+test("person registers include examples with their PublicSchema selection", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const id of [
+    "driver-licensing", "diplomatic-accreditation", "hunter-register",
+    "identity-documents", "learner-records", "voter-registration",
+  ]) {
+    const row = catalogue.starters.find(starter => starter.id === id);
+    assert.ok(!catalogue.marketplaceImport.promotedIds.includes(id), id);
+    assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
+    assert.equal(row.includes.clients, true, id);
+    assert.equal(row.includes.evidenceCompanion, id === "learner-records", id);
+  }
+});
+
+test("standalone decision registers keep submission separate from direct reads", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const id of [
+    "aircraft-register", "ship-register", "railway-registers",
+    "aviation-obstacles", "cooling-towers", "reservoirs",
+    "environmental-enforcement", "land-environmental-designations", "guarantees-of-origin",
+  ]) {
+    const row = catalogue.starters.find(starter => starter.id === id);
+    assert.ok(row.source.publicschema.selectionSha256, id);
+    assert.equal(row.actions.length, 1, id);
+    assert.equal(row.recordTypes.length, 1, id);
+    const recorder = row.accessProfiles.find(profile => profile.id === "recorder");
+    const reader = row.accessProfiles.find(profile => profile.id === "reader");
+    assert.deepEqual(recorder.actions, [row.actions[0].id], id);
+    assert.deepEqual(recorder.recordTypes, [], id);
+    assert.deepEqual(reader.actions, [], id);
+    assert.deepEqual(reader.recordTypes, [row.recordTypes[0].id], id);
+  }
 });
 
 test("register-family collections cover every starter exactly once", () => {

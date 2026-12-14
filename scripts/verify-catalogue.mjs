@@ -41,12 +41,17 @@ const expectedAssetPin = {
 };
 
 const selectionIds = new Set([
-  "address-building-register", "animal-breeding-organisations", "aquaculture-register",
-  "customs-trader-authorisations", "driver-licensing", "energy-provider-registrations",
-  "food-feed-authorisations", "immigration-sponsor-licences",
+  "address-building-register", "aircraft-register", "animal-breeding-organisations",
+  "aquaculture-register", "aviation-obstacles", "cooling-towers",
+  "customs-trader-authorisations", "diplomatic-accreditation", "driver-licensing",
+  "energy-provider-registrations", "environmental-enforcement", "food-feed-authorisations",
+  "guarantees-of-origin", "hunter-register", "identity-documents",
+  "immigration-sponsor-licences", "land-environmental-designations", "learner-records",
   "mining-cadastre", "pharmaceutical-operator-licensing", "premises-licences",
-  "professional-licensing", "road-transport-licensing", "spectrum-assignments",
-  "taxpayer-registration", "trade-authorizations", "trusted-lists",
+  "professional-licensing", "railway-registers", "reservoirs",
+  "road-transport-licensing", "ship-register", "spectrum-assignments",
+  "statutory-organization-listings", "taxpayer-registration", "trade-authorizations",
+  "trusted-lists", "voter-registration",
 ]);
 
 export function reviewedProjectIds(catalogue, promotedIds = catalogue.marketplaceImport.promotedIds ?? []) {

@@ -99,7 +99,7 @@ test("published artifact verification rejects ZIPs, private pointers, and privat
 test("mixed catalogue rejects project and template substitutions", () => {
   const drift = inputs();
   const project = drift.catalogue.starters.find(row => row.id === "professional-licensing");
-  project.source = drift.catalogue.starters.find(row => row.id === "guarantees-of-origin").source;
+  delete project.source.publicschema.selectionSha256;
   assert.throws(() => verifyCatalogueMetadata(drift), /professional-licensing/);
   const swapped = inputs();
   const row = swapped.catalogue.starters.find(s => s.format === "template") ?? swapped.catalogue.starters[0];
