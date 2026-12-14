@@ -3750,8 +3750,8 @@
       },
       "download": {
         "path": "content/downloads/learner-records-starter.zip",
-        "sha256": "6fbb5039826bb8830f75568b8c16250c233ef6ff89f29704952cb9dafb57195c",
-        "bytes": 156490
+        "sha256": "018d77d37c74461e453cb7651fd70b0daca3cac304c6c188450cfc402a776023",
+        "bytes": 156675
       }
     },
     {
@@ -20824,7 +20824,7 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "52c6382c4ff5d970b77bf5b3716a75de4e545e065febeb04021d969babce4293",
+    "projectCatalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
     "promotedIds": [
       "administrative-metadata-catalogue",
       "alerts-watchlist",
