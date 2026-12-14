@@ -677,8 +677,8 @@
     {
       "id": "emas-register",
       "title": "Environmental-management scheme (EMAS) register",
-      "task": "Record an organization scheme registration, environmental-statement assessment and certification with distinct competent body and environmental verifier. A certification requires a stored active registration and a passed assessment with the same organization, verifier, statement reference and scope.",
-      "summary": "Recorded EMAS scheme registrations, environmental-statement assessments and certifications.",
+      "task": "Record an organization’s registration, the assessment of a particular environmental statement and a certification for that scope. Each change of registration status retains a separate decision.",
+      "summary": "Register an organization under an environmental management scheme, record statement assessments and certifications, and retain each registration status decision.",
       "catalogueRows": [
         "R154"
       ],
@@ -700,8 +700,8 @@
       "recordTypes": [
         {
           "id": "organization",
-          "label": "Organization",
-          "description": "An organization recorded as the subject of an EMAS scheme registration.",
+          "label": "Registered organization",
+          "description": "An organization identified by its local registration file code.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 3,
@@ -729,8 +729,8 @@
         },
         {
           "id": "scheme-registration",
-          "label": "EMAS scheme registration",
-          "description": "The competent body's current recorded registration of one organization.",
+          "label": "Scheme registration",
+          "description": "The competent body’s recognition of one organization and its last recorded status.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 8,
@@ -794,8 +794,8 @@
         },
         {
           "id": "assessment",
-          "label": "Environmental-statement assessment",
-          "description": "A dated external assessment recorded for one organization, externally supplied statement reference and scope.",
+          "label": "Environmental statement assessment",
+          "description": "A verifier’s conclusion on one identified statement under the scheme requirements. Detailed findings are restricted to the recorder.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -872,7 +872,7 @@
         {
           "id": "registration-decision",
           "label": "Registration status decision",
-          "description": "An append-only record of a status assigned by the competent body.",
+          "description": "A decision by the competent body about a registration, recorded with the resulting status and decision date.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 7,
@@ -935,8 +935,8 @@
         },
         {
           "id": "certification",
-          "label": "Environmental-statement certification",
-          "description": "An externally issued certification recorded against an organization and externally supplied statement reference.",
+          "label": "Environmental statement certification",
+          "description": "A dated attestation for the scope of a passed assessment and an active registration.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 11,
@@ -1030,23 +1030,23 @@
       "actions": [
         {
           "id": "register-scheme-registration",
-          "label": "Record EMAS registration",
-          "description": "Record an organization and the competent body's externally decided initial registration."
+          "label": "Record a registration",
+          "description": "Create the organization, scheme registration and first status decision together."
         },
         {
           "id": "record-assessment",
-          "label": "Record statement assessment",
-          "description": "Record an environmental verifier's completed assessment and restricted findings."
+          "label": "Record a statement assessment",
+          "description": "Store the external verifier’s findings and result for the stated scope."
         },
         {
           "id": "record-registration-decision",
-          "label": "Record registration decision",
-          "description": "Apply an externally decided registration and retain its decision record."
+          "label": "Record a status decision",
+          "description": "Apply a decision to the selected revision and append the decision record in the same transaction."
         },
         {
           "id": "record-issued-certification",
-          "label": "Record issued certification",
-          "description": "Record an environmental verifier's certification against stored registration and assessment facts."
+          "label": "Record an issued certification",
+          "description": "Link the certification to its matching passed assessment and active registration."
         }
       ],
       "accessProfiles": [
@@ -1133,26 +1133,13 @@
           ],
           "actions": [],
           "recordTypes": [
-            "certification",
             "organization",
             "scheme-registration",
             "assessment",
-            "registration-decision"
+            "registration-decision",
+            "certification"
           ],
           "readableFields": {
-            "certification": [
-              "certification-number",
-              "organization",
-              "statement-reference",
-              "registration",
-              "assessment",
-              "verifier",
-              "scheme",
-              "scope",
-              "valid-from",
-              "valid-to",
-              "jurisdiction"
-            ],
             "organization": [
               "organization-code",
               "name",
@@ -1187,6 +1174,19 @@
               "authority",
               "decided-at",
               "jurisdiction"
+            ],
+            "certification": [
+              "certification-number",
+              "organization",
+              "statement-reference",
+              "registration",
+              "assessment",
+              "verifier",
+              "scheme",
+              "scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
             ]
           }
         }
@@ -1202,15 +1202,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "256d8a5308eca134271f36b4fc3f3f7584029b2ccf381363048fbdc07b88b466"
         }
       },
       "download": {
         "path": "content/downloads/emas-register-starter.zip",
-        "sha256": "e16ea535bb3e08b79bd894dc81b2e4228a848eb4a12183a835c84e9642dfd1f6",
-        "bytes": 145885
+        "sha256": "01d51c51bc790632cc960fdab7f5c1f5fb7e89d681ec52b4c3fb182ce7bcfdfb",
+        "bytes": 185899
       }
     },
     {
@@ -4399,8 +4400,8 @@
     {
       "id": "medical-device-actors-certificates",
       "title": "Medical-device economic operators and certificates",
-      "task": "Record a device economic operator and an externally issued certificate covering one identified device family.",
-      "summary": "Record a device economic operator and an externally issued certificate covering one identified device family.",
+      "task": "Record an economic operator and a certification for one identified device family. A recorder can also file a supplied copy of the certificate without modifying the certification.",
+      "summary": "Record economic operators and the certifications they supply for identified device families. File an issued certificate separately when a copy is available.",
       "catalogueRows": [
         "R083",
         "R084"
@@ -4423,8 +4424,8 @@
       "recordTypes": [
         {
           "id": "organization",
-          "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "label": "Economic operator",
+          "description": "A named organization linked to one or more device certifications.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -4464,8 +4465,8 @@
         },
         {
           "id": "device-certificate",
-          "label": "Device certificate",
-          "description": "A recorded certificate for one externally identified device family.",
+          "label": "Device family certification",
+          "description": "A conformance attestation from a certifying organization for a single identified device family.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -4541,8 +4542,8 @@
         },
         {
           "id": "supporting-document-filing",
-          "label": "Supporting document filing",
-          "description": "A supplied certificate document filed against an existing device-certificate; no authenticity or approval conclusion.",
+          "label": "Certificate filing",
+          "description": "A separate index of a retained certificate copy submitted against a known certification.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 4,
@@ -4584,18 +4585,18 @@
       "actions": [
         {
           "id": "record-organization",
-          "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "label": "Record an operator",
+          "description": "Add an organization identified by its record code."
         },
         {
           "id": "record-device-certificate",
-          "label": "Record device certificate",
-          "description": "Record externally supplied device certificate facts without deciding the external process."
+          "label": "Record a device certification",
+          "description": "Link the issued certification to an existing economic operator and retain the external device family identifier."
         },
         {
           "id": "add-supporting-document",
-          "label": "Add a certificate document",
-          "description": "File one supplied certificate document against an existing device-certificate without changing it."
+          "label": "File a certificate copy",
+          "description": "Retain a supplied document and index it against an existing certification in this jurisdiction."
         }
       ],
       "accessProfiles": [
@@ -4690,15 +4691,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "98a8da7e9b2a5614eb5f93cbb5c71fcad1295a0df505afb917875e987108f0ca"
         }
       },
       "download": {
         "path": "content/downloads/medical-device-actors-certificates-starter.zip",
-        "sha256": "92e74168b3460a352ec5632c675dbf22933d4f2c6d1f1090736da9f7ac41204d",
-        "bytes": 136250
+        "sha256": "3e7e24993e877ac19f59c387d5eac7dec7fae01dca5d6ea00c16acba36674f94",
+        "bytes": 135274
       }
     },
     {
@@ -9255,8 +9257,8 @@
     {
       "id": "land-parcels",
       "title": "Cadastre and land rights",
-      "task": "Record who holds which rights over a local administrative tenure unit, with an exact fractional share, the latest recorded source status, and the asserted period.",
-      "summary": "A register of who holds which rights over an administrative tenure unit, with the share, the recorded status and the period.",
+      "task": "Record a source assertion about a holder’s exact share of a right over an administrative tenure unit. Retain the source and effective date when the reported status changes.",
+      "summary": "Record a source assertion about a holder’s exact share of a right over an administrative tenure unit. Retain the source and effective date when the reported status changes.",
       "catalogueRows": [
         "R093",
         "R094",
@@ -9285,7 +9287,7 @@
         {
           "id": "tenure-unit",
           "label": "Tenure unit",
-          "description": "A local administrative unit over which this authority records uniform tenure rights.",
+          "description": "One administrative unit for which rights are uniform. The unit does not describe surveyed geometry.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 3,
@@ -9313,8 +9315,8 @@
         },
         {
           "id": "tenure-holder",
-          "label": "Local tenure holder",
-          "description": "A minimally identified local person, organization, or group used only to link tenure assertions.",
+          "label": "Tenure holder",
+          "description": "One local person, organization or group named as a holder in a tenure assertion.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 4,
@@ -9349,7 +9351,7 @@
         {
           "id": "parcel-right",
           "label": "Tenure assertion",
-          "description": "A source-backed assertion that one local holder has a stated share of a right over one administrative tenure unit.",
+          "description": "A recorded assertion linking one local holder to an exact share of a right over a tenure unit.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 12,
@@ -9445,32 +9447,32 @@
         {
           "id": "record-tenure-unit",
           "label": "Record tenure unit",
-          "description": "Record the minimal local administrative unit used by tenure assertions."
+          "description": "Identify one unit by a stable code and a correctable display name."
         },
         {
           "id": "correct-tenure-unit-name",
           "label": "Correct tenure unit name",
-          "description": "Correct only the display name of one known tenure unit."
+          "description": "Correct only the display name after confirming the current revision. Preserve the original code and links."
         },
         {
           "id": "record-tenure-holder",
-          "label": "Record local holder",
-          "description": "Record a minimal local holder for reuse across tenure assertions."
+          "label": "Record tenure holder",
+          "description": "Identify a holder by a stable code, local kind and display name."
         },
         {
           "id": "correct-tenure-holder-name",
-          "label": "Correct local holder name",
-          "description": "Correct only the display name of one known local holder."
+          "label": "Correct tenure holder name",
+          "description": "Correct only the display name after confirming the current revision. Preserve the original code and links."
         },
         {
           "id": "record-parcel-right",
           "label": "Record tenure assertion",
-          "description": "Record an assertion already established by an authoritative source."
+          "description": "Record a right for a known unit and holder with the exact fraction, source and asserted period."
         },
         {
           "id": "record-parcel-right-status",
-          "label": "Record tenure assertion status",
-          "description": "Record a later source status or correct the currently recorded source status with provenance."
+          "label": "Record the source status",
+          "description": "Store the latest status, its source-effective day and provenance on the selected revision. Keep the asserted share and period."
         }
       ],
       "accessProfiles": [
@@ -9570,22 +9572,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "0f907fbc31a9c1e74d6e3d776a09aae63d2aff57a4ca0f653216cb83ff4a4aaf"
         }
       },
       "download": {
         "path": "content/downloads/land-parcels-starter.zip",
-        "sha256": "7d7d6ac11ecb05c349b844a50adc1fafc4ef33f44db264beb2bd37d2c95ffa3c",
-        "bytes": 175634
+        "sha256": "989d1483aff75397c13bfca50bb16c31ff9c72d098e9c9fba4ec27fa0b3f1355",
+        "bytes": 168339
       }
     },
     {
       "id": "farmer-registry",
       "title": "Farmer registry and agricultural holdings",
-      "task": "Record a local person, organization or informal group as a registrant, record the farms used by the administrative process, then record which registrant was recognized as the farmer of each farm for a stated purpose. The registrar supplies facts accepted by an external process. The Base Registry Engine preserves them; it does not decide who qualifies, prove identity, establish land rights, or infer programme eligibility.",
-      "summary": "A register of farms and of the persons, organizations or groups registered as the farmer of each, for a stated purpose.",
+      "task": "Record a farmer recognition linking a person, organization or informal group to one farm for a stated purpose and period. One registrant can have several registrations.",
+      "summary": "Record a farmer recognition linking a person, organization or informal group to one farm for a stated purpose and period. One registrant can have several registrations.",
       "catalogueRows": [
         "R113",
         "R114",
@@ -9611,7 +9614,7 @@
         {
           "id": "registrant",
           "label": "Registrant",
-          "description": "A minimal local person, organization or informal group display record.",
+          "description": "One locally identified person, organization or informal group named in agricultural records.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 4,
@@ -9646,7 +9649,7 @@
         {
           "id": "farm",
           "label": "Farm",
-          "description": "A named agricultural holding recorded independently of its holder.",
+          "description": "An agricultural holding under one management, recorded independently of the farmer.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 4,
@@ -9681,7 +9684,7 @@
         {
           "id": "farmer-registration",
           "label": "Farmer registration",
-          "description": "A formal farmer recognition linked to one local registrant and one recorded farm.",
+          "description": "Recognition supplied by an authority for one registrant and one farm.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
@@ -9759,27 +9762,27 @@
         {
           "id": "record-registrant",
           "label": "Record registrant",
-          "description": "Record a minimal local person, organization or informal group for reuse in farmer registrations."
+          "description": "Add a local code, kind and display name for a registrant."
         },
         {
           "id": "correct-registrant-name",
           "label": "Correct registrant name",
-          "description": "Correct one known registrant display name without changing its code or kind."
+          "description": "Correct only the display name after confirming the current revision. Preserve the original code and links."
         },
         {
           "id": "record-farm",
           "label": "Record farm",
-          "description": "Record externally supplied farm facts without deciding the external process."
+          "description": "Add one named holding and its source reference."
         },
         {
           "id": "correct-farm-name",
           "label": "Correct farm name",
-          "description": "Correct one known farm display name without changing its code or provenance."
+          "description": "Correct only the display name after confirming the current revision. Preserve the original code and links."
         },
         {
           "id": "record-farmer-registration",
           "label": "Record farmer registration",
-          "description": "Record externally supplied farmer registration facts without deciding the external process."
+          "description": "Record an existing recognition against the chosen registrant and farm for the supplied period."
         }
       ],
       "accessProfiles": [
@@ -9875,15 +9878,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "a24962b003501a999f8da7d73a70cf46ad664e2b8d16b57120867fd90c9a5886"
         }
       },
       "download": {
         "path": "content/downloads/farmer-registry-starter.zip",
-        "sha256": "6f70ebb4dfe8a1b6a7517bae888c6e73ca4a790d2b4ad6cf9b1054cb94f34974",
-        "bytes": 150485
+        "sha256": "6291dcd1aa95e7547768581f58cc751cf84d997f7df8c9682084da351e81763c",
+        "bytes": 134942
       }
     },
     {
@@ -13720,8 +13724,8 @@
     {
       "id": "food-business-establishments",
       "title": "Food business establishments",
-      "task": "Record a food business operator, its establishment and a registration for that establishment.",
-      "summary": "Record a food business operator, its establishment and a registration for that establishment.",
+      "task": "Record an operator, the food establishment it runs and a registration granted to that establishment.",
+      "summary": "Record who operates a food establishment and the registration granted for that establishment.",
       "catalogueRows": [
         "R129",
         "R130"
@@ -13745,7 +13749,7 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "An organization identified by a local code, with its name and any supplied formation date.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -13786,13 +13790,19 @@
         {
           "id": "food-establishment",
           "label": "Food establishment",
-          "description": "A local operational food establishment linked to its recorded operator.",
+          "description": "A named food establishment with its address reference, activity category and recorded operator.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 7,
+          "fieldCount": 8,
           "fields": [
             {
               "id": "record-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -13845,7 +13855,7 @@
         {
           "id": "establishment-registration",
           "label": "Establishment registration",
-          "description": "A recorded administrative recognition of the food establishment.",
+          "description": "The purpose and period of one administrative recognition of a food establishment.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 8,
@@ -13911,18 +13921,18 @@
       "actions": [
         {
           "id": "record-organization",
-          "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "label": "Record an organization",
+          "description": "Enter the organization before referencing it from a food establishment."
         },
         {
           "id": "record-food-establishment",
-          "label": "Record food establishment",
-          "description": "Record externally supplied food establishment facts without deciding the external process."
+          "label": "Record a food establishment",
+          "description": "Link the establishment to its operating organization and record the activity performed there."
         },
         {
           "id": "record-establishment-registration",
-          "label": "Record establishment registration",
-          "description": "Record externally supplied establishment registration facts without deciding the external process."
+          "label": "Record an establishment registration",
+          "description": "Enter the registration granted by the configured authority for the specified establishment."
         }
       ],
       "accessProfiles": [
@@ -14025,22 +14035,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "f6cb1bd3724d02b3b7b09039a877ba6e551c69ea8b76311559c394edd5f6f5c2"
         }
       },
       "download": {
         "path": "content/downloads/food-business-establishments-starter.zip",
-        "sha256": "ca74e7f240ca11a782e0662713d266089dc1cf25bcfb1e0030c84b1abab54913",
-        "bytes": 102599
+        "sha256": "51e80acd8f38d1b330bdab8b3af7cf3fed3991ed0906d03f7749d436e92cbf96",
+        "bytes": 143751
       }
     },
     {
       "id": "insolvency-and-inhibitions",
       "title": "Insolvency and restrictions on dealing",
-      "task": "This starter records an opened court-supervised insolvency proceeding over an identified debtor. It also records a restriction or inhibition on dealing with identified property, with an optional proceeding link when the measure arises from a recorded insolvency. This permits standalone noninsolvency inhibitions. The registry records the supplied facts and later lift or end. It does not decide whether a measure should be imposed, lifted, or treated as legally effective.",
-      "summary": "Records externally decided insolvency proceedings, property dealing restrictions and inhibitions, and their closures, lifts or ends.",
+      "task": "Record the opening and closure of insolvency proceedings. Track restrictions on dealings with property, including independent inhibitions.",
+      "summary": "Record the opening and closure of insolvency proceedings. Track restrictions on dealings with property, including independent inhibitions.",
       "catalogueRows": [
         "R236",
         "R243"
@@ -14065,13 +14076,19 @@
         {
           "id": "insolvency-proceeding",
           "label": "Insolvency proceeding",
-          "description": "Records an opened court-supervised insolvency proceeding over an identified debtor.",
+          "description": "A proceeding affecting one debtor, with its court, trustee and any estimate of when it will close.",
           "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "proceeding-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -14148,13 +14165,19 @@
         {
           "id": "property-dealing-restriction",
           "label": "Property dealing restriction",
-          "description": "Records an externally imposed restriction or inhibition on dealing with identified property, optionally linked to an insolvency proceeding.",
+          "description": "A reported restriction or inhibition affecting one property, optionally associated with an insolvency proceeding.",
           "mutationMode": "mutable",
           "classification": "restricted",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "restriction-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -14191,15 +14214,15 @@
               "classification": "restricted"
             },
             {
-              "id": "ended-on",
-              "type": "date",
-              "required": false,
-              "classification": "restricted"
-            },
-            {
               "id": "source-reference",
               "type": "string",
               "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "ended-on",
+              "type": "date",
+              "required": false,
               "classification": "restricted"
             },
             {
@@ -14233,27 +14256,27 @@
         {
           "id": "record-insolvency-proceeding",
           "label": "Record insolvency proceeding",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "description": "A proceeding affecting one debtor, with its court, trustee and any estimate of when it will close."
         },
         {
           "id": "record-insolvency-proceeding-closure",
-          "label": "Record insolvency proceeding closure",
-          "description": "Record an externally supplied closure without determining discharge, annulment, or legal effect."
+          "label": "Record an actual closure",
+          "description": "Set the status to closed once. Preserve the original entry and restrict the source reference."
         },
         {
           "id": "record-property-dealing-restriction",
           "label": "Record property dealing restriction",
-          "description": "Record an externally imposed restriction or inhibition over identified property, with an optional proceeding link."
+          "description": "A reported restriction or inhibition affecting one property, optionally associated with an insolvency proceeding."
         },
         {
           "id": "record-property-dealing-restriction-lift",
-          "label": "Record property dealing restriction lift",
-          "description": "Record an externally supplied lift without determining its legal effect."
+          "label": "Record the lifting of a restriction",
+          "description": "Set the status to lifted once. Preserve the original entry and restrict the source reference."
         },
         {
           "id": "record-property-dealing-restriction-end",
-          "label": "Record property dealing restriction end",
-          "description": "Record an externally supplied end without determining its legal effect."
+          "label": "Record the end of a restriction",
+          "description": "Set the status to ended once. Preserve the original entry and restrict the source reference."
         }
       ],
       "accessProfiles": [
@@ -14327,15 +14350,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "06c4514d658c78303ef8bb9fb8262568aad8e29fa1eb5b0b2da283a96e1436f9"
         }
       },
       "download": {
         "path": "content/downloads/insolvency-and-inhibitions-starter.zip",
-        "sha256": "d904d09c94f78869108506863bdee2bfbaff677e4b4332b82362d37f2d336094",
-        "bytes": 150643
+        "sha256": "79d1c657cc1e90ee2e727310197e48cf4fa4a4c58d8b0e1f59abe74484a4b03e",
+        "bytes": 173159
       }
     },
     {
@@ -16320,8 +16344,8 @@
     {
       "id": "collateral-interests",
       "title": "Security interests and assignments of claims",
-      "task": "This starter records a registered security interest over identified or described movable collateral. It also records an externally supplied assignment of an identified claim, with an optional link when that claim relates to a recorded security interest. A notice does not prove ownership, debt amount, priority, enforceability, or current possession.",
-      "summary": "Records registered movable security interests and assignments of identified claims, including their later discharges or ends.",
+      "task": "Record a movable security interest and its discharge. Track assignments of claims with or without a link to an interest.",
+      "summary": "Record a movable security interest and its discharge. Track assignments of claims with or without a link to an interest.",
       "catalogueRows": [
         "R237",
         "R238"
@@ -16346,16 +16370,22 @@
         {
           "id": "movable-security-interest",
           "label": "Movable security interest",
-          "description": "Records a registered security interest over identified or described movable collateral.",
+          "description": "A registration of an interest over described movable collateral, with its reported priority and term.",
           "mutationMode": "mutable",
           "classification": "public",
-          "fieldCount": 13,
+          "fieldCount": 14,
           "fields": [
             {
               "id": "registration-code",
               "type": "string",
               "required": true,
               "classification": "public"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "secured-party-uri",
@@ -16435,16 +16465,22 @@
         {
           "id": "claim-assignment",
           "label": "Claim assignment",
-          "description": "Records an externally supplied assignment of an identified claim, optionally associated with a registered security interest.",
+          "description": "A reported assignment of a claim between two parties, optionally associated with a registered security interest.",
           "mutationMode": "mutable",
           "classification": "public",
-          "fieldCount": 13,
+          "fieldCount": 14,
           "fields": [
             {
               "id": "assignment-code",
               "type": "string",
               "required": true,
               "classification": "public"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "security-interest",
@@ -16490,16 +16526,16 @@
               "classification": "public"
             },
             {
-              "id": "ended-on",
-              "type": "date",
-              "required": false,
-              "classification": "public"
-            },
-            {
               "id": "source-reference",
               "type": "string",
               "required": true,
               "classification": "restricted"
+            },
+            {
+              "id": "ended-on",
+              "type": "date",
+              "required": false,
+              "classification": "public"
             },
             {
               "id": "end-source-reference",
@@ -16531,23 +16567,23 @@
       "actions": [
         {
           "id": "record-security-interest",
-          "label": "Record security interest",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record movable security interest",
+          "description": "A registration of an interest over described movable collateral, with its reported priority and term."
         },
         {
           "id": "record-security-interest-discharge",
-          "label": "Record security interest discharge",
-          "description": "Record an externally supplied discharge without changing the original registration facts."
+          "label": "Record a discharge",
+          "description": "Set the status to discharged once. Preserve the original entry and restrict the source reference."
         },
         {
           "id": "record-claim-assignment",
           "label": "Record claim assignment",
-          "description": "Record externally supplied assignment facts without deciding ownership, priority, or enforceability."
+          "description": "A reported assignment of a claim between two parties, optionally associated with a registered security interest."
         },
         {
           "id": "record-claim-assignment-end",
-          "label": "Record claim assignment end",
-          "description": "Record an externally supplied end date without changing the original claim, parties, or assignment dates."
+          "label": "Record the end of an assignment",
+          "description": "Set the status to ended once. Preserve the original entry and restrict the source reference."
         }
       ],
       "accessProfiles": [
@@ -16623,15 +16659,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "795c858e3203d089fa206c13fea74b4f04803b861a0d445e3e3b2bb9d00483ef"
         }
       },
       "download": {
         "path": "content/downloads/collateral-interests-starter.zip",
-        "sha256": "2b6d9fdf98b16795c3d92616c140af0d1af612c37ec17e3afe5423c8fa278782",
-        "bytes": 167452
+        "sha256": "a959cbea6df76b57d8f23f7064fda12d6db97094e3323d7df820bd624002437d",
+        "bytes": 189134
       }
     },
     {
@@ -20700,8 +20737,8 @@
     {
       "id": "statistical-business-register",
       "title": "Statistical business register",
-      "task": "Record an organization and a dated statistical-unit classification.",
-      "summary": "Record an organization and a dated statistical-unit classification.",
+      "task": "Record a named organization and the activity classification and size band of a statistical unit on a reference date.",
+      "summary": "Record a statistical unit’s activity and size on a reference date and link the unit to its organization.",
       "catalogueRows": [
         "R034"
       ],
@@ -20724,7 +20761,7 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "An organization identified by a local code, with its name and any supplied formation date.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -20765,13 +20802,19 @@
         {
           "id": "statistical-unit",
           "label": "Statistical unit",
-          "description": "A local statistical observation unit linked to the recorded organization.",
+          "description": "A dated activity classification and size band for one enterprise or local unit.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 9,
+          "fieldCount": 10,
           "fields": [
             {
               "id": "record-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -20837,13 +20880,13 @@
       "actions": [
         {
           "id": "record-organization",
-          "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "label": "Record an organization",
+          "description": "Enter the organization before referencing it from a statistical unit."
         },
         {
           "id": "record-statistical-unit",
-          "label": "Record statistical unit",
-          "description": "Record externally supplied statistical unit facts without deciding the external process."
+          "label": "Record a statistical unit",
+          "description": "Link a unit to its organization and record its classification on the reference date."
         }
       ],
       "accessProfiles": [
@@ -20928,15 +20971,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "1df217da5514a61cbbb65d5c75e46555fcde148009b4f75ccf8f763db8294eee"
         }
       },
       "download": {
         "path": "content/downloads/statistical-business-register-starter.zip",
-        "sha256": "7f490ef21b5259b2d562a667e418c0fdd63aecbf72f7bf7bf1e3c823627f9fc3",
-        "bytes": 78242
+        "sha256": "97f4d4c62aa9f40014f442d280d02b9be66a68592ebfe6d5d6dcf569edcf52eb",
+        "bytes": 102144
       }
     },
     {
@@ -24027,32 +24071,25 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "51f7350a14fd5dc01b3b0899f70402676175d40457a7b1d803c42c5802432c09",
+    "projectCatalogueSha256": "ab8001f78699e0c1e8b62d1ca47609dda760c23886e12ab4a72cfbb1592d4ad9",
     "promotedIds": [
       "alerts-watchlist",
       "animal-health-status",
       "beneficial-ownership",
       "business-register",
-      "collateral-interests",
       "companion-animals",
       "contact-preferences",
       "criminal-records",
       "donation-preferences-directives",
       "education-institutions",
-      "emas-register",
       "environmental-permits",
-      "farmer-registry",
       "financial-services-register",
       "firearms-possessors",
-      "food-business-establishments",
       "forestry-register",
       "health-facilities",
       "immigration-status",
       "industrial-property-rights",
-      "insolvency-and-inhibitions",
-      "land-parcels",
       "livestock-movement",
-      "medical-device-actors-certificates",
       "planning-register",
       "plant-protection-products",
       "population-register",
@@ -24065,7 +24102,6 @@
       "representation-mandates",
       "seed-certification",
       "social-insurance-contributors",
-      "statistical-business-register",
       "supplier-prequalification",
       "vehicle-titles"
     ]

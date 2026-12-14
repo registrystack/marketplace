@@ -110,6 +110,33 @@ test("curated updates preserve the separate recording and reading roles", () => 
   }
 });
 
+test("linked registers preserve coverage without granting Actions to readers", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const [id, [records, actions]] of Object.entries({
+    "collateral-interests": [2, 4],
+    "insolvency-and-inhibitions": [2, 5],
+    "statistical-business-register": [2, 2],
+    "food-business-establishments": [3, 3],
+    "farmer-registry": [3, 5],
+    "land-parcels": [3, 6],
+    "medical-device-actors-certificates": [3, 3],
+    "emas-register": [5, 4],
+  })) {
+    const row = catalogue.starters.find(item => item.id === id);
+    assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
+    assert.equal(row.recordTypes.length, records, id);
+    assert.equal(row.actions.length, actions, id);
+    const reader = row.accessProfiles.find(p => p.id === (id === "emas-register" ? "registry-checker" : "reader"));
+    assert.deepEqual(reader.actions, [], id);
+    assert.equal(row.includes.clients, ["farmer-registry", "land-parcels"].includes(id), id);
+    if (id === "land-parcels") assert.ok(!reader.recordTypes.includes("tenure-holder"));
+    if (id === "medical-device-actors-certificates") assert.ok(!reader.recordTypes.includes("supporting-document-filing"));
+    for (const fields of Object.values(reader.readableFields)) {
+      assert.ok(!fields.includes("register-uri"), id);
+    }
+  }
+});
+
 test("register-family collections cover every starter exactly once", () => {
   const catalogue = readJson("data/starter-catalogue.json");
   const collections = readJson("data/collections.json");
