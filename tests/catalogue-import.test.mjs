@@ -72,6 +72,9 @@ test("standalone decision registers keep submission separate from direct reads",
     "aircraft-register", "ship-register", "railway-registers",
     "aviation-obstacles", "cooling-towers", "reservoirs",
     "environmental-enforcement", "land-environmental-designations", "guarantees-of-origin",
+    "central-credit-register", "registered-legal-instruments", "clinical-trials",
+    "energy-performance-certificates", "property-valuations",
+    "administrative-metadata-catalogue", "tax-regime-catalogue",
   ]) {
     const row = catalogue.starters.find(starter => starter.id === id);
     assert.ok(row.source.publicschema.selectionSha256, id);

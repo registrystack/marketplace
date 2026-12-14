@@ -41,17 +41,19 @@ const expectedAssetPin = {
 };
 
 const selectionIds = new Set([
-  "address-building-register", "aircraft-register", "animal-breeding-organisations",
-  "aquaculture-register", "aviation-obstacles", "cooling-towers",
+  "address-building-register", "administrative-metadata-catalogue", "aircraft-register",
+  "animal-breeding-organisations", "aquaculture-register", "aviation-obstacles",
+  "central-credit-register", "clinical-trials", "cooling-towers",
   "customs-trader-authorisations", "diplomatic-accreditation", "driver-licensing",
-  "energy-provider-registrations", "environmental-enforcement", "food-feed-authorisations",
-  "guarantees-of-origin", "hunter-register", "identity-documents",
-  "immigration-sponsor-licences", "land-environmental-designations", "learner-records",
-  "mining-cadastre", "pharmaceutical-operator-licensing", "premises-licences",
-  "professional-licensing", "railway-registers", "reservoirs",
+  "energy-performance-certificates", "energy-provider-registrations", "environmental-enforcement",
+  "food-feed-authorisations", "guarantees-of-origin", "hunter-register",
+  "identity-documents", "immigration-sponsor-licences", "land-environmental-designations",
+  "learner-records", "mining-cadastre", "pharmaceutical-operator-licensing",
+  "premises-licences", "professional-licensing", "property-valuations",
+  "railway-registers", "registered-legal-instruments", "reservoirs",
   "road-transport-licensing", "ship-register", "spectrum-assignments",
-  "statutory-organization-listings", "taxpayer-registration", "trade-authorizations",
-  "trusted-lists", "voter-registration",
+  "statutory-organization-listings", "tax-regime-catalogue", "taxpayer-registration",
+  "trade-authorizations", "trusted-lists", "voter-registration",
 ]);
 
 export function reviewedProjectIds(catalogue, promotedIds = catalogue.marketplaceImport.promotedIds ?? []) {

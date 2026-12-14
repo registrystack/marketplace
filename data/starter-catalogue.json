@@ -210,7 +210,13 @@
           ],
           "recordTypes": [
             "assessment"
-          ]
+          ],
+          "readableFields": {
+            "assessment": [
+              "assessment-code",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -223,7 +229,22 @@
           "actions": [],
           "recordTypes": [
             "certification"
-          ]
+          ],
+          "readableFields": {
+            "certification": [
+              "certificate-code",
+              "certified-subject",
+              "certifying-organization",
+              "certification-scheme",
+              "certification-scope",
+              "recorded-status",
+              "source-effective-on",
+              "valid-from",
+              "valid-to",
+              "assessment",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -236,7 +257,13 @@
           "actions": [],
           "recordTypes": [
             "certification"
-          ]
+          ],
+          "readableFields": {
+            "certification": [
+              "certificate-code",
+              "recorded-status"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -550,7 +577,43 @@
             "microchip",
             "microchip-assignment",
             "keeper-responsibility"
-          ]
+          ],
+          "readableFields": {
+            "animal": [
+              "animal-code",
+              "name",
+              "species",
+              "latest-recorded-keeper",
+              "jurisdiction"
+            ],
+            "keeper": [
+              "keeper-code",
+              "given-name",
+              "family-name",
+              "phone-number",
+              "email-address",
+              "jurisdiction"
+            ],
+            "microchip": [
+              "microchip-number",
+              "identifier-scheme",
+              "jurisdiction"
+            ],
+            "microchip-assignment": [
+              "microchip",
+              "animal",
+              "assigned-on",
+              "jurisdiction"
+            ],
+            "keeper-responsibility": [
+              "animal",
+              "keeper",
+              "role",
+              "start-date",
+              "end-date",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "finder",
@@ -563,7 +626,12 @@
           "actions": [],
           "recordTypes": [
             "microchip"
-          ]
+          ],
+          "readableFields": {
+            "microchip": [
+              "microchip-number"
+            ]
+          }
         },
         {
           "id": "statistics-reader",
@@ -576,7 +644,12 @@
           "actions": [],
           "recordTypes": [
             "animal"
-          ]
+          ],
+          "readableFields": {
+            "animal": [
+              "species"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -997,7 +1070,58 @@
             "assessment",
             "registration-decision",
             "certification"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "jurisdiction"
+            ],
+            "scheme-registration": [
+              "registration-number",
+              "organization",
+              "status",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "assessment": [
+              "assessment-code",
+              "organization",
+              "statement-reference",
+              "scope",
+              "requirements",
+              "verifier",
+              "assessment-date",
+              "outcome",
+              "findings",
+              "jurisdiction"
+            ],
+            "registration-decision": [
+              "decision-code",
+              "organization",
+              "registration",
+              "status",
+              "authority",
+              "decided-at",
+              "jurisdiction"
+            ],
+            "certification": [
+              "certification-number",
+              "organization",
+              "statement-reference",
+              "registration",
+              "assessment",
+              "verifier",
+              "scheme",
+              "scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "registry-checker",
@@ -1014,7 +1138,57 @@
             "scheme-registration",
             "assessment",
             "registration-decision"
-          ]
+          ],
+          "readableFields": {
+            "certification": [
+              "certification-number",
+              "organization",
+              "statement-reference",
+              "registration",
+              "assessment",
+              "verifier",
+              "scheme",
+              "scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "organization": [
+              "organization-code",
+              "name",
+              "jurisdiction"
+            ],
+            "scheme-registration": [
+              "registration-number",
+              "organization",
+              "status",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "assessment": [
+              "assessment-code",
+              "organization",
+              "statement-reference",
+              "scope",
+              "requirements",
+              "verifier",
+              "assessment-date",
+              "outcome",
+              "jurisdiction"
+            ],
+            "registration-decision": [
+              "decision-code",
+              "organization",
+              "registration",
+              "status",
+              "authority",
+              "decided-at",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -1185,7 +1359,14 @@
           ],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -1198,7 +1379,18 @@
           "actions": [],
           "recordTypes": [
             "identity-document"
-          ]
+          ],
+          "readableFields": {
+            "identity-document": [
+              "document-number",
+              "document-type",
+              "issued-to",
+              "issuing-authority",
+              "issue-date",
+              "expiry-date",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -1584,7 +1776,52 @@
             "assessment",
             "standing-decision",
             "certificate"
-          ]
+          ],
+          "readableFields": {
+            "supplier": [
+              "supplier-code",
+              "name",
+              "jurisdiction"
+            ],
+            "supplier-standing": [
+              "standing-code",
+              "supplier",
+              "status",
+              "jurisdiction"
+            ],
+            "assessment": [
+              "assessment-code",
+              "supplier",
+              "scope",
+              "requirements",
+              "authority",
+              "assessment-date",
+              "outcome",
+              "findings",
+              "jurisdiction"
+            ],
+            "standing-decision": [
+              "decision-code",
+              "supplier",
+              "standing",
+              "status",
+              "authority",
+              "decided-at",
+              "jurisdiction"
+            ],
+            "certificate": [
+              "certificate-number",
+              "supplier",
+              "standing",
+              "assessment",
+              "authority",
+              "scheme",
+              "scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "verifier",
@@ -1601,7 +1838,51 @@
             "supplier-standing",
             "assessment",
             "standing-decision"
-          ]
+          ],
+          "readableFields": {
+            "certificate": [
+              "certificate-number",
+              "supplier",
+              "standing",
+              "assessment",
+              "authority",
+              "scheme",
+              "scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "supplier": [
+              "supplier-code",
+              "name",
+              "jurisdiction"
+            ],
+            "supplier-standing": [
+              "standing-code",
+              "supplier",
+              "status",
+              "jurisdiction"
+            ],
+            "assessment": [
+              "assessment-code",
+              "supplier",
+              "scope",
+              "requirements",
+              "authority",
+              "assessment-date",
+              "outcome",
+              "jurisdiction"
+            ],
+            "standing-decision": [
+              "decision-code",
+              "supplier",
+              "standing",
+              "status",
+              "authority",
+              "decided-at",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -1616,7 +1897,18 @@
             "certificate",
             "supplier-standing",
             "assessment"
-          ]
+          ],
+          "readableFields": {
+            "certificate": [
+              "certificate-number"
+            ],
+            "supplier-standing": [
+              "supplier"
+            ],
+            "assessment": [
+              "supplier"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -1807,7 +2099,12 @@
           ],
           "recordTypes": [
             "organization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -1821,7 +2118,25 @@
           "recordTypes": [
             "organization",
             "tax-registration"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "tax-registration": [
+              "registration-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "registration-purpose",
+              "tax-type",
+              "valid-from",
+              "valid-to"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -2366,7 +2681,75 @@
             "person-letting-authorization",
             "letting-agent-registration",
             "shared-housing-licence"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "dwelling": [
+              "record-code",
+              "building-unit-reference",
+              "address-reference",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "letting-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "dwelling",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "person": [
+              "record-code",
+              "name",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "person-letting-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "dwelling",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "letting-agent-registration": [
+              "record-code",
+              "organization",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "shared-housing-licence": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "dwelling",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -2385,7 +2768,68 @@
             "person-letting-authorization",
             "letting-agent-registration",
             "shared-housing-licence"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "dwelling": [
+              "record-code",
+              "building-unit-reference",
+              "address-reference",
+              "jurisdiction"
+            ],
+            "letting-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "dwelling",
+              "jurisdiction"
+            ],
+            "person": [
+              "record-code",
+              "name",
+              "jurisdiction"
+            ],
+            "person-letting-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "dwelling",
+              "jurisdiction"
+            ],
+            "letting-agent-registration": [
+              "record-code",
+              "organization",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "shared-housing-licence": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "dwelling",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -2578,7 +3022,27 @@
           "recordTypes": [
             "organization",
             "statutory-listing"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "formation-date",
+              "jurisdiction",
+              "source-reference"
+            ],
+            "statutory-listing": [
+              "listing-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "registration-purpose",
+              "valid-from",
+              "valid-to",
+              "listing-category",
+              "source-reference"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -2592,7 +3056,25 @@
           "recordTypes": [
             "organization",
             "statutory-listing"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "statutory-listing": [
+              "listing-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "registration-purpose",
+              "valid-from",
+              "valid-to",
+              "listing-category"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -2795,7 +3277,29 @@
           "recordTypes": [
             "organization",
             "breeding-programme-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "breeding-programme-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "programme-reference",
+              "covered-breed-reference",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -2809,7 +3313,27 @@
           "recordTypes": [
             "organization",
             "breeding-programme-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "breeding-programme-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "programme-reference",
+              "covered-breed-reference",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -3006,7 +3530,27 @@
           "recordTypes": [
             "person",
             "driving-entitlement"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ],
+            "driving-entitlement": [
+              "record-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "authorized-activity",
+              "authorization-conditions",
+              "driving-category",
+              "valid-from",
+              "valid-to",
+              "probation-end",
+              "source-reference"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -3019,7 +3563,21 @@
           "actions": [],
           "recordTypes": [
             "driving-entitlement"
-          ]
+          ],
+          "readableFields": {
+            "driving-entitlement": [
+              "record-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "authorized-activity",
+              "authorization-conditions",
+              "driving-category",
+              "valid-from",
+              "valid-to",
+              "probation-end"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -3267,7 +3825,8 @@
             "record-marketing-exclusion",
             "record-marketing-exclusion-withdrawal"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "delivery-recorder",
@@ -3281,7 +3840,8 @@
             "record-electronic-delivery-registration",
             "record-electronic-delivery-withdrawal"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -3294,7 +3854,21 @@
           "actions": [],
           "recordTypes": [
             "marketing-exclusion"
-          ]
+          ],
+          "readableFields": {
+            "marketing-exclusion": [
+              "exclusion-code",
+              "person-uri",
+              "contact-point-uri",
+              "channel",
+              "exclusion-scope",
+              "valid-from",
+              "valid-to",
+              "withdrawn-on",
+              "registration-authority",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "delivery-reader",
@@ -3307,7 +3881,21 @@
           "actions": [],
           "recordTypes": [
             "electronic-delivery-registration"
-          ]
+          ],
+          "readableFields": {
+            "electronic-delivery-registration": [
+              "registration-code",
+              "person-uri",
+              "endpoint-uri",
+              "channel",
+              "delivery-scope",
+              "valid-from",
+              "valid-to",
+              "withdrawn-on",
+              "registration-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -3501,7 +4089,26 @@
           "recordTypes": [
             "energy-provider",
             "scheme-registration"
-          ]
+          ],
+          "readableFields": {
+            "energy-provider": [
+              "provider-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "scheme-registration": [
+              "registration-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "registration-purpose",
+              "valid-from",
+              "valid-to",
+              "scheme-reference",
+              "participant-type"
+            ]
+          }
         },
         {
           "id": "recorder",
@@ -3517,7 +4124,12 @@
           ],
           "recordTypes": [
             "energy-provider"
-          ]
+          ],
+          "readableFields": {
+            "energy-provider": [
+              "provider-code"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -3702,7 +4314,14 @@
           ],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -3715,7 +4334,20 @@
           "actions": [],
           "recordTypes": [
             "awarded-qualification"
-          ]
+          ],
+          "readableFields": {
+            "awarded-qualification": [
+              "award-code",
+              "person",
+              "qualification-title",
+              "qualification-definition-uri",
+              "qualification-awarder-uri",
+              "issue-date",
+              "result",
+              "recording-authority",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -3728,7 +4360,17 @@
           "actions": [],
           "recordTypes": [
             "awarded-qualification"
-          ]
+          ],
+          "readableFields": {
+            "awarded-qualification": [
+              "award-code",
+              "qualification-title",
+              "qualification-definition-uri",
+              "qualification-awarder-uri",
+              "issue-date",
+              "result"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -3974,7 +4616,34 @@
             "organization",
             "device-certificate",
             "supporting-document-filing"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "device-certificate": [
+              "record-code",
+              "operator",
+              "device-family",
+              "certifier",
+              "scheme",
+              "scope-code",
+              "valid-from",
+              "valid-to",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "supporting-document-filing": [
+              "certificate",
+              "source-reference",
+              "description",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -3988,7 +4657,26 @@
           "recordTypes": [
             "organization",
             "device-certificate"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "device-certificate": [
+              "record-code",
+              "operator",
+              "device-family",
+              "certifier",
+              "scheme",
+              "scope-code",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -4148,7 +4836,8 @@
           "actions": [
             "record-aid-award"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -4161,7 +4850,24 @@
           "actions": [],
           "recordTypes": [
             "aid-award-decision"
-          ]
+          ],
+          "readableFields": {
+            "aid-award-decision": [
+              "award-code",
+              "funding-program-uri",
+              "beneficiary-uri",
+              "decision-outcome",
+              "decision-date",
+              "amount",
+              "currency",
+              "aid-instrument",
+              "aid-objective",
+              "beneficiary-region",
+              "beneficiary-sector",
+              "authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -4287,7 +4993,17 @@
           ],
           "recordTypes": [
             "public-organization"
-          ]
+          ],
+          "readableFields": {
+            "public-organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "function-description",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -4300,7 +5016,16 @@
           "actions": [],
           "recordTypes": [
             "public-organization"
-          ]
+          ],
+          "readableFields": {
+            "public-organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "function-description",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -4452,7 +5177,8 @@
           "actions": [
             "record-aircraft-registration"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -4465,7 +5191,23 @@
           "actions": [],
           "recordTypes": [
             "aircraft-registration"
-          ]
+          ],
+          "readableFields": {
+            "aircraft-registration": [
+              "aircraft-code",
+              "registration-authority",
+              "registration-purpose",
+              "valid-from",
+              "valid-to",
+              "jurisdiction",
+              "registration-mark",
+              "manufacturer-serial-number",
+              "aircraft-type",
+              "owner-uri",
+              "operator-uri",
+              "recorded-status"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -4618,7 +5360,8 @@
             "record-payment-account",
             "record-payment-account-closure"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -4631,7 +5374,21 @@
           "actions": [],
           "recordTypes": [
             "payment-account-registration"
-          ]
+          ],
+          "readableFields": {
+            "payment-account-registration": [
+              "registration-code",
+              "account-identifier",
+              "provider-uri",
+              "holder-uri",
+              "party-role",
+              "opened-on",
+              "closed-on",
+              "account-status",
+              "reporting-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -4659,8 +5416,8 @@
     {
       "id": "central-credit-register",
       "title": "Central credit register",
-      "task": "This starter records a reported lending commitment between an identified lender and borrower. It records the commitment, not repayments. Monthly performance, balances, arrears, collateral, and transaction data require separate purpose-bound records.",
-      "summary": "Records a reported lending commitment between an identified lender and borrower.",
+      "task": "Record a reported lending commitment, including the lender, borrower, amount, currency, status, start date and any fixed maturity.",
+      "summary": "Record a reported lending commitment, including the lender, borrower, amount, currency, status, start date and any fixed maturity.",
       "catalogueRows": [
         "R223"
       ],
@@ -4682,14 +5439,20 @@
       "recordTypes": [
         {
           "id": "credit-agreement",
-          "label": "Credit agreement",
-          "description": "Records a reported lending commitment between an identified lender and borrower.",
+          "label": "Credit agreement report",
+          "description": "One reported credit commitment between a lender and a borrower. The committed amount is distinct from the outstanding balance.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "agreement-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -4761,8 +5524,8 @@
       "actions": [
         {
           "id": "record-credit-agreement",
-          "label": "Record credit agreement",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a credit agreement",
+          "description": "Enter one lending commitment reported to the configured supervisor. A fixed maturity cannot precede the start date."
         }
       ],
       "accessProfiles": [
@@ -4777,7 +5540,8 @@
           "actions": [
             "record-credit-agreement"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -4790,7 +5554,22 @@
           "actions": [],
           "recordTypes": [
             "credit-agreement"
-          ]
+          ],
+          "readableFields": {
+            "credit-agreement": [
+              "agreement-code",
+              "lender-uri",
+              "borrower-uri",
+              "agreement-kind",
+              "committed-amount",
+              "currency",
+              "start-date",
+              "maturity-date",
+              "agreement-status",
+              "reporting-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -4804,22 +5583,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "f5c0d7d55787635fc213cfad8072ca642106b9f361394f91d74fcbe6c83af7ab"
         }
       },
       "download": {
         "path": "content/downloads/central-credit-register-starter.zip",
-        "sha256": "c9a74246b1197f704c203c1a3b98eb3c8a20b19ee27544ee75c3195d54b17dc1",
-        "bytes": 68013
+        "sha256": "8e6afb3471e4f3d19328a2e90c09579805407b624da6aa32bb8e074830ecb351",
+        "bytes": 75916
       }
     },
     {
       "id": "clinical-trials",
       "title": "Clinical trials register",
-      "task": "Record a registered clinical trial with sponsor, protocol, study type and phase, public condition summary, participating-site reference, source status, and dated registration facts. The study end is optional because it may be unknown when a trial is registered.",
-      "summary": "Record a registered clinical trial with sponsor, protocol, study type and phase, public condition summary, participating-site reference, source status, and dated registration facts.",
+      "task": "Record a trial already registered elsewhere, including its sponsor, protocol reference, study type, phase, public condition summary, site reference, status and dates.",
+      "summary": "Record a trial already registered elsewhere, including its sponsor, protocol reference, study type, phase, public condition summary, site reference, status and dates.",
       "catalogueRows": [
         "R063"
       ],
@@ -4841,11 +5621,11 @@
       "recordTypes": [
         {
           "id": "clinical-trial",
-          "label": "Clinical trial",
-          "description": "Record a registered clinical trial with sponsor, protocol, study type and phase, public condition summary, participating-site reference, source status, and dated registration facts.",
+          "label": "Registered clinical trial",
+          "description": "An existing trial listing with a public summary, external references and reported study dates.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "trial-code",
@@ -4918,6 +5698,12 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -4926,8 +5712,8 @@
       "actions": [
         {
           "id": "record-clinical-trial",
-          "label": "Record clinical trial",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a registered trial",
+          "description": "Record registration facts supplied by the source, including one participating site and any known study end."
         }
       ],
       "accessProfiles": [
@@ -4942,7 +5728,8 @@
           "actions": [
             "record-clinical-trial"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -4955,7 +5742,23 @@
           "actions": [],
           "recordTypes": [
             "clinical-trial"
-          ]
+          ],
+          "readableFields": {
+            "clinical-trial": [
+              "trial-code",
+              "sponsor-uri",
+              "protocol-reference-uri",
+              "study-type",
+              "study-phase",
+              "public-condition-summary",
+              "participating-site-uri",
+              "recorded-status",
+              "registration-date",
+              "study-start-date",
+              "study-end-date",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -4969,15 +5772,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "601e5db54d87f879c62843539f6f81a5e3330ab88a5698f8b42e210eb902edf5"
         }
       },
       "download": {
         "path": "content/downloads/clinical-trials-starter.zip",
-        "sha256": "bdf9312e9ac1bae3df5bc6c05e4411a65394063001db4c5fa6454240ccb4ec63",
-        "bytes": 70057
+        "sha256": "b60f9f5f8d6bd83e190fbb75368a8e5b2f43d915f6e815d68bed980284a6dd6e",
+        "bytes": 75644
       }
     },
     {
@@ -5095,7 +5899,8 @@
           "actions": [
             "record-cooling-equipment"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -5108,7 +5913,20 @@
           "actions": [],
           "recordTypes": [
             "cooling-equipment"
-          ]
+          ],
+          "readableFields": {
+            "cooling-equipment": [
+              "equipment-code",
+              "equipment-kind",
+              "site-uri",
+              "operator-uri",
+              "notification-date",
+              "recorded-status",
+              "active-from",
+              "active-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -5261,7 +6079,8 @@
             "record-final-conviction",
             "record-conviction-spent-date"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -5274,7 +6093,21 @@
           "actions": [],
           "recordTypes": [
             "conviction-record"
-          ]
+          ],
+          "readableFields": {
+            "conviction-record": [
+              "conviction-code",
+              "person-uri",
+              "court-uri",
+              "case-reference",
+              "offence-classification",
+              "sentence-summary",
+              "conviction-date",
+              "spent-on",
+              "recording-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -5457,7 +6290,14 @@
           ],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -5470,7 +6310,20 @@
           "actions": [],
           "recordTypes": [
             "diplomatic-accreditation"
-          ]
+          ],
+          "readableFields": {
+            "diplomatic-accreditation": [
+              "accreditation-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "valid-from",
+              "valid-to",
+              "mission-uri",
+              "rank",
+              "immunity-category"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -5499,8 +6352,8 @@
     {
       "id": "energy-performance-certificates",
       "title": "Building energy-performance certificates",
-      "task": "Record an issued building or unit energy certificate with rating, assessment date, assessor and methodology references, recommendations, source status, and validity.",
-      "summary": "Record an issued building or unit energy certificate with rating, assessment date, assessor and methodology references, recommendations, source status, and validity.",
+      "task": "Record a certificate already issued for a building or unit. An authorized reader can check its energy rating, assessment date, assessor and methodology references, recommendations, reported status and validity period.",
+      "summary": "Record an issued energy certificate for a building or unit, including its rating, assessment date, recommendations and period of validity.",
       "catalogueRows": [
         "R110"
       ],
@@ -5523,16 +6376,22 @@
         {
           "id": "energy-performance-certificate",
           "label": "Energy performance certificate",
-          "description": "Record an issued building or unit energy certificate with rating, assessment date, assessor and methodology references, recommendations, source status, and validity.",
+          "description": "One certificate naming an external building or unit, assessor and methodology, with the source’s reported status.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 11,
+          "fieldCount": 12,
           "fields": [
             {
               "id": "certificate-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "building-subject-uri",
@@ -5601,8 +6460,8 @@
       "actions": [
         {
           "id": "record-energy-performance-certificate",
-          "label": "Record energy performance certificate",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record an energy performance certificate",
+          "description": "Add a rating and recommendations from an issued certificate without recalculating energy performance."
         }
       ],
       "accessProfiles": [
@@ -5617,7 +6476,8 @@
           "actions": [
             "record-energy-performance-certificate"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -5630,7 +6490,22 @@
           "actions": [],
           "recordTypes": [
             "energy-performance-certificate"
-          ]
+          ],
+          "readableFields": {
+            "energy-performance-certificate": [
+              "certificate-code",
+              "building-subject-uri",
+              "energy-rating",
+              "assessment-date",
+              "assessor-uri",
+              "methodology-uri",
+              "recommendations",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -5644,15 +6519,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "f18aa8c34cb27fdd490bfcfaf04bc210af00c2d9e9b21ac2c4460edb82c0105c"
         }
       },
       "download": {
         "path": "content/downloads/energy-performance-certificates-starter.zip",
-        "sha256": "20ec11d6913acd18f9a2de006f1625eed8b2665852b7085909d2d3124d9c368d",
-        "bytes": 62882
+        "sha256": "ae9fe708ffd879645690f8114ee8c73378e188ce66043158c03adb266c756684",
+        "bytes": 97761
       }
     },
     {
@@ -5776,7 +6652,8 @@
           "actions": [
             "record-enforcement-action"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -5789,7 +6666,22 @@
           "actions": [],
           "recordTypes": [
             "enforcement-action"
-          ]
+          ],
+          "readableFields": {
+            "enforcement-action": [
+              "action-code",
+              "subject-uri",
+              "authority",
+              "action-type",
+              "legal-resource-uri",
+              "action-date",
+              "start-date",
+              "end-date",
+              "action-description",
+              "recorded-status",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -5980,7 +6872,26 @@
           "recordTypes": [
             "person",
             "hunter-registration"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ],
+            "hunter-registration": [
+              "record-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "registration-purpose",
+              "valid-from",
+              "valid-to",
+              "qualification-reference",
+              "insurance-reference",
+              "source-reference"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -5993,7 +6904,20 @@
           "actions": [],
           "recordTypes": [
             "hunter-registration"
-          ]
+          ],
+          "readableFields": {
+            "hunter-registration": [
+              "record-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "registration-purpose",
+              "valid-from",
+              "valid-to",
+              "qualification-reference",
+              "insurance-reference"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -6214,7 +7138,31 @@
           "recordTypes": [
             "organization",
             "sponsor-licence"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "sponsor-licence": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "rating",
+              "source-effective-on",
+              "sponsorship-scheme",
+              "source-reference",
+              "rating-source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -6228,7 +7176,28 @@
           "recordTypes": [
             "organization",
             "sponsor-licence"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "sponsor-licence": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "rating",
+              "source-effective-on",
+              "sponsorship-scheme",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -6387,7 +7356,8 @@
             "close-supply-disruption",
             "withdraw-supply-disruption-notice"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -6400,7 +7370,21 @@
           "actions": [],
           "recordTypes": [
             "supply-disruption"
-          ]
+          ],
+          "readableFields": {
+            "supply-disruption": [
+              "notice-code",
+              "medicinal-product-uri",
+              "severity",
+              "cause",
+              "recognized-from",
+              "expected-until",
+              "status",
+              "closed-on",
+              "recognizing-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -6558,7 +7542,8 @@
             "record-mining-right",
             "record-mining-right-status"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -6571,7 +7556,22 @@
           "actions": [],
           "recordTypes": [
             "mining-right"
-          ]
+          ],
+          "readableFields": {
+            "mining-right": [
+              "right-code",
+              "holder-uri",
+              "land-unit-uri",
+              "mineral-commodity",
+              "priority-rank",
+              "predecessor-reference",
+              "recorded-status",
+              "source-effective-on",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -6600,8 +7600,8 @@
     {
       "id": "property-valuations",
       "title": "Property valuation roll",
-      "task": "Record an authority-supplied valuation for an identified property with amount, currency, basis, effective period, and source status.",
-      "summary": "Record an authority-supplied valuation for an identified property with amount, currency, basis, effective period, and source status.",
+      "task": "Record a valuation that a property authority has supplied. An authorized reader can check the property reference, amount, currency, valuation basis, authority, effective dates and reported status.",
+      "summary": "Record the amount, currency and basis of a valuation supplied by the property authority, with its effective dates and reported status.",
       "catalogueRows": [
         "R100"
       ],
@@ -6624,16 +7624,22 @@
         {
           "id": "property-valuation",
           "label": "Property valuation",
-          "description": "Record an authority-supplied valuation for an identified property with amount, currency, basis, effective period, and source status.",
+          "description": "One valuation of an identified property for a stated period. A revaluation gets a separate code.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 10,
+          "fieldCount": 11,
           "fields": [
             {
               "id": "valuation-code",
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             },
             {
               "id": "property-uri",
@@ -6696,8 +7702,8 @@
       "actions": [
         {
           "id": "record-property-valuation",
-          "label": "Record property valuation",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a property valuation",
+          "description": "Add the supplied amount and basis for a property under the configured authority and jurisdiction."
         }
       ],
       "accessProfiles": [
@@ -6712,7 +7718,8 @@
           "actions": [
             "record-property-valuation"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -6725,7 +7732,21 @@
           "actions": [],
           "recordTypes": [
             "property-valuation"
-          ]
+          ],
+          "readableFields": {
+            "property-valuation": [
+              "valuation-code",
+              "property-uri",
+              "valuation-amount",
+              "currency",
+              "valuation-basis",
+              "authority",
+              "recorded-status",
+              "effective-from",
+              "effective-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -6739,15 +7760,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "d028d900f7aa3754a65362583eaab9392d23e468877d01dab9da9292afca22a8"
         }
       },
       "download": {
         "path": "content/downloads/property-valuations-starter.zip",
-        "sha256": "1fb9b51610f02726db7439cd58dd2afc98bd7b24f7772f12607a2c821420ac0f",
-        "bytes": 64538
+        "sha256": "d977f3b3d9f4c147d33a164620b3359d29d177e27f0de2c382abf4a8529e0421",
+        "bytes": 93433
       }
     },
     {
@@ -6835,7 +7857,17 @@
           "actions": [],
           "recordTypes": [
             "stop"
-          ]
+          ],
+          "readableFields": {
+            "stop": [
+              "code",
+              "name",
+              "kind",
+              "status",
+              "jurisdiction",
+              "location"
+            ]
+          }
         },
         {
           "id": "map-reader",
@@ -6848,7 +7880,17 @@
           "actions": [],
           "recordTypes": [
             "stop"
-          ]
+          ],
+          "readableFields": {
+            "stop": [
+              "code",
+              "name",
+              "kind",
+              "status",
+              "jurisdiction",
+              "location"
+            ]
+          }
         },
         {
           "id": "directory-reader",
@@ -6861,7 +7903,16 @@
           "actions": [],
           "recordTypes": [
             "stop"
-          ]
+          ],
+          "readableFields": {
+            "stop": [
+              "code",
+              "name",
+              "kind",
+              "status",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -7031,7 +8082,8 @@
             "record-representation-mandate",
             "record-representation-mandate-revocation"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -7044,7 +8096,24 @@
           "actions": [],
           "recordTypes": [
             "representation-mandate"
-          ]
+          ],
+          "readableFields": {
+            "representation-mandate": [
+              "mandate-code",
+              "representative-uri",
+              "represented-uri",
+              "representation-scope",
+              "representation-powers",
+              "legal-basis-uri",
+              "evidence-uri",
+              "activation-condition",
+              "valid-from",
+              "valid-to",
+              "revoked-on",
+              "registration-authority",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -7057,7 +8126,12 @@
           "actions": [],
           "recordTypes": [
             "representation-mandate"
-          ]
+          ],
+          "readableFields": {
+            "representation-mandate": [
+              "mandate-code"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -7085,8 +8159,8 @@
     {
       "id": "tax-regime-catalogue",
       "title": "Tax schemes and regimes catalogue",
-      "task": "Describe one tax scheme or regime with administering authority, taxpayer and transaction scope, legal basis, filing frequency, source status, and effective period.",
-      "summary": "Describe one tax scheme or regime with administering authority, taxpayer and transaction scope, legal basis, filing frequency, source status, and effective period.",
+      "task": "Describe a tax regime, the taxpayers and transactions it covers, its administering authority, legal basis, filing frequency and effective dates.",
+      "summary": "Describe a tax regime, the taxpayers and transactions it covers, its administering authority, legal basis, filing frequency and effective dates.",
       "catalogueRows": [
         "R045"
       ],
@@ -7109,10 +8183,10 @@
         {
           "id": "tax-regime",
           "label": "Tax regime",
-          "description": "Describe one tax scheme or regime with administering authority, taxpayer and transaction scope, legal basis, filing frequency, source status, and effective period.",
+          "description": "A tax scheme with its stated scope, legal basis, filing frequency, status and effective period.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "regime-code",
@@ -7185,6 +8259,12 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -7193,8 +8273,8 @@
       "actions": [
         {
           "id": "record-tax-regime",
-          "label": "Record tax regime",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a tax regime",
+          "description": "Add one scheme administered by the configured authority, including the parties and transactions in scope."
         }
       ],
       "accessProfiles": [
@@ -7209,7 +8289,8 @@
           "actions": [
             "record-tax-regime"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -7222,7 +8303,23 @@
           "actions": [],
           "recordTypes": [
             "tax-regime"
-          ]
+          ],
+          "readableFields": {
+            "tax-regime": [
+              "regime-code",
+              "regime-name",
+              "regime-kind",
+              "authority",
+              "taxpayer-scope-summary",
+              "transaction-scope-summary",
+              "legal-basis-uri",
+              "filing-frequency",
+              "recorded-status",
+              "effective-from",
+              "effective-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -7236,15 +8333,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "9adc46bc4eb85597762fbea5e00a7cf5753f1c4cf58411a6ea0b2742515cf0c3"
         }
       },
       "download": {
         "path": "content/downloads/tax-regime-catalogue-starter.zip",
-        "sha256": "570bd516a97db76a02ae7932552506aca94ec8c5c9d52306b0a2689cda2148bd",
-        "bytes": 67329
+        "sha256": "5c53e7fb6ffe91770ba66f18138bb05c015135dfd66562e26bff5a5a8d638457",
+        "bytes": 74914
       }
     },
     {
@@ -7483,7 +8581,36 @@
             "organization",
             "trust-service",
             "trust-service-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "trust-service": [
+              "record-code",
+              "provider",
+              "service-type",
+              "digital-identity-reference",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "trust-service-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "trust-service",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -7498,7 +8625,33 @@
             "organization",
             "trust-service",
             "trust-service-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "trust-service": [
+              "record-code",
+              "provider",
+              "service-type",
+              "digital-identity-reference",
+              "jurisdiction"
+            ],
+            "trust-service-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "trust-service",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -7937,7 +9090,57 @@
             "licence-term",
             "regulatory-action",
             "suspension-lift"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ],
+            "licence": [
+              "licence-number",
+              "holder",
+              "authority",
+              "jurisdiction",
+              "profession",
+              "revocation-recorded"
+            ],
+            "licence-term": [
+              "term-code",
+              "licence",
+              "term-type",
+              "authority",
+              "valid-from",
+              "valid-until",
+              "conditions",
+              "decision-date",
+              "jurisdiction"
+            ],
+            "regulatory-action": [
+              "action-code",
+              "licence",
+              "action-type",
+              "authority",
+              "legal-resource",
+              "action-date",
+              "effective-from",
+              "effective-until",
+              "reason",
+              "jurisdiction"
+            ],
+            "suspension-lift": [
+              "lift-code",
+              "licence",
+              "suspension",
+              "authority",
+              "legal-resource",
+              "action-date",
+              "suspension-effective-from",
+              "effective-on",
+              "reason",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "regulatory-officer",
@@ -7958,7 +9161,57 @@
             "licence-term",
             "regulatory-action",
             "suspension-lift"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ],
+            "licence": [
+              "licence-number",
+              "holder",
+              "authority",
+              "jurisdiction",
+              "profession",
+              "revocation-recorded"
+            ],
+            "licence-term": [
+              "term-code",
+              "licence",
+              "term-type",
+              "authority",
+              "valid-from",
+              "valid-until",
+              "conditions",
+              "decision-date",
+              "jurisdiction"
+            ],
+            "regulatory-action": [
+              "action-code",
+              "licence",
+              "action-type",
+              "authority",
+              "legal-resource",
+              "action-date",
+              "effective-from",
+              "effective-until",
+              "reason",
+              "jurisdiction"
+            ],
+            "suspension-lift": [
+              "lift-code",
+              "licence",
+              "suspension",
+              "authority",
+              "legal-resource",
+              "action-date",
+              "suspension-effective-from",
+              "effective-on",
+              "reason",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -8226,7 +9479,34 @@
             "tenure-unit",
             "tenure-holder",
             "parcel-right"
-          ]
+          ],
+          "readableFields": {
+            "tenure-unit": [
+              "unit-code",
+              "name",
+              "jurisdiction"
+            ],
+            "tenure-holder": [
+              "holder-code",
+              "holder-kind",
+              "name",
+              "jurisdiction"
+            ],
+            "parcel-right": [
+              "assertion-code",
+              "tenure-unit",
+              "tenure-holder",
+              "tenure-type",
+              "share-numerator",
+              "share-denominator",
+              "recorded-status",
+              "source-effective-on",
+              "source-reference",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -8240,7 +9520,28 @@
           "recordTypes": [
             "tenure-unit",
             "parcel-right"
-          ]
+          ],
+          "readableFields": {
+            "tenure-unit": [
+              "unit-code",
+              "name",
+              "jurisdiction"
+            ],
+            "parcel-right": [
+              "assertion-code",
+              "tenure-unit",
+              "tenure-holder",
+              "tenure-type",
+              "share-numerator",
+              "share-denominator",
+              "recorded-status",
+              "source-effective-on",
+              "source-reference",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -8486,7 +9787,32 @@
             "registrant",
             "farm",
             "farmer-registration"
-          ]
+          ],
+          "readableFields": {
+            "registrant": [
+              "registrant-code",
+              "kind",
+              "name",
+              "jurisdiction"
+            ],
+            "farm": [
+              "record-code",
+              "name",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "farmer-registration": [
+              "record-code",
+              "holder",
+              "authority",
+              "purpose",
+              "farm",
+              "valid-from",
+              "valid-to",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -8501,7 +9827,26 @@
             "registrant",
             "farm",
             "farmer-registration"
-          ]
+          ],
+          "readableFields": {
+            "registrant": [
+              "registrant-code",
+              "kind",
+              "name"
+            ],
+            "farm": [
+              "record-code",
+              "name"
+            ],
+            "farmer-registration": [
+              "record-code",
+              "holder",
+              "purpose",
+              "farm",
+              "valid-from",
+              "valid-to"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -8903,7 +10248,57 @@
             "person",
             "member-registration",
             "provider-contract"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "employer-registration": [
+              "record-code",
+              "organization",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "scheme-reference",
+              "employer-number",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "person": [
+              "record-code",
+              "name",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "member-registration": [
+              "record-code",
+              "person",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "scheme-reference",
+              "member-number",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "provider-contract": [
+              "contract-code",
+              "provider",
+              "contracting-authority",
+              "scheme-reference",
+              "service-scope",
+              "valid-from",
+              "valid-to",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -8920,7 +10315,52 @@
             "person",
             "member-registration",
             "provider-contract"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "employer-registration": [
+              "record-code",
+              "organization",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "scheme-reference",
+              "employer-number",
+              "jurisdiction"
+            ],
+            "person": [
+              "record-code",
+              "name",
+              "jurisdiction"
+            ],
+            "member-registration": [
+              "record-code",
+              "person",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "scheme-reference",
+              "member-number",
+              "jurisdiction"
+            ],
+            "provider-contract": [
+              "contract-code",
+              "provider",
+              "contracting-authority",
+              "scheme-reference",
+              "service-scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -9110,7 +10550,8 @@
             "record-ownership-interest",
             "record-ownership-interest-end"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -9123,7 +10564,26 @@
           "actions": [],
           "recordTypes": [
             "ownership-interest"
-          ]
+          ],
+          "readableFields": {
+            "ownership-interest": [
+              "interest-code",
+              "interest-holder-uri",
+              "interest-entity-uri",
+              "interest-type",
+              "interest-directness",
+              "interest-percentage",
+              "beneficial-ownership-or-control",
+              "beneficial-ownership-definition",
+              "start-date",
+              "end-date",
+              "reporting-source-uri",
+              "source-statement-date",
+              "end-source-statement-date",
+              "recording-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -9385,7 +10845,21 @@
           "recordTypes": [
             "individual-animal",
             "animal-group"
-          ]
+          ],
+          "readableFields": {
+            "individual-animal": [
+              "animal-code",
+              "name",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "animal-group": [
+              "group-code",
+              "name",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -9400,7 +10874,33 @@
             "individual-animal",
             "animal-group",
             "animal-movement"
-          ]
+          ],
+          "readableFields": {
+            "individual-animal": [
+              "animal-code",
+              "name",
+              "jurisdiction"
+            ],
+            "animal-group": [
+              "group-code",
+              "name",
+              "jurisdiction"
+            ],
+            "animal-movement": [
+              "movement-code",
+              "animal-subject-uri",
+              "subject-kind",
+              "individual-animal",
+              "animal-group",
+              "origin-facility-uri",
+              "destination-facility-uri",
+              "movement-date",
+              "arrival-date",
+              "movement-reason",
+              "recorded-status",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -9717,7 +11217,23 @@
             "plant-variety",
             "seed-lot",
             "seed-lot-certification"
-          ]
+          ],
+          "readableFields": {
+            "plant-variety": [
+              "variety-code",
+              "name",
+              "species-code",
+              "jurisdiction"
+            ],
+            "seed-lot": [
+              "lot-code",
+              "jurisdiction"
+            ],
+            "seed-lot-certification": [
+              "certificate-code",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -9733,7 +11249,43 @@
             "plant-variety-listing",
             "seed-lot",
             "seed-lot-certification"
-          ]
+          ],
+          "readableFields": {
+            "plant-variety": [
+              "variety-code",
+              "name",
+              "species-code",
+              "jurisdiction"
+            ],
+            "plant-variety-listing": [
+              "variety-code",
+              "variety-name",
+              "species-code",
+              "maintainer-uri",
+              "test-reference",
+              "recorded-status",
+              "source-effective-on",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "seed-lot": [
+              "lot-code",
+              "plant-variety",
+              "production-date",
+              "jurisdiction"
+            ],
+            "seed-lot-certification": [
+              "certificate-code",
+              "seed-lot",
+              "certifying-organization",
+              "certification-scheme",
+              "certification-scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -9924,7 +11476,14 @@
           ],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -9937,7 +11496,21 @@
           "actions": [],
           "recordTypes": [
             "voter-registration"
-          ]
+          ],
+          "readableFields": {
+            "voter-registration": [
+              "registration-code",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "valid-from",
+              "valid-to",
+              "electoral-district-uri",
+              "polling-service-point-uri",
+              "absent-voting-arrangement",
+              "open-register-opt-out"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -10325,7 +11898,55 @@
             "customs-authorization",
             "excise-trader-authorization",
             "customs-excise-decision"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "customs-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "trader-identifier",
+              "identifier-scheme",
+              "procedure-code",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "excise-trader-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "excise-number",
+              "excise-activity",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "customs-excise-decision": [
+              "decision-code",
+              "subject",
+              "authority",
+              "decision-category",
+              "decision-outcome",
+              "decision-date",
+              "effective-date",
+              "recorded-status",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -10341,7 +11962,51 @@
             "customs-authorization",
             "excise-trader-authorization",
             "customs-excise-decision"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "customs-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "trader-identifier",
+              "identifier-scheme",
+              "procedure-code",
+              "jurisdiction"
+            ],
+            "excise-trader-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "excise-number",
+              "excise-activity",
+              "jurisdiction"
+            ],
+            "customs-excise-decision": [
+              "decision-code",
+              "subject",
+              "authority",
+              "decision-category",
+              "decision-outcome",
+              "decision-date",
+              "effective-date",
+              "recorded-status",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -10685,7 +12350,14 @@
           ],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-code",
+              "name",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -10700,7 +12372,40 @@
             "visa-authorization",
             "residence-status",
             "international-protection-status"
-          ]
+          ],
+          "readableFields": {
+            "visa-authorization": [
+              "visa-number",
+              "holder",
+              "document-uri",
+              "visa-category",
+              "number-of-entries",
+              "duration-of-stay-days",
+              "territorial-validity",
+              "valid-from",
+              "valid-to",
+              "issuing-authority",
+              "jurisdiction"
+            ],
+            "residence-status": [
+              "status-code",
+              "person",
+              "residence-status",
+              "effective-from",
+              "effective-to",
+              "recording-authority",
+              "jurisdiction"
+            ],
+            "international-protection-status": [
+              "status-code",
+              "person",
+              "protection-status",
+              "effective-from",
+              "effective-to",
+              "recording-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -10867,7 +12572,8 @@
             "record-authority-alert",
             "record-authority-alert-withdrawal"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -10880,7 +12586,23 @@
           "actions": [],
           "recordTypes": [
             "authority-alert"
-          ]
+          ],
+          "readableFields": {
+            "authority-alert": [
+              "alert-code",
+              "alert-category",
+              "subject-kind",
+              "subject-uri",
+              "legal-basis",
+              "circulation-scope",
+              "action-on-hit",
+              "valid-from",
+              "valid-to",
+              "withdrawn-on",
+              "issuing-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -11463,7 +13185,71 @@
             "identifier-assignment",
             "citizenship",
             "residence"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-number",
+              "status",
+              "status-date",
+              "status-reason",
+              "given-name",
+              "family-name",
+              "sex",
+              "date-of-birth",
+              "date-of-birth-estimated",
+              "country-of-birth",
+              "date-of-death",
+              "email-address",
+              "phone-number",
+              "merged-into",
+              "residence-area-code",
+              "residence-since",
+              "jurisdiction"
+            ],
+            "name-usage": [
+              "person",
+              "given-name",
+              "family-name",
+              "name-use",
+              "change-reason",
+              "start-date",
+              "end-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "identifier-assignment": [
+              "person",
+              "identifier-type",
+              "identifier-scheme",
+              "identifier-value",
+              "issuer",
+              "start-date",
+              "end-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "citizenship": [
+              "person",
+              "country",
+              "acquisition-mode",
+              "start-date",
+              "end-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "residence": [
+              "person",
+              "residence-type",
+              "country",
+              "area-code",
+              "address-text",
+              "postal-code",
+              "start-date",
+              "end-date",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "esignet-source",
@@ -11474,7 +13260,19 @@
           "actions": [],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-number",
+              "status",
+              "given-name",
+              "family-name",
+              "sex",
+              "date-of-birth",
+              "email-address",
+              "phone-number"
+            ]
+          }
         },
         {
           "id": "residence-check",
@@ -11487,7 +13285,16 @@
           "actions": [],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-number",
+              "status",
+              "date-of-birth",
+              "residence-area-code",
+              "residence-since"
+            ]
+          }
         },
         {
           "id": "evidence-adult-source",
@@ -11500,7 +13307,15 @@
           "actions": [],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-number",
+              "status",
+              "date-of-birth",
+              "date-of-birth-estimated"
+            ]
+          }
         },
         {
           "id": "evidence-residence-source",
@@ -11513,7 +13328,14 @@
           "actions": [],
           "recordTypes": [
             "person"
-          ]
+          ],
+          "readableFields": {
+            "person": [
+              "person-number",
+              "status",
+              "residence-area-code"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -11782,7 +13604,37 @@
             "organization",
             "establishment",
             "operator-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "establishment": [
+              "record-code",
+              "operator",
+              "name",
+              "address-reference",
+              "establishment-kind",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "operator-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "establishment",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -11797,7 +13649,34 @@
             "organization",
             "establishment",
             "operator-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "establishment": [
+              "record-code",
+              "operator",
+              "name",
+              "address-reference",
+              "establishment-kind",
+              "jurisdiction"
+            ],
+            "operator-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "establishment",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -12049,7 +13928,35 @@
             "organization",
             "food-establishment",
             "establishment-registration"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "food-establishment": [
+              "record-code",
+              "operator",
+              "name",
+              "address-reference",
+              "activity-category",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "establishment-registration": [
+              "record-code",
+              "establishment",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -12064,7 +13971,32 @@
             "organization",
             "food-establishment",
             "establishment-registration"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "food-establishment": [
+              "record-code",
+              "operator",
+              "name",
+              "address-reference",
+              "activity-category",
+              "jurisdiction"
+            ],
+            "establishment-registration": [
+              "record-code",
+              "establishment",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -12325,7 +14257,8 @@
             "record-property-dealing-restriction-lift",
             "record-property-dealing-restriction-end"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -12339,7 +14272,33 @@
           "recordTypes": [
             "insolvency-proceeding",
             "property-dealing-restriction"
-          ]
+          ],
+          "readableFields": {
+            "insolvency-proceeding": [
+              "proceeding-code",
+              "debtor-uri",
+              "court-uri",
+              "trustee-uri",
+              "proceeding-type",
+              "proceeding-status",
+              "opened-on",
+              "expected-close-on",
+              "closed-on",
+              "recording-authority",
+              "jurisdiction"
+            ],
+            "property-dealing-restriction": [
+              "restriction-code",
+              "insolvency-proceeding",
+              "affected-property-uri",
+              "restriction-kind",
+              "recorded-status",
+              "effective-on",
+              "ended-on",
+              "recording-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -12491,7 +14450,8 @@
           "actions": [
             "record-aviation-obstacle"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -12504,7 +14464,22 @@
           "actions": [],
           "recordTypes": [
             "aviation-obstacle"
-          ]
+          ],
+          "readableFields": {
+            "aviation-obstacle": [
+              "obstacle-code",
+              "valid-from",
+              "valid-to",
+              "geometry-uri",
+              "obstacle-type",
+              "height-metres",
+              "marking",
+              "lighting",
+              "operator-uri",
+              "recorded-status",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -12663,7 +14638,8 @@
           "actions": [
             "record-origin-certificate"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -12676,7 +14652,23 @@
           "actions": [],
           "recordTypes": [
             "origin-certificate"
-          ]
+          ],
+          "readableFields": {
+            "origin-certificate": [
+              "certificate-code",
+              "producer-uri",
+              "facility-uri",
+              "energy-quantity",
+              "energy-unit",
+              "holder-uri",
+              "production-from",
+              "production-to",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -12823,7 +14815,8 @@
           "actions": [
             "record-reservoir"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -12836,7 +14829,21 @@
           "actions": [],
           "recordTypes": [
             "reservoir"
-          ]
+          ],
+          "readableFields": {
+            "reservoir": [
+              "reservoir-code",
+              "valid-from",
+              "valid-to",
+              "location-uri",
+              "undertaker-uri",
+              "capacity-cubic-metres",
+              "risk-designation",
+              "latest-assessment-reference",
+              "recorded-status",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -13001,7 +15008,8 @@
           "actions": [
             "record-vessel-registration"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -13014,7 +15022,25 @@
           "actions": [],
           "recordTypes": [
             "vessel-registration"
-          ]
+          ],
+          "readableFields": {
+            "vessel-registration": [
+              "vessel-code",
+              "registration-authority",
+              "registration-purpose",
+              "valid-from",
+              "valid-to",
+              "jurisdiction",
+              "vessel-name",
+              "imo-number",
+              "vessel-type",
+              "owner-uri",
+              "operator-uri",
+              "port-of-registry",
+              "shares-held-sixty-fourths",
+              "recorded-status"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -13205,7 +15231,27 @@
           "recordTypes": [
             "organization",
             "trade-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "trade-authorization": [
+              "authorization-number",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "authorized-activity",
+              "authorization-conditions",
+              "valid-from",
+              "valid-to",
+              "source-reference"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -13219,7 +15265,25 @@
           "recordTypes": [
             "organization",
             "trade-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "trade-authorization": [
+              "authorization-number",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "authorized-activity",
+              "authorization-conditions",
+              "valid-from",
+              "valid-to"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -13378,7 +15442,8 @@
             "clear-parent-water-body-reference",
             "clear-monitoring-network-reference"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -13391,7 +15456,21 @@
           "actions": [],
           "recordTypes": [
             "water-reference"
-          ]
+          ],
+          "readableFields": {
+            "water-reference": [
+              "reference-code",
+              "reference-kind",
+              "geometry-uri",
+              "parent-water-body-uri",
+              "monitoring-network-uri",
+              "responsible-organization-uri",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -13722,7 +15801,43 @@
             "health-facility",
             "facility-authorization",
             "supporting-document-filing"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "health-facility": [
+              "record-code",
+              "name",
+              "operator",
+              "location-reference",
+              "facility-category",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "facility-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "facility",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "supporting-document-filing": [
+              "authorization",
+              "source-reference",
+              "description",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -13737,7 +15852,34 @@
             "organization",
             "health-facility",
             "facility-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "health-facility": [
+              "record-code",
+              "name",
+              "operator",
+              "location-reference",
+              "facility-category",
+              "jurisdiction"
+            ],
+            "facility-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "facility",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "statistics-reader",
@@ -13750,7 +15892,12 @@
           "actions": [],
           "recordTypes": [
             "health-facility"
-          ]
+          ],
+          "readableFields": {
+            "health-facility": [
+              "facility-category"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -13763,7 +15910,13 @@
           "actions": [],
           "recordTypes": [
             "facility-authorization"
-          ]
+          ],
+          "readableFields": {
+            "facility-authorization": [
+              "record-code",
+              "activity"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -14028,7 +16181,36 @@
             "education-provider",
             "provider-site",
             "provider-authorization"
-          ]
+          ],
+          "readableFields": {
+            "education-provider": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "provider-site": [
+              "record-code",
+              "name",
+              "provider",
+              "site-reference",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "provider-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "site",
+              "valid-from",
+              "valid-to",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -14043,7 +16225,33 @@
             "education-provider",
             "provider-site",
             "provider-authorization"
-          ]
+          ],
+          "readableFields": {
+            "education-provider": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "provider-site": [
+              "record-code",
+              "name",
+              "provider",
+              "site-reference",
+              "jurisdiction"
+            ],
+            "provider-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "site",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -14056,7 +16264,13 @@
           "actions": [],
           "recordTypes": [
             "provider-authorization"
-          ]
+          ],
+          "readableFields": {
+            "provider-authorization": [
+              "record-code",
+              "activity"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -14329,7 +16543,8 @@
             "record-claim-assignment",
             "record-claim-assignment-end"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -14343,7 +16558,36 @@
           "recordTypes": [
             "movable-security-interest",
             "claim-assignment"
-          ]
+          ],
+          "readableFields": {
+            "movable-security-interest": [
+              "registration-code",
+              "secured-party-uri",
+              "grantor-uri",
+              "collateral-description",
+              "secured-obligation-reference",
+              "priority-rank",
+              "registration-status",
+              "valid-from",
+              "valid-to",
+              "discharged-on",
+              "registering-authority",
+              "jurisdiction"
+            ],
+            "claim-assignment": [
+              "assignment-code",
+              "security-interest",
+              "claim-reference",
+              "assignor-uri",
+              "assignee-uri",
+              "assigned-on",
+              "effective-on",
+              "recorded-status",
+              "ended-on",
+              "registering-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -14495,7 +16739,8 @@
           "actions": [
             "record-vehicle-registration"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -14508,7 +16753,23 @@
           "actions": [],
           "recordTypes": [
             "vehicle-registration"
-          ]
+          ],
+          "readableFields": {
+            "vehicle-registration": [
+              "vehicle-code",
+              "vin",
+              "registration-mark",
+              "keeper-uri",
+              "make",
+              "model",
+              "vehicle-category",
+              "insurance-reference",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -14797,7 +17058,38 @@
             "organization",
             "premises",
             "premises-licence"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "premises": [
+              "premises-code",
+              "operator",
+              "name",
+              "address-reference",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "premises-licence": [
+              "licence-number",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "authorized-object",
+              "authorized-activity",
+              "authorization-conditions",
+              "valid-from",
+              "valid-to",
+              "licence-category",
+              "source-status",
+              "status-as-of",
+              "source-reference"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -14812,7 +17104,35 @@
             "organization",
             "premises",
             "premises-licence"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "jurisdiction"
+            ],
+            "premises": [
+              "premises-code",
+              "operator",
+              "name",
+              "address-reference",
+              "jurisdiction"
+            ],
+            "premises-licence": [
+              "licence-number",
+              "registered-subject",
+              "registration-authority",
+              "registration-jurisdiction",
+              "authorized-object",
+              "authorized-activity",
+              "authorization-conditions",
+              "valid-from",
+              "valid-to",
+              "licence-category",
+              "source-status",
+              "status-as-of"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -14959,7 +17279,8 @@
           "actions": [
             "record-designation"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -14972,7 +17293,20 @@
           "actions": [],
           "recordTypes": [
             "designation"
-          ]
+          ],
+          "readableFields": {
+            "designation": [
+              "designation-code",
+              "subject-uri",
+              "designation-kind",
+              "legal-basis-uri",
+              "qualifying-features",
+              "recorded-status",
+              "effective-from",
+              "effective-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -15227,7 +17561,8 @@
             "record-granted-industrial-right",
             "record-geographical-indication"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -15241,7 +17576,37 @@
           "recordTypes": [
             "industrial-property-right",
             "geographical-indication"
-          ]
+          ],
+          "readableFields": {
+            "industrial-property-right": [
+              "right-number",
+              "right-regime",
+              "subject-title",
+              "holder-uri",
+              "creator-uri",
+              "classification-code",
+              "filing-date",
+              "grant-date",
+              "expiry-date",
+              "right-status",
+              "registering-authority",
+              "jurisdiction"
+            ],
+            "geographical-indication": [
+              "indication-number",
+              "protected-name",
+              "product-category",
+              "geographical-area",
+              "specification-reference",
+              "applicant-uri",
+              "application-date",
+              "registration-date",
+              "expiry-date",
+              "indication-status",
+              "registering-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -15403,7 +17768,8 @@
             "record-regulatory-filing",
             "update-regulatory-filing-status"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -15416,7 +17782,22 @@
           "actions": [],
           "recordTypes": [
             "regulatory-filing"
-          ]
+          ],
+          "readableFields": {
+            "regulatory-filing": [
+              "filing-code",
+              "filing-kind",
+              "filer-uri",
+              "authority",
+              "reporting-period-from",
+              "reporting-period-to",
+              "public-document-uri",
+              "received-date",
+              "review-state",
+              "publication-state",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -15743,7 +18124,8 @@
             "record-planning-obligation",
             "record-standalone-planning-obligation"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -15758,7 +18140,44 @@
             "planning-decision",
             "development-plan",
             "planning-obligation"
-          ]
+          ],
+          "readableFields": {
+            "planning-decision": [
+              "decision-code",
+              "application-reference",
+              "land-subject-uri",
+              "authority",
+              "decision-outcome",
+              "decision-date",
+              "recorded-status",
+              "jurisdiction"
+            ],
+            "development-plan": [
+              "plan-code",
+              "approval-decision",
+              "land-subject-uri",
+              "title",
+              "adopted-on",
+              "effective-on",
+              "expires-on",
+              "recorded-status",
+              "authority",
+              "jurisdiction"
+            ],
+            "planning-obligation": [
+              "obligation-code",
+              "planning-decision",
+              "land-subject-uri",
+              "responsible-party-uri",
+              "obligation-description",
+              "agreed-on",
+              "due-on",
+              "recorded-status",
+              "developer-agreement-reference",
+              "authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -15786,8 +18205,8 @@
     {
       "id": "registered-legal-instruments",
       "title": "Registered deeds, wills, marriage settlements and foreign judgments",
-      "task": "This starter records the existence and registration metadata of a formally executed deed without its private content. The deed body and private terms are excluded. A record proves only that the authority recorded the described instrument, not its enforceability in every context.",
-      "summary": "Records the existence and registration metadata of a formally executed deed without its private content.",
+      "task": "Record the registration of an executed deed with its parties, source reference, dates and reported effect status. The deed content stays with the source.",
+      "summary": "Record the registration of an executed deed with its parties, source reference, dates and reported effect status. The deed content stays with the source.",
       "catalogueRows": [
         "R239",
         "R241",
@@ -15815,13 +18234,19 @@
         {
           "id": "registered-deed",
           "label": "Registered deed",
-          "description": "Records the existence and registration metadata of a formally executed deed without its private content.",
+          "description": "One entry for a deed recorded by the registering authority, identified by a local registration code.",
           "mutationMode": "create-only",
           "classification": "restricted",
-          "fieldCount": 10,
+          "fieldCount": 11,
           "fields": [
             {
               "id": "registration-code",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "register-uri",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -15887,8 +18312,8 @@
       "actions": [
         {
           "id": "record-registered-deed",
-          "label": "Record registered deed",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a registered deed",
+          "description": "Add the metadata for one executed deed, including both party references and the registration date."
         }
       ],
       "accessProfiles": [
@@ -15903,7 +18328,8 @@
           "actions": [
             "record-registered-deed"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -15916,7 +18342,21 @@
           "actions": [],
           "recordTypes": [
             "registered-deed"
-          ]
+          ],
+          "readableFields": {
+            "registered-deed": [
+              "registration-code",
+              "deed-type",
+              "party-one-uri",
+              "party-two-uri",
+              "source-record-uri",
+              "executed-on",
+              "registered-on",
+              "effect-status",
+              "registering-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -15930,15 +18370,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "7cabdc29f06492cf941c2fb2816cff48cfd7bfc52050eb018ff2cd3304433613"
         }
       },
       "download": {
         "path": "content/downloads/registered-legal-instruments-starter.zip",
-        "sha256": "2c9da58d4c1142da2d9d661692548ccb8a5b54bedd43a1be3cfee3bff8327f50",
-        "bytes": 60516
+        "sha256": "fc2aafd6bab20853b42d68195fa163834f4bd10136e281bef5bd3c7aa8b73672",
+        "bytes": 73946
       }
     },
     {
@@ -16122,7 +18563,29 @@
           "recordTypes": [
             "organization",
             "transport-operator-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "transport-operator-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "operation-category",
+              "operating-area",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -16136,7 +18599,27 @@
           "recordTypes": [
             "organization",
             "transport-operator-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "transport-operator-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "operation-category",
+              "operating-area",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -16273,7 +18756,8 @@
           "actions": [
             "record-building-unit"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -16286,7 +18770,20 @@
           "actions": [],
           "recordTypes": [
             "building-unit"
-          ]
+          ],
+          "readableFields": {
+            "building-unit": [
+              "unit-code",
+              "building-uri",
+              "address-uri",
+              "unit-position",
+              "use-category",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -16535,7 +19032,8 @@
             "record-donation-preference",
             "record-donation-preference-withdrawal"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "directive-recorder",
@@ -16549,7 +19047,8 @@
             "record-advance-directive",
             "record-advance-directive-withdrawal"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -16562,7 +19061,20 @@
           "actions": [],
           "recordTypes": [
             "donation-preference"
-          ]
+          ],
+          "readableFields": {
+            "donation-preference": [
+              "preference-code",
+              "person-uri",
+              "instruction",
+              "organ-scope",
+              "effective-from",
+              "review-by",
+              "withdrawn-on",
+              "registering-authority",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "directive-reader",
@@ -16575,7 +19087,21 @@
           "actions": [],
           "recordTypes": [
             "advance-directive"
-          ]
+          ],
+          "readableFields": {
+            "advance-directive": [
+              "directive-code",
+              "person-uri",
+              "directive-category",
+              "directive-scope",
+              "instruction-summary",
+              "effective-from",
+              "review-by",
+              "withdrawn-on",
+              "recording-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -16874,7 +19400,29 @@
             "organization",
             "qualification-specification",
             "qualification-unit"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "jurisdiction"
+            ],
+            "qualification-specification": [
+              "specification-code",
+              "title",
+              "framework-level-code",
+              "awarding-organization",
+              "jurisdiction"
+            ],
+            "qualification-unit": [
+              "unit-code",
+              "qualification-specification",
+              "title",
+              "credit-value",
+              "credit-unit",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -16890,7 +19438,40 @@
             "awarding-organization-authorization",
             "qualification-specification",
             "qualification-unit"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "organization-code",
+              "name",
+              "jurisdiction"
+            ],
+            "awarding-organization-authorization": [
+              "authorization-code",
+              "awarding-organization",
+              "authorized-activity",
+              "authorization-conditions",
+              "scope-code",
+              "valid-from",
+              "valid-to",
+              "regulator-uri",
+              "jurisdiction"
+            ],
+            "qualification-specification": [
+              "specification-code",
+              "title",
+              "framework-level-code",
+              "awarding-organization",
+              "jurisdiction"
+            ],
+            "qualification-unit": [
+              "unit-code",
+              "qualification-specification",
+              "title",
+              "credit-value",
+              "credit-unit",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -17122,7 +19703,8 @@
           "actions": [
             "record-spectrum-authorization"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "numbering-recorder",
@@ -17135,7 +19717,8 @@
           "actions": [
             "record-numbering-assignment"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -17148,7 +19731,25 @@
           "actions": [],
           "recordTypes": [
             "spectrum-authorization"
-          ]
+          ],
+          "readableFields": {
+            "spectrum-authorization": [
+              "authorization-code",
+              "holder-uri",
+              "authorized-activity",
+              "authorization-conditions",
+              "lower-frequency-khz",
+              "upper-frequency-khz",
+              "maximum-power-watts",
+              "station-location",
+              "emission-designator",
+              "permitted-use",
+              "valid-from",
+              "valid-to",
+              "issuing-authority",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "numbering-reader",
@@ -17161,7 +19762,19 @@
           "actions": [],
           "recordTypes": [
             "numbering-assignment"
-          ]
+          ],
+          "readableFields": {
+            "numbering-assignment": [
+              "assignment-code",
+              "holder-uri",
+              "numbering-service",
+              "number-block",
+              "valid-from",
+              "valid-to",
+              "issuing-authority",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -17190,8 +19803,8 @@
     {
       "id": "administrative-metadata-catalogue",
       "title": "Registers, datasets and reporting obligations catalogue",
-      "task": "Describe one register, dataset, or reporting obligation with accountable organization, legal basis, subject, update frequency, access reference, and recorded lifecycle facts.",
-      "summary": "Describe one register, dataset, or reporting obligation with accountable organization, legal basis, subject, update frequency, access reference, and recorded lifecycle facts.",
+      "task": "Describe one register, dataset or reporting obligation with its accountable organization, legal basis, subject, update frequency, access reference and lifecycle.",
+      "summary": "Describe one register, dataset or reporting obligation with its accountable organization, legal basis, subject, update frequency, access reference and lifecycle.",
       "catalogueRows": [
         "R274",
         "R275"
@@ -17216,10 +19829,10 @@
         {
           "id": "administrative-catalogue-entry",
           "label": "Administrative catalogue entry",
-          "description": "Describe one register, dataset, or reporting obligation with accountable organization, legal basis, subject, update frequency, access reference, and recorded lifecycle facts.",
+          "description": "A register, dataset or reporting obligation described by its accountable source.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "entry-code",
@@ -17292,6 +19905,12 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": []
@@ -17300,8 +19919,8 @@
       "actions": [
         {
           "id": "record-administrative-catalogue-entry",
-          "label": "Record administrative catalogue entry",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a catalogue entry",
+          "description": "Record one description, including who is accountable, how often it changes and where to request access."
         }
       ],
       "accessProfiles": [
@@ -17316,7 +19935,8 @@
           "actions": [
             "record-administrative-catalogue-entry"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -17329,7 +19949,23 @@
           "actions": [],
           "recordTypes": [
             "administrative-catalogue-entry"
-          ]
+          ],
+          "readableFields": {
+            "administrative-catalogue-entry": [
+              "entry-code",
+              "entry-kind",
+              "entry-title",
+              "accountable-organization-uri",
+              "legal-basis-uri",
+              "subject-summary",
+              "update-frequency",
+              "access-reference-uri",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -17343,15 +19979,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "30ec8508cf910420fdb5b60562955e3105e8dbc0f787901e1cfd3dcdfda9037c"
         }
       },
       "download": {
         "path": "content/downloads/administrative-metadata-catalogue-starter.zip",
-        "sha256": "a7b677d0f1a58256c1bcd898a5b81024450c0a4609e1dfb64f3428c49196bf35",
-        "bytes": 73369
+        "sha256": "983162d35c121cda6f150280eb5cca30cb241744b12bdc5f7120c10936fd5abf",
+        "bytes": 80303
       }
     },
     {
@@ -17497,7 +20134,22 @@
           ],
           "recordTypes": [
             "location-reference"
-          ]
+          ],
+          "readableFields": {
+            "location-reference": [
+              "location-code",
+              "official-name",
+              "administrative-level",
+              "parent",
+              "geometry-uri",
+              "name-status",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -17510,7 +20162,21 @@
           "actions": [],
           "recordTypes": [
             "location-reference"
-          ]
+          ],
+          "readableFields": {
+            "location-reference": [
+              "location-code",
+              "official-name",
+              "administrative-level",
+              "parent",
+              "geometry-uri",
+              "name-status",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -17670,7 +20336,8 @@
             "record-product-authorization",
             "record-product-authorization-status"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -17683,7 +20350,22 @@
           "actions": [],
           "recordTypes": [
             "product-authorization"
-          ]
+          ],
+          "readableFields": {
+            "product-authorization": [
+              "authorization-code",
+              "holder-uri",
+              "product-uri",
+              "active-substance-uri",
+              "authorized-use",
+              "conditions",
+              "recorded-status",
+              "source-effective-on",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -17696,7 +20378,13 @@
           "actions": [],
           "recordTypes": [
             "product-authorization"
-          ]
+          ],
+          "readableFields": {
+            "product-authorization": [
+              "authorization-code",
+              "recorded-status"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -17898,7 +20586,29 @@
           "recordTypes": [
             "firearm",
             "possession-permission"
-          ]
+          ],
+          "readableFields": {
+            "firearm": [
+              "record-code",
+              "serial-number",
+              "manufacturer",
+              "category",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "possession-permission": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "firearm",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -17912,7 +20622,27 @@
           "recordTypes": [
             "firearm",
             "possession-permission"
-          ]
+          ],
+          "readableFields": {
+            "firearm": [
+              "record-code",
+              "serial-number",
+              "manufacturer",
+              "category",
+              "jurisdiction"
+            ],
+            "possession-permission": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "firearm",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -18102,7 +20832,27 @@
           "recordTypes": [
             "organization",
             "statistical-unit"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "statistical-unit": [
+              "record-code",
+              "organization",
+              "unit-kind",
+              "activity-code",
+              "activity-scheme",
+              "reference-date",
+              "size-band",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -18116,7 +20866,25 @@
           "recordTypes": [
             "organization",
             "statistical-unit"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "statistical-unit": [
+              "record-code",
+              "organization",
+              "unit-kind",
+              "activity-code",
+              "activity-scheme",
+              "reference-date",
+              "size-band",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -18268,7 +21036,8 @@
             "record-confirmed-enrollment",
             "record-enrollment-status"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -18281,7 +21050,20 @@
           "actions": [],
           "recordTypes": [
             "programme-enrollment"
-          ]
+          ],
+          "readableFields": {
+            "programme-enrollment": [
+              "enrollment-code",
+              "beneficiary-uri",
+              "program-uri",
+              "eligibility-decision-uri",
+              "enrollment-status",
+              "enrollment-date",
+              "authority",
+              "jurisdiction",
+              "status-effective-on"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -18531,7 +21313,33 @@
             "organization",
             "organization-registration",
             "supporting-document-filing"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "organization-registration": [
+              "record-code",
+              "organization",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "registration-kind",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "supporting-document-filing": [
+              "registration",
+              "source-reference",
+              "description",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -18545,7 +21353,25 @@
           "recordTypes": [
             "organization",
             "organization-registration"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "organization-registration": [
+              "record-code",
+              "organization",
+              "authority",
+              "purpose",
+              "valid-from",
+              "valid-to",
+              "registration-kind",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -18558,7 +21384,14 @@
           "actions": [],
           "recordTypes": [
             "organization-registration"
-          ]
+          ],
+          "readableFields": {
+            "organization-registration": [
+              "record-code",
+              "purpose",
+              "registration-kind"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -18961,7 +21794,8 @@
             "record-radon-site",
             "record-radon-assessment"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "dose-recorder",
@@ -18974,7 +21808,8 @@
           "actions": [
             "record-personal-dose"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -18990,7 +21825,48 @@
             "radiation-permit",
             "radon-site",
             "radon-assessment"
-          ]
+          ],
+          "readableFields": {
+            "radiation-source": [
+              "source-code",
+              "source-kind",
+              "holder-uri",
+              "facility-uri",
+              "nuclide-code",
+              "activity-becquerels",
+              "recorded-status",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "radiation-permit": [
+              "permit-code",
+              "holder-uri",
+              "facility-uri",
+              "authorized-activity",
+              "authorization-conditions",
+              "valid-from",
+              "valid-to",
+              "issuing-authority",
+              "jurisdiction"
+            ],
+            "radon-site": [
+              "site-code",
+              "site-name",
+              "location-description",
+              "jurisdiction"
+            ],
+            "radon-assessment": [
+              "assessment-code",
+              "site",
+              "measurement-from",
+              "measurement-to",
+              "assessed-on",
+              "radon-bq-m3",
+              "method",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "dose-reader",
@@ -19003,7 +21879,18 @@
           "actions": [],
           "recordTypes": [
             "personal-dose-record"
-          ]
+          ],
+          "readableFields": {
+            "personal-dose-record": [
+              "dose-code",
+              "person-uri",
+              "monitoring-from",
+              "monitoring-to",
+              "effective-dose-millisieverts",
+              "dosimetry-provider-uri",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -19149,7 +22036,8 @@
           "actions": [
             "record-rail-vehicle-registration"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -19162,7 +22050,20 @@
           "actions": [],
           "recordTypes": [
             "rail-vehicle-registration"
-          ]
+          ],
+          "readableFields": {
+            "rail-vehicle-registration": [
+              "vehicle-code",
+              "valid-from",
+              "valid-to",
+              "jurisdiction",
+              "european-vehicle-number",
+              "keeper-uri",
+              "participant-code",
+              "design-type-reference",
+              "recorded-status"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -19432,7 +22333,37 @@
             "organization",
             "aquaculture-site",
             "aquaculture-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "aquaculture-site": [
+              "record-code",
+              "operator",
+              "name",
+              "location-reference",
+              "production-system",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "aquaculture-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "site",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -19447,7 +22378,34 @@
             "organization",
             "aquaculture-site",
             "aquaculture-authorization"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "aquaculture-site": [
+              "record-code",
+              "operator",
+              "name",
+              "location-reference",
+              "production-system",
+              "jurisdiction"
+            ],
+            "aquaculture-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "site",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -19741,7 +22699,17 @@
           "recordTypes": [
             "forest-reproductive-material",
             "forest-material-certification"
-          ]
+          ],
+          "readableFields": {
+            "forest-reproductive-material": [
+              "material-code",
+              "jurisdiction"
+            ],
+            "forest-material-certification": [
+              "certificate-code",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -19756,7 +22724,41 @@
             "forestry-permission",
             "forest-reproductive-material",
             "forest-material-certification"
-          ]
+          ],
+          "readableFields": {
+            "forestry-permission": [
+              "permission-code",
+              "holder-uri",
+              "land-unit-uri",
+              "activity",
+              "restocking-due-date",
+              "restocking-area-hectares",
+              "recorded-status",
+              "source-effective-on",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "forest-reproductive-material": [
+              "material-code",
+              "material-kind",
+              "species-name",
+              "provenance-source",
+              "supplier-uri",
+              "lot-code",
+              "jurisdiction"
+            ],
+            "forest-material-certification": [
+              "certificate-code",
+              "certified-material",
+              "certifying-organization",
+              "certification-scheme",
+              "certification-scope",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -20261,7 +23263,66 @@
             "regulated-fund",
             "financial-benchmark",
             "supervisory-action"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "financial-service-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "service-category",
+              "source-reference",
+              "jurisdiction"
+            ],
+            "regulated-fund": [
+              "fund-code",
+              "name",
+              "manager",
+              "fund-category",
+              "recorded-status",
+              "authorization-date",
+              "cessation-date",
+              "source-reference",
+              "authority",
+              "jurisdiction"
+            ],
+            "financial-benchmark": [
+              "benchmark-code",
+              "name",
+              "administrator",
+              "benchmark-category",
+              "recorded-status",
+              "first-published-date",
+              "cessation-date",
+              "source-reference",
+              "authority",
+              "jurisdiction"
+            ],
+            "supervisory-action": [
+              "action-code",
+              "subject-organization",
+              "subject-fund",
+              "subject-benchmark",
+              "authority",
+              "action-type",
+              "action-date",
+              "start-date",
+              "end-date",
+              "action-description",
+              "source-reference",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -20278,7 +23339,61 @@
             "regulated-fund",
             "financial-benchmark",
             "supervisory-action"
-          ]
+          ],
+          "readableFields": {
+            "organization": [
+              "record-code",
+              "name",
+              "formation-date",
+              "jurisdiction"
+            ],
+            "financial-service-authorization": [
+              "record-code",
+              "holder",
+              "authority",
+              "activity",
+              "conditions",
+              "valid-from",
+              "valid-to",
+              "service-category",
+              "jurisdiction"
+            ],
+            "regulated-fund": [
+              "fund-code",
+              "name",
+              "manager",
+              "fund-category",
+              "recorded-status",
+              "authorization-date",
+              "cessation-date",
+              "authority",
+              "jurisdiction"
+            ],
+            "financial-benchmark": [
+              "benchmark-code",
+              "name",
+              "administrator",
+              "benchmark-category",
+              "recorded-status",
+              "first-published-date",
+              "cessation-date",
+              "authority",
+              "jurisdiction"
+            ],
+            "supervisory-action": [
+              "action-code",
+              "subject-organization",
+              "subject-fund",
+              "subject-benchmark",
+              "authority",
+              "action-type",
+              "action-date",
+              "start-date",
+              "end-date",
+              "action-description",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -20442,7 +23557,8 @@
             "record-food-feed-authorization",
             "record-food-feed-authorization-status"
           ],
-          "recordTypes": []
+          "recordTypes": [],
+          "readableFields": {}
         },
         {
           "id": "reader",
@@ -20455,7 +23571,22 @@
           "actions": [],
           "recordTypes": [
             "food-feed-authorization"
-          ]
+          ],
+          "readableFields": {
+            "food-feed-authorization": [
+              "authorization-code",
+              "object-kind",
+              "regulated-object-uri",
+              "holder-uri",
+              "authorized-use",
+              "conditions",
+              "recorded-status",
+              "source-effective-on",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -20770,7 +23901,15 @@
           ],
           "recordTypes": [
             "supporting-document-filing"
-          ]
+          ],
+          "readableFields": {
+            "supporting-document-filing": [
+              "permit",
+              "source-reference",
+              "description",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "reader",
@@ -20784,7 +23923,35 @@
           "recordTypes": [
             "environmental-permit",
             "environmental-release-report"
-          ]
+          ],
+          "readableFields": {
+            "environmental-permit": [
+              "permit-code",
+              "permit-kind",
+              "holder-uri",
+              "facility-uri",
+              "authorized-activity",
+              "limits-reference-uri",
+              "recorded-status",
+              "source-effective-on",
+              "valid-from",
+              "valid-to",
+              "jurisdiction"
+            ],
+            "environmental-release-report": [
+              "report-code",
+              "permit",
+              "facility-uri",
+              "reporting-from",
+              "reporting-to",
+              "pollutant-code",
+              "receiving-medium",
+              "released-quantity",
+              "quantity-unit",
+              "submitted-on",
+              "jurisdiction"
+            ]
+          }
         },
         {
           "id": "evidence-source",
@@ -20797,7 +23964,13 @@
           "actions": [],
           "recordTypes": [
             "environmental-permit"
-          ]
+          ],
+          "readableFields": {
+            "environmental-permit": [
+              "permit-code",
+              "recorded-status"
+            ]
+          }
         }
       ],
       "valuesKeys": [],
@@ -20824,16 +23997,13 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+    "projectCatalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
     "promotedIds": [
-      "administrative-metadata-catalogue",
       "alerts-watchlist",
       "animal-health-status",
       "bank-account-register",
       "beneficial-ownership",
       "business-register",
-      "central-credit-register",
-      "clinical-trials",
       "collateral-interests",
       "companion-animals",
       "contact-preferences",
@@ -20841,7 +24011,6 @@
       "donation-preferences-directives",
       "education-institutions",
       "emas-register",
-      "energy-performance-certificates",
       "environmental-permits",
       "farmer-registry",
       "financial-services-register",
@@ -20861,21 +24030,18 @@
       "plant-protection-products",
       "population-register",
       "programme-enrollment",
-      "property-valuations",
       "public-disclosure-filings",
       "public-funding-state-aid",
       "public-organizations",
       "public-transport-stops",
       "qualification-specifications",
       "radiation-protection",
-      "registered-legal-instruments",
       "rented-housing-registration",
       "representation-mandates",
       "seed-certification",
       "social-insurance-contributors",
       "statistical-business-register",
       "supplier-prequalification",
-      "tax-regime-catalogue",
       "vehicle-titles",
       "water-bodies-and-monitoring-sites"
     ]

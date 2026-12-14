@@ -86,6 +86,14 @@ await record.getByText("assessment-code: string", { exact: true }).waitFor();
 const profile = page.locator(".mp-profile").first();
 await profile.locator("summary").first().click();
 assert.equal(await profile.locator(".mp-profile-content").isVisible(), true);
+await page.goto(origin + "/packs/learner-records/");
+const evidence = page.locator(".mp-profile").filter({ hasText: "evidence-source" });
+await evidence.locator("summary").first().click();
+const allowed = evidence.locator("[data-readable-fields]");
+await allowed.getByText("6 of 9 listed fields", { exact: true }).click();
+assert.equal(await allowed.locator("code").count(), 6);
+assert.equal(await allowed.getByText("person", { exact: true }).count(), 0);
+assert.equal(await allowed.getByText("qualification-title", { exact: true }).isVisible(), true);
 await page.goto(origin + "/packs/professional-licensing/");
 await page.getByRole("link", { name: "Prepare a contribution" }).click();
 assert.equal(
@@ -126,6 +134,7 @@ for (const width of [1488, 1024, 736, 375, 320]) {
     "/",
     "/packs/dhis2-tracker/",
     "/packs/professional-licensing/",
+    "/packs/learner-records/",
     "/collections/licensing/",
     "/privacy/",
     "/contribute/",
@@ -140,6 +149,11 @@ for (const width of [1488, 1024, 736, 375, 320]) {
     if (path === "/packs/professional-licensing/") {
       await page.locator(".mp-record-fields > summary").first().click();
       await page.locator(".mp-profile > summary").first().click();
+    }
+    if (path === "/packs/learner-records/") {
+      await evidence.locator("summary").first().click();
+      await allowed.getByText("6 of 9 listed fields", { exact: true }).click();
+      assert.equal(await allowed.evaluate(node => node.scrollWidth > node.clientWidth), false);
     }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > innerWidth,

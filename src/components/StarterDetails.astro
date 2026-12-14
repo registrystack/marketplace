@@ -4,7 +4,7 @@ const { starter } = Astro.props;
 const isProject = starter.format === 'project';
 const label = id => starter.recordTypes.find(type => type.id === id)?.label || words(id);
 const fieldTypes = { string: 'Text', text: 'Long text', date: 'Date', 'vocabulary-code': 'Code from a list', boolean: 'Yes or no', int64: 'Whole number', decimal: 'Number', 'crs84-point': 'Map point' };
-const classifications = { public: 'Public', internal: 'Staff only', restricted: 'Restricted' };
+const classifications = { public: 'Public', internal: 'Internal', restricted: 'Restricted' };
 const parts = { staffUi: 'Staff UI configuration', evidenceCompanion: 'Evidence companion', clients: 'Client examples', statistics: 'Statistics', modules: isProject ? 'Modules enabled by default' : 'Modules' };
 const mutationModes = { 'create-only': 'Added once, never changed', mutable: 'Can be changed' };
 const sourceLabel = value => {
@@ -72,7 +72,7 @@ const sourceLabel = value => {
   <section class="mp-detail-section" aria-labelledby="actions-title">
     <header class="mp-section-heading">
       <p class="mp-eyebrow mp-section-kind">Changes</p>
-      <h2 id="actions-title">The changes staff can record.</h2>
+      <h2 id="actions-title">Changes you can record.</h2>
       <p>These actions record changes under your institution’s rules. Your authority remains responsible for the decisions.</p>
     </header>
     {starter.actions.length === 0 ? (
@@ -96,7 +96,7 @@ const sourceLabel = value => {
     <header class="mp-section-heading">
       <p class="mp-eyebrow mp-section-kind">Access</p>
       <h2 id="access-title">Who can do what.</h2>
-      <p>Access profiles describe permitted actions and readable record types. Your team assigns people and configures the required scopes and purposes.</p>
+      <p>Open a profile to see its actions and readable record fields. Some profiles allow only a specific lookup. Check the project for permitted requests, purpose, scope and row access rules. Calculated results are outside these field lists.</p>
     </header>
     <div class="mp-profile-list">
       {starter.accessProfiles.map(profile => (
@@ -118,7 +118,21 @@ const sourceLabel = value => {
             <div>
               <h4>Readable record types</h4>
               {profile.recordTypes.length
-                ? <ul>{profile.recordTypes.map(id => <li>{label(id)} <code>({id})</code></li>)}</ul>
+                ? <ul>{profile.recordTypes.map(id => {
+                    const fields = profile.readableFields?.[id];
+                    const type = starter.recordTypes.find(record => record.id === id);
+                    return (
+                      <li>
+                        {label(id)} <code>({id})</code>
+                        {fields && type && (
+                          <details class="mp-technical-details" data-readable-fields>
+                            <summary>{fields.length} of {type.fields.length} listed fields</summary>
+                            <ul>{fields.map(field => <li>{words(field)} <code>{field}</code></li>)}</ul>
+                          </details>
+                        )}
+                      </li>
+                    );
+                  })}</ul>
                 : <p>No readable record types are listed.</p>}
             </div>
             <div>

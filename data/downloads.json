@@ -6,7 +6,7 @@
     "bytes": 153129,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -29,7 +29,7 @@
     "bytes": 168931,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -52,7 +52,7 @@
     "bytes": 145885,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -75,7 +75,7 @@
     "bytes": 96770,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -99,7 +99,7 @@
     "bytes": 211140,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -122,7 +122,7 @@
     "bytes": 100659,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -146,7 +146,7 @@
     "bytes": 163810,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -169,7 +169,7 @@
     "bytes": 119744,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -193,7 +193,7 @@
     "bytes": 83260,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -217,7 +217,7 @@
     "bytes": 121607,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -241,7 +241,7 @@
     "bytes": 151485,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -264,7 +264,7 @@
     "bytes": 105612,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -288,7 +288,7 @@
     "bytes": 156675,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -312,7 +312,7 @@
     "bytes": 136250,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -335,7 +335,7 @@
     "bytes": 95451,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -358,7 +358,7 @@
     "bytes": 79510,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -381,7 +381,7 @@
     "bytes": 75333,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -405,7 +405,7 @@
     "bytes": 92289,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -424,11 +424,11 @@
   "central-credit-register": {
     "kind": "starter",
     "assetPath": "content/downloads/central-credit-register-starter.zip",
-    "sha256": "c9a74246b1197f704c203c1a3b98eb3c8a20b19ee27544ee75c3195d54b17dc1",
-    "bytes": 68013,
+    "sha256": "8e6afb3471e4f3d19328a2e90c09579805407b624da6aa32bb8e074830ecb351",
+    "bytes": 75916,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -436,9 +436,10 @@
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "revision": "af10377ab57a416b07e93cc8277764895e974689",
         "version": "0.3.0",
-        "license": "CC-BY-4.0"
+        "license": "CC-BY-4.0",
+        "selectionSha256": "f5c0d7d55787635fc213cfad8072ca642106b9f361394f91d74fcbe6c83af7ab"
       }
     },
     "format": "Native BReg project",
@@ -447,11 +448,11 @@
   "clinical-trials": {
     "kind": "starter",
     "assetPath": "content/downloads/clinical-trials-starter.zip",
-    "sha256": "bdf9312e9ac1bae3df5bc6c05e4411a65394063001db4c5fa6454240ccb4ec63",
-    "bytes": 70057,
+    "sha256": "b60f9f5f8d6bd83e190fbb75368a8e5b2f43d915f6e815d68bed980284a6dd6e",
+    "bytes": 75644,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -459,9 +460,10 @@
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "revision": "af10377ab57a416b07e93cc8277764895e974689",
         "version": "0.3.0",
-        "license": "CC-BY-4.0"
+        "license": "CC-BY-4.0",
+        "selectionSha256": "601e5db54d87f879c62843539f6f81a5e3330ab88a5698f8b42e210eb902edf5"
       }
     },
     "format": "Native BReg project",
@@ -474,7 +476,7 @@
     "bytes": 68894,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -498,7 +500,7 @@
     "bytes": 93139,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -521,7 +523,7 @@
     "bytes": 103664,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -541,11 +543,11 @@
   "energy-performance-certificates": {
     "kind": "starter",
     "assetPath": "content/downloads/energy-performance-certificates-starter.zip",
-    "sha256": "20ec11d6913acd18f9a2de006f1625eed8b2665852b7085909d2d3124d9c368d",
-    "bytes": 62882,
+    "sha256": "ae9fe708ffd879645690f8114ee8c73378e188ce66043158c03adb266c756684",
+    "bytes": 97761,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -553,9 +555,10 @@
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "revision": "af10377ab57a416b07e93cc8277764895e974689",
         "version": "0.3.0",
-        "license": "CC-BY-4.0"
+        "license": "CC-BY-4.0",
+        "selectionSha256": "f18aa8c34cb27fdd490bfcfaf04bc210af00c2d9e9b21ac2c4460edb82c0105c"
       }
     },
     "format": "Native BReg project",
@@ -568,7 +571,7 @@
     "bytes": 92642,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -592,7 +595,7 @@
     "bytes": 119099,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -616,7 +619,7 @@
     "bytes": 89106,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -640,7 +643,7 @@
     "bytes": 138359,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -663,7 +666,7 @@
     "bytes": 67244,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -683,11 +686,11 @@
   "property-valuations": {
     "kind": "starter",
     "assetPath": "content/downloads/property-valuations-starter.zip",
-    "sha256": "1fb9b51610f02726db7439cd58dd2afc98bd7b24f7772f12607a2c821420ac0f",
-    "bytes": 64538,
+    "sha256": "d977f3b3d9f4c147d33a164620b3359d29d177e27f0de2c382abf4a8529e0421",
+    "bytes": 93433,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -695,9 +698,10 @@
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "revision": "af10377ab57a416b07e93cc8277764895e974689",
         "version": "0.3.0",
-        "license": "CC-BY-4.0"
+        "license": "CC-BY-4.0",
+        "selectionSha256": "d028d900f7aa3754a65362583eaab9392d23e468877d01dab9da9292afca22a8"
       }
     },
     "format": "Native BReg project",
@@ -710,7 +714,7 @@
     "bytes": 90065,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -733,7 +737,7 @@
     "bytes": 187146,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -752,11 +756,11 @@
   "tax-regime-catalogue": {
     "kind": "starter",
     "assetPath": "content/downloads/tax-regime-catalogue-starter.zip",
-    "sha256": "570bd516a97db76a02ae7932552506aca94ec8c5c9d52306b0a2689cda2148bd",
-    "bytes": 67329,
+    "sha256": "5c53e7fb6ffe91770ba66f18138bb05c015135dfd66562e26bff5a5a8d638457",
+    "bytes": 74914,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -764,9 +768,10 @@
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "revision": "af10377ab57a416b07e93cc8277764895e974689",
         "version": "0.3.0",
-        "license": "CC-BY-4.0"
+        "license": "CC-BY-4.0",
+        "selectionSha256": "9adc46bc4eb85597762fbea5e00a7cf5753f1c4cf58411a6ea0b2742515cf0c3"
       }
     },
     "format": "Native BReg project",
@@ -779,7 +784,7 @@
     "bytes": 80738,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -803,7 +808,7 @@
     "bytes": 186906,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -827,7 +832,7 @@
     "bytes": 175634,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -850,7 +855,7 @@
     "bytes": 150485,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -873,7 +878,7 @@
     "bytes": 141177,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -896,7 +901,7 @@
     "bytes": 143959,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -919,7 +924,7 @@
     "bytes": 105650,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -942,7 +947,7 @@
     "bytes": 137916,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -965,7 +970,7 @@
     "bytes": 105516,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -989,7 +994,7 @@
     "bytes": 108116,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1013,7 +1018,7 @@
     "bytes": 150113,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1036,7 +1041,7 @@
     "bytes": 95817,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1059,7 +1064,7 @@
     "bytes": 771831,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1082,7 +1087,7 @@
     "bytes": 83550,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1106,7 +1111,7 @@
     "bytes": 102599,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1129,7 +1134,7 @@
     "bytes": 150643,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1152,7 +1157,7 @@
     "bytes": 73962,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1176,7 +1181,7 @@
     "bytes": 110741,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1200,7 +1205,7 @@
     "bytes": 73634,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1224,7 +1229,7 @@
     "bytes": 82234,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1248,7 +1253,7 @@
     "bytes": 85012,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1272,7 +1277,7 @@
     "bytes": 167546,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1295,7 +1300,7 @@
     "bytes": 310068,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1318,7 +1323,7 @@
     "bytes": 173710,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1341,7 +1346,7 @@
     "bytes": 167452,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1364,7 +1369,7 @@
     "bytes": 65604,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1387,7 +1392,7 @@
     "bytes": 95220,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1411,7 +1416,7 @@
     "bytes": 88857,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1435,7 +1440,7 @@
     "bytes": 113471,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1458,7 +1463,7 @@
     "bytes": 129265,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1481,7 +1486,7 @@
     "bytes": 139268,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1500,11 +1505,11 @@
   "registered-legal-instruments": {
     "kind": "starter",
     "assetPath": "content/downloads/registered-legal-instruments-starter.zip",
-    "sha256": "2c9da58d4c1142da2d9d661692548ccb8a5b54bedd43a1be3cfee3bff8327f50",
-    "bytes": 60516,
+    "sha256": "fc2aafd6bab20853b42d68195fa163834f4bd10136e281bef5bd3c7aa8b73672",
+    "bytes": 73946,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1512,9 +1517,10 @@
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "revision": "af10377ab57a416b07e93cc8277764895e974689",
         "version": "0.3.0",
-        "license": "CC-BY-4.0"
+        "license": "CC-BY-4.0",
+        "selectionSha256": "7cabdc29f06492cf941c2fb2816cff48cfd7bfc52050eb018ff2cd3304433613"
       }
     },
     "format": "Native BReg project",
@@ -1527,7 +1533,7 @@
     "bytes": 82721,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1551,7 +1557,7 @@
     "bytes": 68869,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1575,7 +1581,7 @@
     "bytes": 174702,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1598,7 +1604,7 @@
     "bytes": 162463,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1621,7 +1627,7 @@
     "bytes": 88938,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1641,11 +1647,11 @@
   "administrative-metadata-catalogue": {
     "kind": "starter",
     "assetPath": "content/downloads/administrative-metadata-catalogue-starter.zip",
-    "sha256": "a7b677d0f1a58256c1bcd898a5b81024450c0a4609e1dfb64f3428c49196bf35",
-    "bytes": 73369,
+    "sha256": "983162d35c121cda6f150280eb5cca30cb241744b12bdc5f7120c10936fd5abf",
+    "bytes": 80303,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1653,9 +1659,10 @@
       },
       "publicschema": {
         "repository": "https://github.com/PublicSchema/publicschema.org",
-        "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+        "revision": "af10377ab57a416b07e93cc8277764895e974689",
         "version": "0.3.0",
-        "license": "CC-BY-4.0"
+        "license": "CC-BY-4.0",
+        "selectionSha256": "30ec8508cf910420fdb5b60562955e3105e8dbc0f787901e1cfd3dcdfda9037c"
       }
     },
     "format": "Native BReg project",
@@ -1668,7 +1675,7 @@
     "bytes": 118853,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1691,7 +1698,7 @@
     "bytes": 146386,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1714,7 +1721,7 @@
     "bytes": 85175,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1737,7 +1744,7 @@
     "bytes": 78242,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1760,7 +1767,7 @@
     "bytes": 245138,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1783,7 +1790,7 @@
     "bytes": 129076,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1806,7 +1813,7 @@
     "bytes": 71932,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1830,7 +1837,7 @@
     "bytes": 84851,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1854,7 +1861,7 @@
     "bytes": 138887,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1877,7 +1884,7 @@
     "bytes": 167909,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1900,7 +1907,7 @@
     "bytes": 69815,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1924,7 +1931,7 @@
     "bytes": 242407,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
@@ -1983,7 +1990,7 @@
     "bytes": 82884,
     "source": {
       "kind": "Native BReg project export",
-      "catalogueSha256": "5ccd3b9a0af36b5c50b87d6257ab95bcf1961da151ff78d6509e8121e9ce7c54",
+      "catalogueSha256": "25fa9ccf99a8179cceb9201e09a8389910e7dadb2360262e6b2c304ea064258b",
       "breg": {
         "repository": "https://github.com/registrystack/registry-stack.git",
         "revision": "47cf21c6619282455da0b706958f4b5c9e68af06",
