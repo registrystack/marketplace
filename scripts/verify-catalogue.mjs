@@ -40,18 +40,19 @@ const expectedAssetPin = {
   starterCount: 84,
 };
 
-const pilotIds = new Set([
+const selectionIds = new Set([
   "address-building-register", "animal-breeding-organisations", "aquaculture-register",
-  "customs-trader-authorisations", "food-feed-authorisations", "immigration-sponsor-licences",
+  "customs-trader-authorisations", "driver-licensing", "energy-provider-registrations",
+  "food-feed-authorisations", "immigration-sponsor-licences",
   "mining-cadastre", "pharmaceutical-operator-licensing", "premises-licences",
   "professional-licensing", "road-transport-licensing", "spectrum-assignments",
-  "trade-authorizations", "trusted-lists",
+  "taxpayer-registration", "trade-authorizations", "trusted-lists",
 ]);
 
 export function reviewedProjectIds(catalogue, promotedIds = catalogue.marketplaceImport.promotedIds ?? []) {
   assert.ok(Array.isArray(promotedIds), "Expected a list of reviewed promotions");
   const starterIds = new Set(catalogue.starters.map(row => row.id));
-  const ids = new Set(pilotIds);
+  const ids = new Set(selectionIds);
   for (const id of promotedIds) {
     assert.ok(starterIds.has(id), id + ": unknown starter promotion");
     assert.ok(!ids.has(id), id + ": duplicate or pilot promotion");
@@ -126,7 +127,7 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
     assert.equal(starter.format, project ? "project" : "template", starter.id + ": starter format");
     if (project) {
       let publicschema = templateSource.publicschema;
-      if (pilotIds.has(starter.id)) {
+      if (selectionIds.has(starter.id)) {
         const { selectionSha256 } = starter.source.publicschema;
         assert.match(selectionSha256 ?? "", sha256Pattern, starter.id + ": PublicSchema selection");
         publicschema = { ...projectSource.publicschema, selectionSha256 };

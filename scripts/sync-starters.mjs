@@ -47,7 +47,10 @@ export function mergeProjects({ catalogue, downloads, collections }, bytes, proj
   assert.ok(!requested.includes(formerId), formerId + ": promote programme-enrollment instead");
   promoteEnrollment({ catalogue, downloads, collections }, incoming, requested);
   reviewedProjectIds(catalogue, requested);
-  const previous = catalogue.marketplaceImport.promotedIds ?? [];
+  // Only a reviewed change to the selection list can retire a conversion.
+  // Verification below still requires the exact pins and a selection checksum.
+  const selected = reviewedProjectIds(catalogue, []);
+  const previous = (catalogue.marketplaceImport.promotedIds ?? []).filter(id => !selected.has(id));
   const promotedIds = [...new Set([...previous, ...requested])].sort();
   const projectIds = reviewedProjectIds(catalogue, promotedIds);
   const projects = new Map();

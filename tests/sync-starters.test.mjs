@@ -179,3 +179,25 @@ test("a renamed template stays put until explicit promotion and cannot coexist w
   current.downloads[old].sha256 = digest("drift");
   assert.throws(() => sync(current, incoming, ids.join(",")), /social-registry/);
 });
+
+test("a reviewed rebuild moves one conversion to its pinned selection and cannot go back", () => {
+  const { current, incoming } = fixture();
+  const id = "taxpayer-registration";
+  const { marketplaceImport } = current.catalogue;
+  const row = incoming.starters.find(entry => entry.id === id);
+  const selected = incoming.starters.find(entry => entry.id === "professional-licensing");
+  const converted = incoming.starters.find(entry => entry.id === "guarantees-of-origin");
+  const original = structuredClone(converted.source);
+  current.catalogue.starters.find(entry => entry.id === id).source = original;
+  if (!marketplaceImport.promotedIds.includes(id)) marketplaceImport.promotedIds.push(id);
+  row.source = structuredClone(selected.source);
+  row.source.publicschema.selectionSha256 = digest("taxpayer selection");
+  sync(current, incoming);
+  assert.ok(!current.catalogue.marketplaceImport.promotedIds.includes(id));
+  assert.deepEqual(current.downloads[id].source.publicschema, row.source.publicschema);
+  const result = structuredClone(current);
+  sync(current, incoming);
+  assert.deepEqual(current, result);
+  row.source = original;
+  assert.throws(() => sync(current, incoming), /PublicSchema selection/);
+});

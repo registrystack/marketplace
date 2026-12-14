@@ -7,14 +7,15 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const readJson = (path) => JSON.parse(read(path));
 const privateRepository = /github\.com[/:]registrystack\/(?:registry-studio|breg-registry-starters)/i;
 
-test("the catalogue keeps 14 selected projects and 70 reviewed conversions", () => {
+test("all 84 projects retain the reviewed source for their delivery method", () => {
   const catalogue = readJson("data/starter-catalogue.json");
 
   assert.equal(catalogue.schemaVersion, 3);
   const promoted = new Set(catalogue.marketplaceImport.promotedIds ?? []);
-  assert.equal(promoted.size, 70);
+  assert.ok(!promoted.has("taxpayer-registration"));
+  assert.equal(promoted.size, catalogue.starters.filter(row => !row.source.publicschema.selectionSha256).length);
   assert.equal(catalogue.starters.filter(row => row.format === "project").length, 84);
-  assert.equal(catalogue.starters.filter(row => row.format === "template").length, 70 - promoted.size);
+  assert.equal(catalogue.starters.filter(row => row.format === "template").length, 0);
   assert.equal(catalogue.starters.length, 84);
   assert.equal(new Set(catalogue.starters.map(({ id }) => id)).size, 84);
   for (const starter of catalogue.starters) {

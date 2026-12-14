@@ -209,8 +209,7 @@
             "record-health-certification-status"
           ],
           "recordTypes": [
-            "assessment",
-            "certification"
+            "assessment"
           ]
         },
         {
@@ -1185,8 +1184,7 @@
             "record-issued-document"
           ],
           "recordTypes": [
-            "person",
-            "identity-document"
+            "person"
           ]
         },
         {
@@ -1645,8 +1643,8 @@
     {
       "id": "taxpayer-registration",
       "title": "Taxpayer and VAT registration",
-      "task": "Record an organizational taxpayer registration under one named tax category.",
-      "summary": "Record an organizational taxpayer registration under one named tax category.",
+      "task": "Record a tax authority's decision to register an organization for one tax. A reader who knows the registration code can retrieve the decision and follow the link to the organization. The same organization can have separate entries for different taxes.",
+      "summary": "",
       "catalogueRows": [
         "R035",
         "R036"
@@ -1670,14 +1668,14 @@
       "recordTypes": [
         {
           "id": "organization",
-          "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "label": "organization",
+          "description": "",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
           "fields": [
             {
-              "id": "record-code",
+              "id": "organization-code",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -1695,13 +1693,13 @@
               "classification": "restricted"
             },
             {
-              "id": "source-reference",
+              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "jurisdiction",
+              "id": "source-reference",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -1711,34 +1709,46 @@
         },
         {
           "id": "tax-registration",
-          "label": "Tax registration",
-          "description": "An organizational taxpayer recognition under one tax type.",
+          "label": "tax-registration",
+          "description": "",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
           "fields": [
             {
-              "id": "record-code",
+              "id": "registration-code",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "organization",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "organization"
             },
             {
-              "id": "authority",
+              "id": "registration-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "purpose",
+              "id": "registration-jurisdiction",
               "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "registration-purpose",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "tax-type",
+              "type": "vocabulary-code",
               "required": true,
               "classification": "restricted"
             },
@@ -1755,19 +1765,7 @@
               "classification": "restricted"
             },
             {
-              "id": "tax-type",
-              "type": "vocabulary-code",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
               "id": "source-reference",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -1775,7 +1773,7 @@
           ],
           "references": [
             {
-              "field": "organization",
+              "field": "registered-subject",
               "target": "organization"
             }
           ]
@@ -1784,13 +1782,13 @@
       "actions": [
         {
           "id": "record-organization",
-          "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "label": "Record an organization",
+          "description": ""
         },
         {
           "id": "record-tax-registration",
-          "label": "Record tax registration",
-          "description": "Record externally supplied tax registration facts without deciding the external process."
+          "label": "Record recognition for a tax",
+          "description": ""
         }
       ],
       "accessProfiles": [
@@ -1807,8 +1805,7 @@
             "record-tax-registration"
           ],
           "recordTypes": [
-            "organization",
-            "tax-registration"
+            "organization"
           ]
         },
         {
@@ -1837,15 +1834,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "58544a2e9c98c5ca245588d3f2604e6341211383c1a04c22c216ea2c89de71ab"
         }
       },
       "download": {
         "path": "content/downloads/taxpayer-registration-starter.zip",
-        "sha256": "598e998528761d70ec75d1f534c1c61446d47e37ba924f682f639b252ea448f3",
-        "bytes": 85588
+        "sha256": "7f8110324a8a1a8c485100168a32cd3df183f4ff36d79d08e9ec5bbec09eda66",
+        "bytes": 100159
       }
     },
     {
@@ -2838,8 +2836,8 @@
     {
       "id": "driver-licensing",
       "title": "Driver licensing",
-      "task": "Record a minimally identified person and reuse that person across externally issued driving entitlements for individual vehicle categories.",
-      "summary": "Record an externally issued driving entitlement for one holder and vehicle category.",
+      "task": "Record one person and link separately issued driving entitlements to that person. Each entry covers a single vehicle category. A recorder can correct the display name without replacing the holder reference. A reader can retrieve an entitlement without seeing the name or the private source reference.",
+      "summary": "",
       "catalogueRows": [
         "R168"
       ],
@@ -2854,15 +2852,15 @@
       "includes": {
         "staffUi": false,
         "evidenceCompanion": false,
-        "clients": true,
+        "clients": false,
         "statistics": false,
         "modules": false
       },
       "recordTypes": [
         {
           "id": "person",
-          "label": "Person",
-          "description": "A minimally identified person whose driving entitlements are recorded here.",
+          "label": "person",
+          "description": "",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 3,
@@ -2890,8 +2888,8 @@
         },
         {
           "id": "driving-entitlement",
-          "label": "Driving entitlement",
-          "description": "A recorded permission to drive one declared category.",
+          "label": "driving-entitlement",
+          "description": "",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 11,
@@ -2903,27 +2901,39 @@
               "classification": "restricted"
             },
             {
-              "id": "holder",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
               "target": "person"
             },
             {
-              "id": "authority",
+              "id": "registration-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "activity",
+              "id": "registration-jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "conditions",
+              "id": "authorized-activity",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "authorization-conditions",
               "type": "text",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "driving-category",
+              "type": "vocabulary-code",
               "required": true,
               "classification": "restricted"
             },
@@ -2940,12 +2950,6 @@
               "classification": "restricted"
             },
             {
-              "id": "category",
-              "type": "vocabulary-code",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
               "id": "probation-end",
               "type": "date",
               "required": false,
@@ -2956,17 +2960,11 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "holder",
+              "field": "registered-subject",
               "target": "person"
             }
           ]
@@ -2975,18 +2973,18 @@
       "actions": [
         {
           "id": "record-person",
-          "label": "Record person",
-          "description": "Record the minimal local person entry used to link driving entitlements."
+          "label": "Record a driver",
+          "description": ""
         },
         {
           "id": "correct-person-name",
-          "label": "Correct person name",
-          "description": "Correct the display name on one known person without changing its local code."
+          "label": "Correct a driver's display name",
+          "description": ""
         },
         {
           "id": "record-driving-entitlement",
-          "label": "Record driving entitlement",
-          "description": "Record externally supplied driving entitlement facts without deciding the external process."
+          "label": "Record one driving entitlement",
+          "description": ""
         }
       ],
       "accessProfiles": [
@@ -3033,15 +3031,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "15b8b576e3ff235d741e76d5033dda3f28cd1bf3062cdf88f3b88d13801849d8"
         }
       },
       "download": {
         "path": "content/downloads/driver-licensing-starter.zip",
-        "sha256": "2e3f90ec683437c00ca940a2c4b6057512b2a92640a6d1b24e6ecc9e4a4d9340",
-        "bytes": 113414
+        "sha256": "a680b8b06bd79f8bc320b151c1a8ef8e0358b9427ce78ddf987bc94d3bdf1914",
+        "bytes": 116251
       }
     },
     {
@@ -3266,9 +3265,7 @@
             "record-marketing-exclusion",
             "record-marketing-exclusion-withdrawal"
           ],
-          "recordTypes": [
-            "marketing-exclusion"
-          ]
+          "recordTypes": []
         },
         {
           "id": "delivery-recorder",
@@ -3282,9 +3279,7 @@
             "record-electronic-delivery-registration",
             "record-electronic-delivery-withdrawal"
           ],
-          "recordTypes": [
-            "electronic-delivery-registration"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -3338,8 +3333,8 @@
     {
       "id": "energy-provider-registrations",
       "title": "Energy and biofuel provider registrations",
-      "task": "Record an energy provider and its registration under a named scheme.",
-      "summary": "Record an energy provider and its registration under a named scheme.",
+      "task": "Record an energy provider and its recognition under a named scheme. An authorized reader can look up a registration by code and follow its link to the provider. Here, one cooperative participates as a producer in a biofuel scheme and as a trader in a different energy scheme.",
+      "summary": "",
       "catalogueRows": [
         "R161",
         "R163"
@@ -3361,15 +3356,15 @@
       },
       "recordTypes": [
         {
-          "id": "organization",
-          "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "id": "energy-provider",
+          "label": "energy-provider",
+          "description": "",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
           "fields": [
             {
-              "id": "record-code",
+              "id": "provider-code",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -3387,13 +3382,13 @@
               "classification": "restricted"
             },
             {
-              "id": "source-reference",
+              "id": "jurisdiction",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "jurisdiction",
+              "id": "source-reference",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -3402,34 +3397,40 @@
           "references": []
         },
         {
-          "id": "energy-scheme-registration",
-          "label": "Energy scheme registration",
-          "description": "A recorded provider participation in one energy scheme.",
+          "id": "scheme-registration",
+          "label": "scheme-registration",
+          "description": "",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
           "fields": [
             {
-              "id": "record-code",
+              "id": "registration-code",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "organization",
+              "id": "registered-subject",
               "type": "reference",
               "required": true,
               "classification": "restricted",
-              "target": "organization"
+              "target": "energy-provider"
             },
             {
-              "id": "authority",
+              "id": "registration-authority",
               "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "purpose",
+              "id": "registration-jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "registration-purpose",
               "type": "string",
               "required": true,
               "classification": "restricted"
@@ -3447,14 +3448,14 @@
               "classification": "restricted"
             },
             {
-              "id": "participant-type",
-              "type": "vocabulary-code",
+              "id": "scheme-reference",
+              "type": "string",
               "required": true,
               "classification": "restricted"
             },
             {
-              "id": "scheme-reference",
-              "type": "string",
+              "id": "participant-type",
+              "type": "vocabulary-code",
               "required": true,
               "classification": "restricted"
             },
@@ -3463,52 +3464,29 @@
               "type": "string",
               "required": true,
               "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
             }
           ],
           "references": [
             {
-              "field": "organization",
-              "target": "organization"
+              "field": "registered-subject",
+              "target": "energy-provider"
             }
           ]
         }
       ],
       "actions": [
         {
-          "id": "record-organization",
-          "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "id": "record-energy-provider",
+          "label": "Record an energy provider",
+          "description": ""
         },
         {
-          "id": "record-energy-scheme-registration",
-          "label": "Record energy scheme registration",
-          "description": "Record externally supplied energy scheme registration facts without deciding the external process."
+          "id": "record-scheme-registration",
+          "label": "Record participation in a scheme",
+          "description": ""
         }
       ],
       "accessProfiles": [
-        {
-          "id": "recorder",
-          "requiredScopes": [
-            "registry:energy-provider-registrations:record"
-          ],
-          "requiredPurposes": [
-            "energy-provider-registrations-administration"
-          ],
-          "actions": [
-            "record-organization",
-            "record-energy-scheme-registration"
-          ],
-          "recordTypes": [
-            "organization",
-            "energy-scheme-registration"
-          ]
-        },
         {
           "id": "reader",
           "requiredScopes": [
@@ -3519,8 +3497,24 @@
           ],
           "actions": [],
           "recordTypes": [
-            "organization",
-            "energy-scheme-registration"
+            "energy-provider",
+            "scheme-registration"
+          ]
+        },
+        {
+          "id": "recorder",
+          "requiredScopes": [
+            "registry:energy-provider-registrations:record"
+          ],
+          "requiredPurposes": [
+            "energy-provider-registrations-administration"
+          ],
+          "actions": [
+            "record-energy-provider",
+            "record-scheme-registration"
+          ],
+          "recordTypes": [
+            "energy-provider"
           ]
         }
       ],
@@ -3535,15 +3529,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "24191a17131802c2a99ceaae4ca2b35e2de5c2d4b39ddc752d8909abf9f1fd1a"
         }
       },
       "download": {
         "path": "content/downloads/energy-provider-registrations-starter.zip",
-        "sha256": "5cb87a7a25954a9a2538ed753d58303f27432a422d2f6cd6f9a32a626b1a272d",
-        "bytes": 91273
+        "sha256": "0a65f70207a8f022740cf8fb01e7dd74a2ea7aef84a5bbd67eac4f9fdb6dac3b",
+        "bytes": 105097
       }
     },
     {
@@ -3704,8 +3699,7 @@
             "record-awarded-qualification"
           ],
           "recordTypes": [
-            "person",
-            "awarded-qualification"
+            "person"
           ]
         },
         {
@@ -4151,9 +4145,7 @@
           "actions": [
             "record-aid-award"
           ],
-          "recordTypes": [
-            "aid-award-decision"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -4445,9 +4437,7 @@
           "actions": [
             "record-aircraft-registration"
           ],
-          "recordTypes": [
-            "aircraft-registration"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -4612,9 +4602,7 @@
             "record-payment-account",
             "record-payment-account-closure"
           ],
-          "recordTypes": [
-            "payment-account-registration"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -4773,9 +4761,7 @@
           "actions": [
             "record-credit-agreement"
           ],
-          "recordTypes": [
-            "credit-agreement"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -4940,9 +4926,7 @@
           "actions": [
             "record-clinical-trial"
           ],
-          "recordTypes": [
-            "clinical-trial"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -5089,9 +5073,7 @@
           "actions": [
             "record-cooling-equipment"
           ],
-          "recordTypes": [
-            "cooling-equipment"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -5256,9 +5238,7 @@
             "record-final-conviction",
             "record-conviction-spent-date"
           ],
-          "recordTypes": [
-            "conviction-record"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -5453,8 +5433,7 @@
             "record-diplomatic-accreditation"
           ],
           "recordTypes": [
-            "person",
-            "diplomatic-accreditation"
+            "person"
           ]
         },
         {
@@ -5614,9 +5593,7 @@
           "actions": [
             "record-energy-performance-certificate"
           ],
-          "recordTypes": [
-            "energy-performance-certificate"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -5775,9 +5752,7 @@
           "actions": [
             "record-enforcement-action"
           ],
-          "recordTypes": [
-            "enforcement-action"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -6386,9 +6361,7 @@
             "close-supply-disruption",
             "withdraw-supply-disruption-notice"
           ],
-          "recordTypes": [
-            "supply-disruption"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -6559,9 +6532,7 @@
             "record-mining-right",
             "record-mining-right-status"
           ],
-          "recordTypes": [
-            "mining-right"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -6591,13 +6562,13 @@
           "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
           "license": "CC-BY-4.0",
-          "selectionSha256": "eeef3b07b41ac9bc0b6859266464e0e33e7a9ed7ec38e16af11dce60be6eb6c9"
+          "selectionSha256": "4caba5b5e3b2dfa5f344ca7d98c947809a731d74b1334809e90ae150d3930cc4"
         }
       },
       "download": {
         "path": "content/downloads/mining-cadastre-starter.zip",
-        "sha256": "44464cbc3ce86408008c76a25812e977826d5a781a67bd4d558be49c7838ddd5",
-        "bytes": 67675
+        "sha256": "f0997a6e5b8af6d11778bbc030ffca961218241fbddc830dc71ab865f0c7da6a",
+        "bytes": 67244
       }
     },
     {
@@ -6715,9 +6686,7 @@
           "actions": [
             "record-property-valuation"
           ],
-          "recordTypes": [
-            "property-valuation"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -7036,9 +7005,7 @@
             "record-representation-mandate",
             "record-representation-mandate-revocation"
           ],
-          "recordTypes": [
-            "representation-mandate"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -7216,9 +7183,7 @@
           "actions": [
             "record-tax-regime"
           ],
-          "recordTypes": [
-            "tax-regime"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -7524,13 +7489,13 @@
           "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
           "license": "CC-BY-4.0",
-          "selectionSha256": "313bb06c7ddf69c81e339b9841da3157eff409e92afb665cf2517a432fbaf79c"
+          "selectionSha256": "b495e8235914b880278b5a9be3764caa4ce985ef22df4c0bc532c641f47f3100"
         }
       },
       "download": {
         "path": "content/downloads/trusted-lists-starter.zip",
-        "sha256": "7cb17cf0737510f639dcbb31fb7354c68114c36cd1ffe0df694317f89f71881d",
-        "bytes": 81039
+        "sha256": "00b75fa92632c89f803573a4369a94d5e0e76e191b6049f44781e0bbf9dc62d7",
+        "bytes": 80738
       }
     },
     {
@@ -9119,9 +9084,7 @@
             "record-ownership-interest",
             "record-ownership-interest-end"
           ],
-          "recordTypes": [
-            "ownership-interest"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -9395,8 +9358,7 @@
           ],
           "recordTypes": [
             "individual-animal",
-            "animal-group",
-            "animal-movement"
+            "animal-group"
           ]
         },
         {
@@ -9728,8 +9690,7 @@
           "recordTypes": [
             "plant-variety",
             "seed-lot",
-            "seed-lot-certification",
-            "plant-variety-listing"
+            "seed-lot-certification"
           ]
         },
         {
@@ -9936,8 +9897,7 @@
             "record-voter-registration"
           ],
           "recordTypes": [
-            "person",
-            "voter-registration"
+            "person"
           ]
         },
         {
@@ -10697,10 +10657,7 @@
             "record-international-protection-status"
           ],
           "recordTypes": [
-            "person",
-            "visa-authorization",
-            "residence-status",
-            "international-protection-status"
+            "person"
           ]
         },
         {
@@ -10883,9 +10840,7 @@
             "record-authority-alert",
             "record-authority-alert-withdrawal"
           ],
-          "recordTypes": [
-            "authority-alert"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -12343,10 +12298,7 @@
             "record-property-dealing-restriction-lift",
             "record-property-dealing-restriction-end"
           ],
-          "recordTypes": [
-            "insolvency-proceeding",
-            "property-dealing-restriction"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -12506,9 +12458,7 @@
           "actions": [
             "record-aviation-obstacle"
           ],
-          "recordTypes": [
-            "aviation-obstacle"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -12673,9 +12623,7 @@
           "actions": [
             "record-origin-certificate"
           ],
-          "recordTypes": [
-            "origin-certificate"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -12828,9 +12776,7 @@
           "actions": [
             "record-reservoir"
           ],
-          "recordTypes": [
-            "reservoir"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -12995,9 +12941,7 @@
           "actions": [
             "record-vessel-registration"
           ],
-          "recordTypes": [
-            "vessel-registration"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -13373,9 +13317,7 @@
             "clear-parent-water-body-reference",
             "clear-monitoring-network-reference"
           ],
-          "recordTypes": [
-            "water-reference"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -14326,10 +14268,7 @@
             "record-claim-assignment",
             "record-claim-assignment-end"
           ],
-          "recordTypes": [
-            "movable-security-interest",
-            "claim-assignment"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -14495,9 +14434,7 @@
           "actions": [
             "record-vehicle-registration"
           ],
-          "recordTypes": [
-            "vehicle-registration"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -14831,13 +14768,13 @@
           "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
           "license": "CC-BY-4.0",
-          "selectionSha256": "b7982d104da6d277f0b00c6cab9021869f8a54797dd01842196658c27f89ad7d"
+          "selectionSha256": "4799e7d21bc14fd78b36c6db38dee308280e83104596bf82fc4539e4cea034b4"
         }
       },
       "download": {
         "path": "content/downloads/premises-licences-starter.zip",
-        "sha256": "e617fb0d9d9a42eabb24ef741f1f5827ce09b68da432001b231f82deb93413c3",
-        "bytes": 94700
+        "sha256": "7a706075c34755cb366b4b81fd31a51dd49b45b491605d877e2b81f7e39be99f",
+        "bytes": 95220
       }
     },
     {
@@ -14961,9 +14898,7 @@
           "actions": [
             "record-designation"
           ],
-          "recordTypes": [
-            "designation"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -15230,10 +15165,7 @@
             "record-granted-industrial-right",
             "record-geographical-indication"
           ],
-          "recordTypes": [
-            "industrial-property-right",
-            "geographical-indication"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -15409,9 +15341,7 @@
             "record-regulatory-filing",
             "update-regulatory-filing-status"
           ],
-          "recordTypes": [
-            "regulatory-filing"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -15751,11 +15681,7 @@
             "record-planning-obligation",
             "record-standalone-planning-obligation"
           ],
-          "recordTypes": [
-            "planning-decision",
-            "development-plan",
-            "planning-obligation"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -15915,9 +15841,7 @@
           "actions": [
             "record-registered-deed"
           ],
-          "recordTypes": [
-            "registered-deed"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -16167,13 +16091,13 @@
           "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
           "license": "CC-BY-4.0",
-          "selectionSha256": "137872fbce862e12c8d65e03cb66f812346f75c470687dec29cc063f668a5cc9"
+          "selectionSha256": "6945822d33dcaa62d0985304122600ff5e8732b40e9956895bc2882dddad6b57"
         }
       },
       "download": {
         "path": "content/downloads/road-transport-licensing-starter.zip",
-        "sha256": "935e6c1db91180df9a795b1c72b8a746ed161454950dd79b216875a99d173bc1",
-        "bytes": 82118
+        "sha256": "a9e1f6a69f994e01e7e64fe4a1568689a74d0b2c3dfff6207072cb1866935216",
+        "bytes": 82721
       }
     },
     {
@@ -16287,9 +16211,7 @@
           "actions": [
             "record-building-unit"
           ],
-          "recordTypes": [
-            "building-unit"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -16551,9 +16473,7 @@
             "record-donation-preference",
             "record-donation-preference-withdrawal"
           ],
-          "recordTypes": [
-            "donation-preference"
-          ]
+          "recordTypes": []
         },
         {
           "id": "directive-recorder",
@@ -16567,9 +16487,7 @@
             "record-advance-directive",
             "record-advance-directive-withdrawal"
           ],
-          "recordTypes": [
-            "advance-directive"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -16893,8 +16811,7 @@
           "recordTypes": [
             "organization",
             "qualification-specification",
-            "qualification-unit",
-            "awarding-organization-authorization"
+            "qualification-unit"
           ]
         },
         {
@@ -17143,9 +17060,7 @@
           "actions": [
             "record-spectrum-authorization"
           ],
-          "recordTypes": [
-            "spectrum-authorization"
-          ]
+          "recordTypes": []
         },
         {
           "id": "numbering-recorder",
@@ -17158,9 +17073,7 @@
           "actions": [
             "record-numbering-assignment"
           ],
-          "recordTypes": [
-            "numbering-assignment"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -17203,13 +17116,13 @@
           "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
           "license": "CC-BY-4.0",
-          "selectionSha256": "47d448e0027f8d1cc9d1560b87c62f6dc55f50cbb04a73f543890e0b583d0375"
+          "selectionSha256": "414c199b0bf818d337df9017b955d29887f9c79b93d3bd26fc297d2dda7cae7f"
         }
       },
       "download": {
         "path": "content/downloads/spectrum-assignments-starter.zip",
-        "sha256": "776e97e58d35b9482a0ae0c7daf51ef0acfc804b4d55a009c0f61c1b86c1ee45",
-        "bytes": 89314
+        "sha256": "7a154a15f7efcc8efc20fe2b6e1bb658b4082ea617d263e7fce6c1311be72980",
+        "bytes": 88938
       }
     },
     {
@@ -17341,9 +17254,7 @@
           "actions": [
             "record-administrative-catalogue-entry"
           ],
-          "recordTypes": [
-            "administrative-catalogue-entry"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -17697,9 +17608,7 @@
             "record-product-authorization",
             "record-product-authorization-status"
           ],
-          "recordTypes": [
-            "product-authorization"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -18297,9 +18206,7 @@
             "record-confirmed-enrollment",
             "record-enrollment-status"
           ],
-          "recordTypes": [
-            "programme-enrollment"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -18992,12 +18899,7 @@
             "record-radon-site",
             "record-radon-assessment"
           ],
-          "recordTypes": [
-            "radiation-source",
-            "radiation-permit",
-            "radon-site",
-            "radon-assessment"
-          ]
+          "recordTypes": []
         },
         {
           "id": "dose-recorder",
@@ -19010,9 +18912,7 @@
           "actions": [
             "record-personal-dose"
           ],
-          "recordTypes": [
-            "personal-dose-record"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -19181,9 +19081,7 @@
           "actions": [
             "record-rail-vehicle-registration"
           ],
-          "recordTypes": [
-            "rail-vehicle-registration"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -19773,8 +19671,7 @@
           ],
           "recordTypes": [
             "forest-reproductive-material",
-            "forest-material-certification",
-            "forestry-permission"
+            "forest-material-certification"
           ]
         },
         {
@@ -20476,9 +20373,7 @@
             "record-food-feed-authorization",
             "record-food-feed-authorization-status"
           ],
-          "recordTypes": [
-            "food-feed-authorization"
-          ]
+          "recordTypes": []
         },
         {
           "id": "reader",
@@ -20508,13 +20403,13 @@
           "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
           "license": "CC-BY-4.0",
-          "selectionSha256": "2da5723a6416030cd44a6d8d344763557e286895fc54ab6c46f9ddbb351084a1"
+          "selectionSha256": "b6eb2316fb44e8e64fefc80b877ea110a6f76c94f9f70b6406996b287e5fbb4a"
         }
       },
       "download": {
         "path": "content/downloads/food-feed-authorisations-starter.zip",
-        "sha256": "1d82b4fcfeb04a0af168fa6cc31c84d562c2c7aa903f8ae8b33777e30bd2d2a2",
-        "bytes": 70514
+        "sha256": "7c653bbfaf591ac8797bb86e9a5982237dcd573e046c39702c38188d9f9775d5",
+        "bytes": 69815
       }
     },
     {
@@ -20805,9 +20700,7 @@
             "record-environmental-release-report"
           ],
           "recordTypes": [
-            "supporting-document-filing",
-            "environmental-permit",
-            "environmental-release-report"
+            "supporting-document-filing"
           ]
         },
         {
@@ -20862,7 +20755,7 @@
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "b1adb204d043efe86f2eedb48e37629c2992726f64722a8dca52f0454a5bcf3f",
+    "projectCatalogueSha256": "da345e82296b10252223a262109ed64c9b83d3e830db7af9b267e3fe85eef47b",
     "promotedIds": [
       "administrative-metadata-catalogue",
       "aircraft-register",
@@ -20881,11 +20774,9 @@
       "criminal-records",
       "diplomatic-accreditation",
       "donation-preferences-directives",
-      "driver-licensing",
       "education-institutions",
       "emas-register",
       "energy-performance-certificates",
-      "energy-provider-registrations",
       "environmental-enforcement",
       "environmental-permits",
       "farmer-registry",
@@ -20930,7 +20821,6 @@
       "statutory-organization-listings",
       "supplier-prequalification",
       "tax-regime-catalogue",
-      "taxpayer-registration",
       "vehicle-titles",
       "voter-registration",
       "water-bodies-and-monitoring-sites"
