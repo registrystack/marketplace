@@ -328,8 +328,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const starterById = new Map(catalogue.starters.map((starter) => [starter.id, starter]));
   const integrationIds = ["dhis2-tracker", "opencrvs-event-search", "odk-central"];
 
-  assert.equal(starterById.size, 84, "starter-catalogue.json must contain 84 unique starters");
-  assert.equal(Object.keys(metadata).length, 87, "downloads.json must describe 87 free downloads");
+  assert.equal(starterById.size, 83, "starter-catalogue.json must contain 83 unique starters");
+  assert.equal(Object.keys(metadata).length, 86, "downloads.json must describe 86 free downloads");
   assert.deepEqual(
     Object.keys(metadata).filter((id) => !starterById.has(id)).sort(),
     [...integrationIds].sort(),
@@ -368,6 +368,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   );
 
   console.log(
-    "Verified 84 starter archives and 3 integration archives offline: private asset paths, manifest checksums, source identities, safe members, public references, native closures, and no published ZIP route.",
+    "Verified 83 starter archives and 3 integration archives offline: private asset paths, manifest checksums, source identities, safe members, public references, native closures, and no published ZIP route.",
   );
 }

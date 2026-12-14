@@ -16,7 +16,7 @@ The default and pull-request builds load no analytics, shared consent bridge, or
 
 ## Catalogue and pages
 
-- 84 registry starters. Eighty-three native Base Registry Engine 0.59.0 projects include a pinned PublicSchema selection. The remaining conversion uses the same engine and keeps its original PublicSchema attribution. Each starter records its own product and PublicSchema revisions.
+- 83 registry starters. All run on Base Registry Engine 0.59.0 and include their pinned PublicSchema selection, derivation and attribution.
 - Three integration and Evidence source packs, plus one paid service kit marked coming soon.
 - Seven solution collections, covering every starter exactly once and linking to the main website's solution narratives.
 - Static Astro pages generated from checked JSON data, including records, fields, permitted Actions, access profiles, included components, configuration values, references, and attribution.
@@ -49,21 +49,21 @@ DNT, GPC, local refusal, and bridge failures keep optional tracking off. The mar
 
 ## Source archives and verification
 
-The 87 source archives are retained locally under content/downloads/, outside Astro's public directory and excluded from Git. data/downloads.json records their private asset paths, exact sizes, SHA-256 checksums, source revisions, licences, and packaging notes. These paths and archive bytes must never appear in dist/.
+The 86 source archives are retained locally under content/downloads/, outside Astro's public directory and excluded from Git. data/downloads.json records their private asset paths, exact sizes, SHA-256 checksums, source revisions, licences, and packaging notes. These paths and archive bytes must never appear in dist/.
 
 To refresh the native projects, start with the existing private project and integration archives in content/downloads/. Obtain a reviewed version 3 catalogue export with catalogue.json and downloads/, plus its expected SHA-256.
 
     node scripts/sync-starters.mjs --export-root /absolute/export --catalogue-sha256 <reviewed-catalogue-sha256>
 
-The importer expects all 84 native projects. It rejects downgrades and unrecognized renames. The IDs in `marketplaceImport.promotedIds` identify the remaining reviewed conversions. Refreshes need no promotion arguments. When a reviewed rebuild replaces a conversion, add its ID to `selectionIds` in `scripts/verify-catalogue.mjs` before importing the verified export. Import retires that conversion and requires selection provenance on every subsequent refresh.
+The importer expects exactly the 83 reviewed native projects listed in `selectionIds` in `scripts/verify-catalogue.mjs`. It rejects extra entries, omissions, downgrades and unrecognized renames. Keep parked archives in an ignored `content/downloads/retired-*/` directory outside the active inventory.
 
 The former `social-registry` starter is now `programme-enrollment`. The original verified archive remains in an ignored `content/downloads/retired-*/` directory outside the active inventory.
 
 Existing pack and Studio links redirect to the new pages. The contribution form also recognizes `?basedOn=social-registry`. New requests use `programme-enrollment` and its canonical source page. Historical requests keep `social-registry`. When fulfilling one, check which version the requester needs. Both versions record confirmed programme enrollments. The native project adds a guarded enrollment status change and uses new scopes. Review client grants before migrating an existing installation.
 
-Each conversion retains its original PublicSchema revision and licence. Only projects generated from a PublicSchema selection include a selection checksum and derivation files. The importer checks the catalogue digest, project IDs, product revisions, attribution, applicable selections, and all 87 archive checksums and contents before writing. It copies native project archives unchanged. The seven collections and all three integration archives stay in place. Run npm run check after importing.
+The importer checks the catalogue digest, project IDs, product revisions, attribution, all selections, and all 86 archive checksums and contents before writing. It copies native project archives unchanged. The seven collections and all three integration archives stay in place. Run npm run check after importing.
 
-CI and clean-checkout checks do not need the local archives. The explicit check:archives gate still requires all 87 source archives and fails if they are absent. The build generates pages from the checked JSON catalogue.
+CI and clean-checkout checks do not need the local archives. The explicit check:archives gate still requires all 86 source archives and fails if they are absent. The build generates pages from the checked JSON catalogue.
 
     npm run check
     npm run test:e2e

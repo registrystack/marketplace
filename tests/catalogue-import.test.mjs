@@ -7,35 +7,25 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const readJson = (path) => JSON.parse(read(path));
 const privateRepository = /github\.com[/:]registrystack\/(?:registry-studio|breg-registry-starters)/i;
 
-test("all 84 projects retain the reviewed source for their delivery method", () => {
+test("all 83 active starters have a pinned PublicSchema selection", () => {
   const catalogue = readJson("data/starter-catalogue.json");
 
   assert.equal(catalogue.schemaVersion, 3);
-  const promoted = new Set(catalogue.marketplaceImport.promotedIds ?? []);
-  assert.ok(!promoted.has("taxpayer-registration"));
-  assert.ok(!promoted.has("statutory-organization-listings"));
-  assert.equal(promoted.size, catalogue.starters.filter(row => !row.source.publicschema.selectionSha256).length);
-  assert.equal(catalogue.starters.filter(row => row.format === "project").length, 84);
+  assert.equal(catalogue.marketplaceImport.promotedIds, undefined);
+  assert.ok(!catalogue.starters.some(row => row.id === "firearms-possessors"));
+  assert.equal(catalogue.starters.filter(row => row.format === "project").length, 83);
   assert.equal(catalogue.starters.filter(row => row.format === "template").length, 0);
-  assert.equal(catalogue.starters.length, 84);
-  assert.equal(new Set(catalogue.starters.map(({ id }) => id)).size, 84);
+  assert.equal(catalogue.starters.length, 83);
+  assert.equal(new Set(catalogue.starters.map(({ id }) => id)).size, 83);
   for (const starter of catalogue.starters) {
-    const project = starter.format === "project";
-    assert.equal(starter.source.breg.version, project ? "0.59.0" : "0.44.0");
+    assert.equal(starter.source.breg.version, "0.59.0");
     assert.equal(starter.source.publicschema.license, "CC-BY-4.0");
-    if (project) {
-      assert.deepEqual(starter.valuesKeys, []);
-      if (promoted.has(starter.id)) {
-        assert.equal(starter.source.publicschema.revision, "e5cfbbc0161e4d2c802d1acd752ec193253f7820");
-        assert.ok(!Object.hasOwn(starter.source.publicschema, "selectionSha256"));
-      } else {
-        assert.match(starter.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/);
-        assert.ok(starter.summary.trim(), starter.id);
-        for (const item of [...starter.recordTypes, ...starter.actions]) {
-          assert.notEqual(item.label, item.id, starter.id);
-          assert.ok(item.description.trim(), starter.id + ": " + item.id);
-        }
-      }
+    assert.deepEqual(starter.valuesKeys, []);
+    assert.match(starter.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/);
+    assert.ok(starter.summary.trim(), starter.id);
+    for (const item of [...starter.recordTypes, ...starter.actions]) {
+      assert.notEqual(item.label, item.id, starter.id);
+      assert.ok(item.description.trim(), starter.id + ": " + item.id);
     }
     assert.equal(typeof starter.title, "string", `${starter.id}: title`);
     assert.equal(typeof starter.task, "string", `${starter.id}: task`);
@@ -59,7 +49,6 @@ test("person registers include examples with their PublicSchema selection", () =
     "identity-documents", "learner-records", "voter-registration",
   ]) {
     const row = catalogue.starters.find(starter => starter.id === id);
-    assert.ok(!catalogue.marketplaceImport.promotedIds.includes(id), id);
     assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
     assert.equal(row.includes.clients, true, id);
     assert.equal(row.includes.evidenceCompanion, id === "learner-records", id);
@@ -198,8 +187,8 @@ test("register-family collections cover every starter exactly once", () => {
     assigned.push(...collection.starterIds);
   }
 
-  assert.equal(assigned.length, 84);
-  assert.equal(new Set(assigned).size, 84);
+  assert.equal(assigned.length, 83);
+  assert.equal(new Set(assigned).size, 83);
   assert.deepEqual(
     [...assigned].sort(),
     catalogue.starters.map(({ id }) => id).sort(),
@@ -207,12 +196,12 @@ test("register-family collections cover every starter exactly once", () => {
   assert.doesNotMatch(JSON.stringify(collections), privateRepository);
 });
 
-test("all 84 starters and three integration assets have complete public integrity metadata", () => {
+test("all 83 starters and three integration assets have complete public integrity metadata", () => {
   const catalogue = readJson("data/starter-catalogue.json");
   const downloads = readJson("data/downloads.json");
   const starterIds = new Set(catalogue.starters.map(({ id }) => id));
 
-  assert.equal(Object.keys(downloads).length, 87);
+  assert.equal(Object.keys(downloads).length, 86);
   assert.deepEqual(
     Object.keys(downloads).filter((id) => !starterIds.has(id)).sort(),
     ["dhis2-tracker", "odk-central", "opencrvs-event-search"],

@@ -60,73 +60,39 @@ function conversionSource(project) {
   return source;
 }
 
-function promotionFixture() {
-  const { current, incoming } = fixture();
-  const conversions = current.catalogue.marketplaceImport.promotedIds;
-  // Leave one prior conversion in place when the catalogue still has enough.
-  const ids = conversions.slice(0, conversions.length > 2 ? 2 : 1);
-  assert.ok(ids.length, "Retire conversion fixtures when the last conversion leaves the catalogue");
-  const pilot = incoming.starters.find(row => row.id === "professional-licensing");
-  const { marketplaceImport } = current.catalogue;
-  marketplaceImport.promotedIds = (marketplaceImport.promotedIds ?? []).filter(id => !ids.includes(id));
-  for (const id of ids) {
-    const row = incoming.starters.find(row => row.id === id);
-    const local = current.catalogue.starters.find(row => row.id === id);
-    local.format = "template";
-    local.source = conversionSource(pilot);
-    row.format = "project";
-    row.valuesKeys = [];
-    row.source = conversionSource(pilot);
-    row.download.sha256 = digest(id);
-  }
-  return { current, incoming, ids };
-}
-
 function sync(current, incoming, promote) {
   const bytes = JSON.stringify(incoming);
   return mergeProjects(current, bytes, digest(bytes), promote);
 }
 
-test("explicit promotions preserve routes, retain prior conversions and reject a later downgrade", () => {
-  const { current, incoming, ids } = promotionFixture();
-  const [previous = "professional-licensing"] = current.catalogue.marketplaceImport.promotedIds;
-  const retained = structuredClone(current.downloads[previous]);
-  const projects = sync(current, incoming, ids.join(","));
-  for (const id of ids) {
-    assert.equal(projects.get(id).id, id);
-    assert.equal(current.downloads[id].sha256, digest(id));
-    assert.equal(current.downloads[id].assetPath, "content/downloads/" + id + "-starter.zip");
-    assert.equal(current.downloads[id].source.publicschema.selectionSha256, undefined);
-    assert.ok(current.catalogue.marketplaceImport.promotedIds.includes(id));
+test("a refresh rejects parked projects, extra templates and duplicate IDs", () => {
+  for (const format of ["project", "template"]) {
+    const { current, incoming } = fixture();
+    incoming.starters.push({ id: "firearms-possessors", format });
+    assert.throws(() => sync(current, incoming), /unexpected project/);
   }
-  assert.deepEqual(current.downloads[previous].sha256, retained.sha256);
-  const result = structuredClone(current);
-  sync(current, incoming);
-  assert.deepEqual(current, result);
-  sync(current, incoming, ids.join(","));
-  assert.deepEqual(current, result);
-  incoming.starters.find(row => row.id === ids.at(-1)).format = "template";
-  assert.throws(() => sync(current, incoming), /every reviewed project/);
+  const { current, incoming } = fixture();
+  incoming.starters.push(incoming.starters[0]);
+  assert.throws(() => sync(current, incoming), /duplicate/);
 });
 
-test("only exact reviewed IDs can be promoted", () => {
-  const { current, incoming, ids } = promotionFixture();
-  assert.throws(() => sync(current, incoming), /unexpected project/);
-  if (ids.length > 1) assert.throws(() => sync(current, incoming, ids[0]), /unexpected project/);
-  for (const invalid of ["", "unknown-enrollment", "odk-central", "professional-licensing", ids[0] + "," + ids[0]]) {
+test("a selection cannot be replaced with a conversion or template", () => {
+  const { current, incoming } = fixture();
+  const project = incoming.starters[0];
+  project.format = "template";
+  assert.throws(() => sync(current, incoming), /unexpected starter format/);
+  project.format = "project";
+  project.source = conversionSource(project);
+  assert.throws(() => sync(current, incoming), /PublicSchema selection/);
+});
+
+test("an import refuses unreviewed promotions and mismatched PublicSchema revisions", () => {
+  const { current, incoming } = fixture();
+  for (const invalid of ["", "unknown-enrollment", "odk-central", "professional-licensing"]) {
     assert.throws(() => sync(current, incoming, invalid), /promotion/);
   }
-  incoming.starters.push(structuredClone(incoming.starters.find(row => row.id === ids[0])));
-  assert.throws(() => sync(current, incoming, ids.join(",")), /duplicate/);
-});
-
-test("a conversion keeps its template attribution without a generated selection", () => {
-  for (const change of [{ selectionSha256: digest("invented") }, { revision: "0".repeat(40) }]) {
-    const { current, incoming, ids } = promotionFixture();
-    const row = incoming.starters.find(row => row.id === ids[0]);
-    row.source.publicschema = { ...row.source.publicschema, ...change };
-    assert.throws(() => sync(current, incoming, ids.join(",")), /project provenance/);
-  }
+  incoming.starters[0].source.publicschema.revision = "0".repeat(40);
+  assert.throws(() => sync(current, incoming), /project provenance/);
 });
 
 function finalBatch() {
@@ -171,9 +137,9 @@ function finalBatch() {
 test("explicit enrollment promotion moves exactly one membership and leaves no template fallback", () => {
   const { current, incoming, ids, old, id } = finalBatch();
   sync(current, incoming, ids.join(","));
-  assert.equal(current.catalogue.starters.length, 84);
+  assert.equal(current.catalogue.starters.length, 83);
   assert.ok(current.catalogue.starters.every(row => row.format === "project" && row.id !== old));
-  assert.equal(Object.keys(current.downloads).length, 87);
+  assert.equal(Object.keys(current.downloads).length, 86);
   assert.ok(!current.downloads[old]);
   assert.ok(!current.catalogue.marketplaceImport.promotedIds?.includes(id));
   assert.equal(current.downloads[id].source.publicschema.selectionSha256, digest("enrollment selection"));
@@ -216,11 +182,11 @@ test("a reviewed rebuild moves one conversion to its pinned selection and cannot
   const selected = incoming.starters.find(entry => entry.id === "professional-licensing");
   const original = conversionSource(selected);
   current.catalogue.starters.find(entry => entry.id === id).source = original;
-  if (!marketplaceImport.promotedIds.includes(id)) marketplaceImport.promotedIds.push(id);
+  marketplaceImport.promotedIds = [id];
   row.source = structuredClone(selected.source);
   row.source.publicschema.selectionSha256 = digest("taxpayer selection");
   sync(current, incoming);
-  assert.ok(!current.catalogue.marketplaceImport.promotedIds.includes(id));
+  assert.ok(!current.catalogue.marketplaceImport.promotedIds?.includes(id));
   assert.deepEqual(current.downloads[id].source.publicschema, row.source.publicschema);
   const result = structuredClone(current);
   sync(current, incoming);

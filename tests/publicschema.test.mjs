@@ -4,7 +4,7 @@ import { packs } from '../src/lib/catalogue.mjs';
 import { renderCatalogue } from '../src/catalogue.js';
 import { readFileSync } from 'node:fs';
 test('PublicSchema badge follows verified starter provenance only', () => {
-  assert.equal(packs.filter(pack => pack.publicschema).length, 84);
+  assert.equal(packs.filter(pack => pack.publicschema).length, 83);
   for (const pack of packs) {
     const card = renderCatalogue([pack]);
     assert.ok(!card.includes('data-publicschema'), pack.id);

@@ -6,7 +6,6 @@
     "intent": "Connect applications, decisions, licence records and renewal",
     "starterIds": [
       "driver-licensing",
-      "firearms-possessors",
       "hunter-register",
       "immigration-sponsor-licences",
       "premises-licences",

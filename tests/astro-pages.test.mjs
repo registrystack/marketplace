@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('Astro generates all archive-matched starters and rich native detail', () => {
   const catalogue = JSON.parse(read('data/starter-catalogue.json'));
-  assert.equal(catalogue.starters.length, 84);
+  assert.equal(catalogue.starters.length, 83);
   for (const starter of catalogue.starters) {
     const page = read('dist/packs/' + starter.id + '/index.html');
     for (const anchor of ['starter-title', 'records-title', 'actions-title', 'access-title', 'whats-inside']) assert.ok(page.includes('id="' + anchor + '"'), starter.id + ': ' + anchor);
@@ -83,7 +83,7 @@ test('historical enrollment links resolve to the single active listing', () => {
 
 test('all native projects distinguish staff configuration from a running interface', () => {
   const { starters } = JSON.parse(read('data/starter-catalogue.json'));
-  assert.equal(starters.filter(row => row.format === 'project').length, 84);
+  assert.equal(starters.filter(row => row.format === 'project').length, 83);
   assert.ok(starters.some(row => row.includes.clients));
   for (const row of starters) {
     const page = read('dist/packs/' + row.id + '/index.html');
@@ -91,5 +91,15 @@ test('all native projects distinguish staff configuration from a running interfa
     assert.ok(!page.includes('<span class="mp-meta-chip"></span>'), row.id);
     assert.equal(/Client examples<\/dt>\s*<dd>Included<\/dd>/.test(page), row.includes.clients, row.id);
     assert.equal(page.includes('requires a compatible host and human sign-in'), row.includes.staffUi, row.id);
+  }
+});
+
+test('parked starters have no listing, setup page or request link', () => {
+  const id = 'firearms-possessors';
+  for (const section of ['packs', 'studio']) {
+    assert.equal(existsSync(new URL('../dist/' + section + '/' + id + '/index.html', import.meta.url)), false);
+  }
+  for (const path of ['dist/index.html', 'data/downloads.json', 'data/collections.json']) {
+    assert.ok(!read(path).includes(id), path);
   }
 });

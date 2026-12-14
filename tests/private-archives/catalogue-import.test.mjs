@@ -9,12 +9,12 @@ const readJson = (path) =>
   JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
-test("all 84 starter and three integration archives match public integrity metadata", () => {
+test("all 83 starter and three integration archives match public integrity metadata", () => {
   const catalogue = readJson("data/starter-catalogue.json");
   const downloads = readJson("data/downloads.json");
   const starterIds = new Set(catalogue.starters.map(({ id }) => id));
 
-  assert.equal(Object.keys(downloads).length, 87);
+  assert.equal(Object.keys(downloads).length, 86);
   assert.deepEqual(
     Object.keys(downloads).filter((id) => !starterIds.has(id)).sort(),
     ["dhis2-tracker", "odk-central", "opencrvs-event-search"],
@@ -43,19 +43,19 @@ test("starter references and attribution must match the archive", () => {
   }
 });
 
-test("a converted project retains its complete native suite", () => {
+test("a starter must retain its PublicSchema derivation", () => {
   const catalogue = readJson("data/starter-catalogue.json");
-  const starter = catalogue.starters.find(row => row.format === "project" && !row.source.publicschema.selectionSha256);
+  const starter = catalogue.starters.find(row => row.id === "professional-licensing");
   const entry = readJson("data/downloads.json")[starter.id];
   const zip = readFileSync(new URL("../../" + entry.assetPath, import.meta.url));
-  const name = "review/full-journeys.yaml";
+  const name = "model/DERIVATION.md";
   assert.ok(zip.includes(name));
   for (let offset = zip.indexOf(name); offset !== -1; offset = zip.indexOf(name)) {
-    zip.write("review/lost-journeys.yaml", offset);
+    zip.write("model/LOST-NOTES.md", offset);
   }
   const changed = { ...entry, sha256: sha256(zip) };
   starter.download.sha256 = changed.sha256;
-  assert.throws(() => verifyArchive(starter.id, changed, starter, zip), /missing .*review\/full-journeys.yaml/);
+  assert.throws(() => verifyArchive(starter.id, changed, starter, zip), /missing .*model\/DERIVATION.md/);
 });
 
 test("project component claims match the exported files", () => {

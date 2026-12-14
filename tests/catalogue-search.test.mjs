@@ -20,5 +20,5 @@ test('matches public names, reordered words and reviewed aliases without indexin
   assert.equal(search('transport').length, 2);
   assert.deepEqual(search('DHIS2'), ['dhis2-tracker']);
   assert.deepEqual(search('free on request'), []);
-  assert.equal(search('  ').length, 87);
+  assert.equal(search('  ').length, 86);
 });

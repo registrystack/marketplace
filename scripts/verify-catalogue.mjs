@@ -138,7 +138,7 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
   const { templateAssetPin, projectCatalogueSha256 } = catalogue.marketplaceImport;
   assert.match(projectCatalogueSha256, sha256Pattern, "project export checksum");
 
-  assert.equal(catalogue.starters.length, 84, "starter catalogue must contain 84 starters");
+  assert.equal(catalogue.starters.length, 83, "starter catalogue must contain 83 starters");
   const starterById = new Map();
   const projectIds = reviewedProjectIds(catalogue);
   for (const starter of catalogue.starters) {
@@ -172,7 +172,7 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
   }
   const hasTemplates = catalogue.starters.some(row => row.format === "template");
   assert.deepEqual(templateAssetPin, hasTemplates ? expectedAssetPin : undefined, "template asset identity");
-  assert.equal(starterById.size, 84, "starter catalogue must contain 84 unique ids");
+  assert.equal(starterById.size, 83, "starter catalogue must contain 83 unique ids");
 
   for (const id of projectIds) assert.ok(starterById.has(id), id + ": missing native project");
   assert.notEqual(starterById.has("social-registry"), starterById.has("programme-enrollment"),
@@ -190,12 +190,12 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
   const memberships = collections.flatMap((collection) => collection.starterIds);
   assert.equal(
     memberships.length,
-    84,
+    83,
     "collection memberships must contain every starter exactly once",
   );
   assert.equal(
     new Set(memberships).size,
-    84,
+    83,
     "collection memberships must contain every starter exactly once",
   );
   assert.deepEqual(
@@ -205,7 +205,7 @@ export function verifyCatalogueMetadata({ catalogue, collections, downloads }) {
   );
 
   const downloadIds = Object.keys(downloads);
-  assert.equal(downloadIds.length, 87, "downloads metadata must describe 87 free assets");
+  assert.equal(downloadIds.length, 86, "downloads metadata must describe 86 free assets");
   const integrationIds = downloadIds.filter((id) => !starterById.has(id)).sort();
   assert.deepEqual(
     integrationIds,
@@ -297,6 +297,6 @@ export function verifyCatalogue(siteRoot = defaultSiteRoot) {
 if (process.argv[1] && resolve(process.argv[1]) === scriptPath) {
   verifyCatalogue();
   console.log(
-    "Verified public catalogue metadata for 84 starters, 7 family collections, and 87 integrity-pinned downloads; built output contains no private paths, repository pointers, or ZIPs.",
+    "Verified public catalogue metadata for 83 starters, 7 family collections, and 86 integrity-pinned downloads; built output contains no private paths, repository pointers, or ZIPs.",
   );
 }

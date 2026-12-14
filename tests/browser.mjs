@@ -31,7 +31,7 @@ const fallback = await browser.newPage({ javaScriptEnabled: false });
 await fallback.route("**/*", route => new URL(route.request().url()).origin === new URL(origin).origin
   ? route.continue() : route.abort());
 await fallback.goto(origin + "/");
-assert.equal(await fallback.locator("[data-free-pack]:visible").count(), 87);
+assert.equal(await fallback.locator("[data-free-pack]:visible").count(), 86);
 assert.equal(await fallback.locator("#mp-search").isVisible(), false);
 await fallback.locator(".mp-collection-browse summary").click();
 assert.equal(await fallback.locator(".mp-collection-browse a:visible").count(), 7);
@@ -45,7 +45,7 @@ for (const section of ["packs", "studio"]) {
 await fallback.close();
 await page.goto(origin + "/");
 await page.locator('[data-filter="starter"]').click();
-assert.equal(await page.locator("[data-free-pack]:visible").count(), 84);
+assert.equal(await page.locator("[data-free-pack]:visible").count(), 83);
 assert.equal(await page.locator("[data-group]:visible").count(), 1);
 await page.locator('[data-filter="evidence"]').click();
 assert.equal(await page.locator("[data-free-pack]:visible").count(), 2);
@@ -172,7 +172,7 @@ for (const width of [1488, 1024, 736, 375, 320]) {
   ]) {
     await page.goto(origin + path);
     if (path === "/") {
-      assert.equal(await page.locator("[data-free-pack] a").count(), 87);
+      assert.equal(await page.locator("[data-free-pack] a").count(), 86);
       assert.ok((await page.locator("#mp-search").boundingBox()).y < 640);
     }
     if (path === "/packs/professional-licensing/") {
@@ -211,7 +211,15 @@ for (const width of [1488, 1024, 736, 375, 320]) {
 }
 await page.goto(origin + "/#licensing");
 await page.waitForURL("**/collections/licensing/");
-assert.equal(await page.locator("[data-free-pack]").count(), 8);
+const licensing = JSON.parse(readFileSync("data/collections.json", "utf8")).find(c => c.key === "licensing");
+assert.equal(licensing.starterIds.length, 7);
+assert.deepEqual(
+  await page.locator("[data-free-pack]").evaluateAll(cards => cards.map(card => card.dataset.freePack).sort()),
+  [...licensing.starterIds].sort(),
+);
+for (const section of ["packs", "studio"]) {
+  assert.equal((await page.request.get(origin + "/" + section + "/firearms-possessors/")).status(), 404);
+}
 const downloads = JSON.parse(readFileSync("data/downloads.json", "utf8"));
 for (const item of Object.values(downloads)) {
   const response = await page.request.get(origin + "/downloads/" + item.assetPath.split("/").pop());
@@ -223,5 +231,5 @@ assert.deepEqual(errors, []);
 assert.deepEqual(external, []);
 await browser.close();
 console.log(
-  "PASS: request popup, all 87 archive routes blocked, deep links, Studio instructions, GitHub draft attribution, paid coming-soon, five responsive widths with expandable starter details, 404, no JavaScript errors.",
+  "PASS: request popup, all 86 archive routes blocked, deep links, Studio instructions, GitHub draft attribution, paid coming-soon, five responsive widths with expandable starter details, 404, no JavaScript errors.",
 );

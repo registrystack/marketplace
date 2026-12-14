@@ -61,9 +61,8 @@ export function mergeProjects({ catalogue, downloads, collections }, bytes, proj
   for (const row of incoming.starters) {
     assert.ok(!seen.has(row.id), row.id + ": duplicate export ID");
     seen.add(row.id);
-    if (row.format === "template") continue;
-    assert.equal(row.format, "project", row.id + ": unexpected starter format");
     assert.ok(projectIds.has(row.id), row.id + ": unexpected project");
+    assert.equal(row.format, "project", row.id + ": unexpected starter format");
     assert.equal(row.download.path, `downloads/${row.id}-starter.zip`, row.id + ": export path");
     projects.set(row.id, row);
   }

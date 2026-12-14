@@ -5,7 +5,7 @@ import { packs } from "../src/lib/catalogue.mjs";
 
 test("cards have one destination, the task icon and a complete distinguishing summary", () => {
   const free = packs.filter(pack => !pack.paid);
-  assert.equal(free.length, 87);
+  assert.equal(free.length, 86);
   for (const pack of free) {
     const listing = renderCatalogue([pack]);
     assert.equal(listing.split('data-group="').length - 1, 1, pack.id);

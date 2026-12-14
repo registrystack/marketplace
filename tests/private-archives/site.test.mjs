@@ -6,9 +6,9 @@ import { test } from "node:test";
 const read = (path) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
-test("all 87 private download archives match their recorded checksums", () => {
+test("all 86 private download archives match their recorded checksums", () => {
   const downloads = JSON.parse(read("data/downloads.json"));
-  assert.equal(Object.keys(downloads).length, 87);
+  assert.equal(Object.keys(downloads).length, 86);
   for (const value of Object.values(downloads)) {
     const bytes = readFileSync(new URL(`../../${value.assetPath}`, import.meta.url));
     assert.equal(
