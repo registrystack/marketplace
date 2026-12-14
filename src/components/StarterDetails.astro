@@ -14,92 +14,10 @@ const sourceLabel = value => {
 };
 ---
 <div class="mp-native-details">
-  <section class="mp-detail-section" aria-labelledby="records-title">
-    <header class="mp-section-heading">
-      <p class="mp-eyebrow mp-section-kind">Records</p>
-      <h2 id="records-title">The records it holds.</h2>
-      <p>Review the model and its fields with the people responsible for your register. Required fields are marked with an asterisk.</p>
-    </header>
-    <div class="mp-record-grid">
-      {starter.recordTypes.map(type => (
-        <article class="mp-record-card" id={`record-${type.id}`}>
-          <header>
-            <h3>{type.label}</h3>
-            <p>{type.description}</p>
-            <p class="mp-record-meta">
-              {type.classification && <span class="mp-meta-chip">{classifications[type.classification] || type.classification}</span>}
-              <span class="mp-meta-chip">{mutationModes[type.mutationMode] || type.mutationMode}</span>
-            </p>
-          </header>
-          <details class="mp-record-fields">
-            <summary>View {type.fields.length} fields</summary>
-            <div class="mp-field-content">
-              <dl class="mp-fields">
-                {type.fields.map(field => (
-                  <div>
-                    <dt>{words(field.id)}{field.required && <><span aria-hidden="true"> *</span><span class="mp-sr"> required</span></>}</dt>
-                    <dd>
-                      {field.type === 'reference'
-                        ? <a href={`#record-${field.target}`}>Link to {label(field.target)}</a>
-                        : fieldTypes[field.type] || field.type}
-                      {field.classification && field.classification !== type.classification && (
-                        <small class="mp-field-classification">{classifications[field.classification] || field.classification}</small>
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <details class="mp-technical-details">
-                <summary>Technical field metadata</summary>
-                <p>Record type: <code>{type.id}</code></p>
-                <ul>
-                  {type.fields.map(field => (
-                    <li>
-                      <code>{field.id}: {field.type}</code>
-                      {field.target && <> · Target: <code>{field.target}</code></>}
-                      {' · '}Classification: <code>{field.classification || type.classification}</code>
-                      {!field.classification && ' (inherited)'}
-                      {' · '}Required: <code>{String(Boolean(field.required))}</code>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </div>
-          </details>
-        </article>
-      ))}
-    </div>
-  </section>
-  <section class="mp-detail-section" aria-labelledby="actions-title">
-    <header class="mp-section-heading">
-      <p class="mp-eyebrow mp-section-kind">Changes</p>
-      <h2 id="actions-title">Changes you can record.</h2>
-      <p>These actions record changes under your institution’s rules. Your authority remains responsible for the decisions.</p>
-    </header>
-    {starter.actions.length === 0 ? (
-      <p class="mp-empty-note">No named Actions are defined in this starter. {starter.id === 'public-transport-stops'
-        ? 'The maintainer adds and corrects stops directly within its jurisdiction.'
-        : 'Review direct record permissions in the project before assigning a profile.'}</p>
-    ) : (
-      <div class="mp-action-list">
-        {starter.actions.map(action => (
-          <article class="mp-action-row">
-            <h3>{action.label || words(action.id)}</h3>
-            <p>{action.description}</p>
-            <details class="mp-technical-details">
-              <summary>Technical action identifier</summary>
-              <code>{action.id}</code>
-            </details>
-          </article>
-        ))}
-      </div>
-    )}
-  </section>
   <section class="mp-detail-section" aria-labelledby="access-title">
     <header class="mp-section-heading">
-      <p class="mp-eyebrow mp-section-kind">Access</p>
-      <h2 id="access-title">Who can do what.</h2>
-      <p>Open a profile for its named actions and direct reads. Linked records and calculated results are separate. Check the project for permitted requests, purpose, scope and row access rules.</p>
+      <h2 id="access-title">Who can do what</h2>
+      <p>Each profile lists direct reads and named actions. Check linked records, calculated results and row restrictions separately.</p>
     </header>
     <div class="mp-profile-list">
       {starter.accessProfiles.map(profile => (
@@ -159,10 +77,87 @@ const sourceLabel = value => {
       ))}
     </div>
   </section>
+  <section class="mp-detail-section" aria-labelledby="records-title">
+    <header class="mp-section-heading">
+      <h2 id="records-title">Records and fields</h2>
+      <p>An asterisk marks a required field.</p>
+    </header>
+    <div class="mp-record-grid">
+      {starter.recordTypes.map(type => (
+        <article class="mp-record-card" id={`record-${type.id}`}>
+          <header>
+            <h3>{type.label}</h3>
+            <p>{type.description}</p>
+            <p class="mp-record-meta">
+              {type.classification && <span class="mp-meta-chip">{classifications[type.classification] || type.classification}</span>}
+              <span class="mp-meta-chip">{mutationModes[type.mutationMode] || type.mutationMode}</span>
+            </p>
+          </header>
+          <details class="mp-record-fields">
+            <summary>View {type.fields.length} fields</summary>
+            <div class="mp-field-content">
+              <dl class="mp-fields">
+                {type.fields.map(field => (
+                  <div>
+                    <dt>{words(field.id)}{field.required && <><span aria-hidden="true"> *</span><span class="mp-sr"> required</span></>}</dt>
+                    <dd>
+                      {field.type === 'reference'
+                        ? <a href={`#record-${field.target}`}>Link to {label(field.target)}</a>
+                        : fieldTypes[field.type] || field.type}
+                      {field.classification && field.classification !== type.classification && (
+                        <small class="mp-field-classification">{classifications[field.classification] || field.classification}</small>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <details class="mp-technical-details">
+                <summary>Technical field metadata</summary>
+                <p>Record type: <code>{type.id}</code></p>
+                <ul>
+                  {type.fields.map(field => (
+                    <li>
+                      <code>{field.id}: {field.type}</code>
+                      {field.target && <> · Target: <code>{field.target}</code></>}
+                      {' · '}Classification: <code>{field.classification || type.classification}</code>
+                      {!field.classification && ' (inherited)'}
+                      {' · '}Required: <code>{String(Boolean(field.required))}</code>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="mp-detail-section" aria-labelledby="actions-title">
+    <header class="mp-section-heading">
+      <h2 id="actions-title">Permitted changes</h2>
+    </header>
+    {starter.actions.length === 0 ? (
+      <p class="mp-empty-note">No named Actions are defined in this starter. {starter.id === 'public-transport-stops'
+        ? 'The maintainer adds and corrects stops directly within its jurisdiction.'
+        : 'Review direct record permissions in the project before assigning a profile.'}</p>
+    ) : (
+      <details class="mp-actions-detail">
+        <summary>View {starter.actions.length} named {starter.actions.length === 1 ? 'action' : 'actions'}</summary>
+        <div class="mp-action-list">
+          {starter.actions.map(action => (
+            <article class="mp-action-row">
+              <h3>{action.label || words(action.id)}</h3>
+              <p>{action.description}</p>
+              <code>{action.id}</code>
+            </article>
+          ))}
+        </div>
+      </details>
+    )}
+  </section>
   <section class="mp-detail-section" id="whats-inside" aria-labelledby="setup-title">
     <header class="mp-section-heading">
-      <p class="mp-eyebrow mp-section-kind">Setup</p>
-      <h2 id="setup-title">Files and local setup.</h2>
+      <h2 id="setup-title">Files and local setup</h2>
       <p>{isProject
         ? 'Extract the native project and follow README.md from the directory containing registry.yaml.'
         : 'The archive contains starter sources. Generate a project with your own values, then run the matching product checks.'}</p>
@@ -170,7 +165,6 @@ const sourceLabel = value => {
     <div class="mp-setup-grid">
       <div class="mp-setup-block">
         <h3>{isProject ? 'Project components' : 'Optional components'}</h3>
-        <p>The registry project includes its model, access rules and checks.</p>
         {starter.includes.staffUi && <p>Starting the registry does not start Staff. Follow <code>ui/README.md</code> to connect a host and sign-in.</p>}
         {starter.includes.evidenceCompanion && <p>{starter.id === 'population-register'
           ? 'Check adult status and residence area separately with the supplied Evidence examples. Offline checks cannot confirm live issuance.'
@@ -200,25 +194,23 @@ const sourceLabel = value => {
       </div>
     </div>
     <div class="mp-source-notes">
-      <div>
-        <h3>Versions and licences</h3>
-        <p>Base Registry Engine {starter.source.breg.version}. Code is licensed under Apache 2.0.</p>
-        <p>Licence and notice files are included in each archive.</p>
-      </div>
       <div id="publicschema-attribution">
         <h3>Built with PublicSchema</h3>
-        <p>{starter.source.publicschema.selectionSha256
-          ? 'Includes the pinned PublicSchema selection and its checksum.'
-          : 'Uses earlier PublicSchema content with attribution. This archive has no selection file.'}</p>
-        <p>This starter uses content from PublicSchema {starter.source.publicschema.version}, licensed under CC BY 4.0. Catalogue references: {starter.catalogueRows.join(', ')}. The archive includes the source attribution and licence notices.</p>
-        <p>Revision: <code>{starter.source.publicschema.revision}</code></p>
-        {starter.source.publicschema.selectionSha256 && <details class="mp-checksum">
-          <summary>PublicSchema selection checksum</summary>
-          <p>SHA-256 of model/selection.yaml</p>
-          <code>{starter.source.publicschema.selectionSha256}</code>
-        </details>}
-        <p><a href="https://publicschema.org/" target="_blank" rel="noopener noreferrer">Explore PublicSchema ↗</a></p>
-        <p><a href={`${starter.source.publicschema.repository}/tree/${starter.source.publicschema.revision}`} target="_blank" rel="noopener noreferrer">View the pinned PublicSchema source ↗</a></p>
+        <p>PublicSchema {starter.source.publicschema.version} content is licensed under CC BY 4.0. Code is licensed under Apache 2.0.</p>
+        <details>
+          <summary>Source and licence details</summary>
+          <p>{starter.source.publicschema.selectionSha256
+            ? 'Includes the pinned PublicSchema selection and its checksum.'
+            : 'Uses earlier PublicSchema content with attribution. This archive has no selection file.'}</p>
+          <p>Catalogue references: {starter.catalogueRows.join(', ')}. The archive includes the source attribution and licence notices.</p>
+          <p>Revision: <code>{starter.source.publicschema.revision}</code></p>
+          {starter.source.publicschema.selectionSha256 && <div class="mp-checksum">
+            <p>PublicSchema selection checksum (SHA-256 of model/selection.yaml)</p>
+            <code>{starter.source.publicschema.selectionSha256}</code>
+          </div>}
+          <p><a href="https://publicschema.org/" target="_blank" rel="noopener noreferrer">Explore PublicSchema ↗</a></p>
+          <p><a href={`${starter.source.publicschema.repository}/tree/${starter.source.publicschema.revision}`} target="_blank" rel="noopener noreferrer">View the pinned PublicSchema source ↗</a></p>
+        </details>
       </div>
       <details class="mp-source-references">
         <summary>View {starter.sourceUrls.length} public register {starter.sourceUrls.length === 1 ? 'reference' : 'references'}</summary>

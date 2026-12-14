@@ -49,11 +49,16 @@ try {
   const dialog = page.getByRole('dialog');
   await dialog.waitFor();
   await dialog.getByLabel('Email address').fill('reader@example.test');
+  assert.equal(await dialog.getByRole('textbox').count(), 1);
+  await dialog.getByText('Add context (optional)', { exact: true }).press('Space');
+  assert.equal(await dialog.getByRole('textbox').count(), 4);
   await dialog.getByLabel('Organization').fill('Example institution');
   await dialog.getByLabel('What are you trying to do?').fill('Synthetic test context');
   await dialog.getByRole('button', { name: 'Send request', exact: true }).click();
   await dialog.locator('[data-pack-request-error]').waitFor({ state: 'visible' });
   assert.equal(await dialog.getByLabel('Email address').inputValue(), 'reader@example.test');
+  assert.equal(await dialog.getByLabel('Organization').inputValue(), 'Example institution');
+  assert.equal(await dialog.getByLabel('What are you trying to do?').inputValue(), 'Synthetic test context');
   assert.equal(await page.evaluate(() => window.__analytics.filter(event => event.data.action === 'request_submitted').length), 0);
   failRequest = false;
   await dialog.getByRole('button', { name: 'Send request', exact: true }).click();
@@ -106,6 +111,7 @@ try {
     await page.getByRole('link', { name: 'Request free access', exact: true }).press('Enter');
     const email = dialog.getByLabel('Email address');
     assert.ok(await email.evaluate(node => node === document.activeElement));
+    assert.equal(await dialog.getByRole('textbox').count(), 1);
     await email.fill('reader@example.test');
     failRequest = true;
     await email.press('Enter');

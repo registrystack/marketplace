@@ -5,73 +5,6 @@ body {
   margin: 0;
 }
 
-#rs-marketplace-sketch .mp-task-choices {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0 0 18px;
-}
-#rs-marketplace-sketch .mp-task-option {
-  padding: 20px;
-  color: var(--mp-text);
-  background: var(--mp-surface);
-  border: 1px solid var(--mp-rule);
-  border-top: 4px solid var(--mp-blue);
-  border-radius: 3px;
-  text-align: left;
-  cursor: pointer;
-}
-#rs-marketplace-sketch .mp-task-option strong {
-  display: block;
-  font-size: 17px;
-  line-height: 1.3;
-  font-weight: 650;
-}
-#rs-marketplace-sketch .mp-task-option span {
-  display: block;
-  color: var(--mp-secondary);
-  margin: 10px 0 14px;
-  font-size: 13px;
-}
-#rs-marketplace-sketch .mp-task-option small {
-  display: block;
-  color: var(--mp-blue);
-  font-size: 11px;
-}
-#rs-marketplace-sketch .mp-task-option[aria-pressed="true"] {
-  background: var(--mp-wash);
-  border-color: var(--mp-blue);
-}
-#rs-marketplace-sketch .mp-results-tools {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 30px;
-}
-#rs-marketplace-sketch .mp-task-group + .mp-task-group {
-  margin-top: 36px;
-  padding-top: 32px;
-  border-top: 1px solid var(--mp-rule);
-}
-#rs-marketplace-sketch .mp-group-intro {
-  margin-bottom: 20px;
-  max-width: 760px;
-}
-#rs-marketplace-sketch .mp-group-intro h3 {
-  font-size: 23px;
-}
-#rs-marketplace-sketch .mp-group-intro p {
-  color: var(--mp-secondary);
-  margin-top: 10px;
-}
-#rs-marketplace-sketch .mp-task-group .mp-pack-grid {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-#rs-marketplace-sketch .mp-art-integration {
-  background: var(--mp-wash);
-}
-#rs-marketplace-sketch .mp-art-evidence {
-  border-left: 4px solid var(--mp-blue);
-}
 #rs-marketplace-sketch .mp-pack-purpose {
   color: var(--mp-blue);
   font-weight: 600;
@@ -91,8 +24,6 @@ body {
   --mp-wash: light-dark(#e8eef8, #283750);
   --mp-green: light-dark(#285337, #b4dfb6);
   --mp-green-wash: light-dark(#e8f0e5, #253c29);
-  --mp-band: light-dark(#161616, #101310);
-  --mp-brass: #d4af4e;
   color: var(--mp-text);
   background: var(--mp-surface);
   font-family: "Public Sans", system-ui, sans-serif;
@@ -180,22 +111,7 @@ body {
 #rs-marketplace-sketch .mp-wrap {
   width: min(100%, 1120px);
   margin: 0 auto;
-  padding: 0 42px;
-}
-#rs-marketplace-sketch .mp-context {
-  background: var(--mp-band);
-  color: #ffffff;
-  padding: 9px 112px 9px 22px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 20px;
-  font:
-    11px/1.5 "IBM Plex Mono",
-    monospace;
-}
-#rs-marketplace-sketch .mp-context span:last-child {
-  color: var(--mp-brass);
+  padding-inline: 42px;
 }
 #rs-marketplace-sketch .mp-header {
   display: flex;
@@ -279,26 +195,20 @@ body {
   background: var(--mp-hero);
   color: #ffffff;
 }
-#rs-marketplace-sketch .mp-hero-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.8fr;
-  gap: 50px;
-  padding-top: 54px;
-  padding-bottom: 54px;
-  align-items: center;
-}
-#rs-marketplace-sketch .mp-hero .mp-eyebrow {
-  color: #d5e3ff;
-  margin-bottom: 18px;
+#rs-marketplace-sketch .mp-hero .mp-wrap {
+  padding-block: clamp(18px, 3vw, 32px) 14px;
 }
 #rs-marketplace-sketch .mp-hero h1 {
-  max-width: 580px;
+  font-size: clamp(26px, 3.4vw, 40px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 #rs-marketplace-sketch .mp-hero-lead {
-  margin-top: 20px;
+  margin-top: 10px;
   font-size: 16px;
-  line-height: 1.65;
-  max-width: 480px;
+  line-height: 1.5;
+  max-width: 80ch;
   color: #e2eaff;
 }
 #rs-marketplace-sketch .mp-actions {
@@ -342,24 +252,6 @@ body {
 #rs-marketplace-sketch .mp-button:hover {
   filter: brightness(0.96);
 }
-#rs-marketplace-sketch .mp-feature {
-  background: var(--mp-surface);
-  color: var(--mp-text);
-  padding: 23px;
-  border-radius: 4px;
-}
-#rs-marketplace-sketch .mp-feature .mp-eyebrow {
-  color: var(--mp-secondary);
-  margin-bottom: 12px;
-}
-#rs-marketplace-sketch .mp-feature h3 {
-  font-size: 20px;
-}
-#rs-marketplace-sketch .mp-feature p {
-  color: var(--mp-secondary);
-  margin-top: 9px;
-  font-size: 13px;
-}
 #rs-marketplace-sketch .mp-model {
   display: flex;
   align-items: center;
@@ -402,24 +294,9 @@ body {
   margin-top: 8px;
   max-width: 650px;
 }
-#rs-marketplace-sketch .mp-free-note {
-  color: var(--mp-green);
-  font:
-    11px/1.5 "IBM Plex Mono",
-    monospace;
-  white-space: nowrap;
-  padding-bottom: 3px;
-}
-#rs-marketplace-sketch .mp-browse-tools {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
 #rs-marketplace-sketch .mp-search {
-  flex: 1 1 250px;
-  position: relative;
+  max-width: 680px;
+  margin-top: 18px;
 }
 #rs-marketplace-sketch .mp-search-feedback {
   display: flex;
@@ -428,9 +305,14 @@ body {
   gap: 4px 18px;
   margin-top: 8px;
   font-size: 14px;
-  color: var(--mp-secondary);
 }
-#rs-marketplace-sketch .mp-search-feedback button { min-height: 36px; }
+#rs-marketplace-sketch .mp-search-feedback button {
+  min-height: 36px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#rs-marketplace-sketch .mp-hero :focus-visible { outline: 3px solid #ffdc73; outline-offset: 3px; }
 #rs-marketplace-sketch .mp-legacy-hint { margin-top: 8px; font-size: 14px; }
 #rs-marketplace-sketch .mp-pack-card { scroll-margin-top: 18px; }
 #rs-marketplace-sketch .mp-search input {
@@ -440,26 +322,50 @@ body {
   border-radius: 3px;
   background: var(--mp-surface);
   color: var(--mp-text);
-  font-size: 13px;
+  font-size: 16px;
 }
-#rs-marketplace-sketch .mp-filters {
+#rs-marketplace-sketch .mp-browse { padding-block: 20px 40px; }
+#rs-marketplace-sketch .mp-task-choices {
   display: flex;
-  gap: 5px;
   flex-wrap: wrap;
+  gap: 8px;
 }
-#rs-marketplace-sketch .mp-filter {
-  padding: 9px 11px;
-  border: 1px solid transparent;
-  border-radius: 3px;
+#rs-marketplace-sketch .mp-task-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--mp-rule);
+  border-radius: 4px;
+  color: var(--mp-text);
+  background: var(--mp-surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#rs-marketplace-sketch .mp-task-option:hover { border-color: var(--mp-blue); }
+#rs-marketplace-sketch .mp-task-option[aria-pressed="true"] {
+  color: var(--mp-category-accent, var(--mp-blue));
+  background: var(--mp-category-surface, var(--mp-wash));
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#rs-marketplace-sketch .mp-task-option .mp-category-symbol {
+  width: 20px;
+  height: 20px;
   background: transparent;
-  color: var(--mp-secondary);
-  font-size: 12px;
-  font-weight: 550;
 }
-#rs-marketplace-sketch .mp-filter[aria-pressed="true"] {
-  background: var(--mp-wash);
-  color: var(--mp-blue);
-  border-color: var(--mp-wash);
+#rs-marketplace-sketch .mp-task-option .mp-category-icon { width: 20px; height: 20px; }
+#rs-marketplace-sketch .mp-task-group h2 {
+  margin: 20px 0 14px;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+#rs-marketplace-sketch .mp-task-group + .mp-task-group {
+  margin-top: 36px;
+  border-top: 1px solid var(--mp-rule);
 }
 #rs-marketplace-sketch .mp-pack-grid {
   display: grid;
@@ -469,74 +375,34 @@ body {
 #rs-marketplace-sketch .mp-pack-card {
   border: 1px solid var(--mp-rule);
   border-radius: 4px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
   background: var(--mp-surface);
   min-width: 0;
 }
-#rs-marketplace-sketch .mp-pack-art {
-  background: var(--mp-paper);
-  min-height: 74px;
-  padding: 17px 19px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+#rs-marketplace-sketch .mp-pack-card .mp-category-symbol { width: 34px; height: 34px; }
+#rs-marketplace-sketch .mp-pack-card .mp-category-icon { width: 20px; height: 20px; }
+#rs-marketplace-sketch .mp-pack-card h3 { font-size: 17px; line-height: 1.35; }
+#rs-marketplace-sketch .mp-card-title { text-decoration: none; }
+#rs-marketplace-sketch .mp-card-title::after { content: ""; position: absolute; inset: 0; }
+#rs-marketplace-sketch .mp-pack-card:is(:hover, :focus-within) { border-color: var(--mp-category-accent); }
+#rs-marketplace-sketch .mp-card-title:hover { text-decoration: underline; }
+#rs-marketplace-sketch .mp-card-extras {
+  grid-column: 1 / -1;
+  color: var(--mp-category-accent);
+  font-size: 13px;
+  font-weight: 600;
 }
-#rs-marketplace-sketch .mp-pack-art-label {
-  font:
-    11px/1.5 "IBM Plex Mono",
-    monospace;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
+#rs-marketplace-sketch .mp-card-description {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--mp-secondary);
-}
-#rs-marketplace-sketch .mp-art-title {
-  font:
-    12px/1.5 "IBM Plex Mono",
-    monospace;
-  color: var(--mp-blue);
-}
-#rs-marketplace-sketch .mp-pack-body {
-  padding: 19px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 12px;
-}
-#rs-marketplace-sketch .mp-card-title {
-  color: var(--mp-text);
-  text-decoration: none;
-  display: block;
-}
-#rs-marketplace-sketch .mp-card-title:hover {
-  color: var(--mp-blue);
-  text-decoration: underline;
-}
-#rs-marketplace-sketch .mp-pack-body h3 {
-  font-size: 16px;
-}
-#rs-marketplace-sketch .mp-pack-body p {
-  font-size: 12px;
-  line-height: 1.65;
-  color: var(--mp-secondary);
-}
-#rs-marketplace-sketch .mp-card-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 7px;
-}
-#rs-marketplace-sketch .mp-publisher {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  color: var(--mp-secondary);
-  font-size: 11px;
-  text-align: left;
 }
 #rs-marketplace-sketch .mp-badge {
   display: inline-flex;
@@ -565,50 +431,12 @@ body {
 #rs-marketplace-sketch .mp-empty button {
   margin-top: 12px;
 }
-#rs-marketplace-sketch .mp-community {
-  background: var(--mp-band);
-  color: #ffffff;
-}
-#rs-marketplace-sketch .mp-community-inner {
+#rs-marketplace-sketch #mp-premium-section {
   display: flex;
-  justify-content: space-between;
-  gap: 32px;
-  align-items: center;
-  padding-top: 36px;
-  padding-bottom: 36px;
-}
-#rs-marketplace-sketch .mp-community .mp-eyebrow {
-  color: var(--mp-brass);
-  margin-bottom: 10px;
-}
-#rs-marketplace-sketch .mp-community h2 {
-  font-size: 28px;
-}
-#rs-marketplace-sketch .mp-community p {
-  color: #d1d7cd;
-  margin-top: 12px;
-  max-width: 565px;
-}
-#rs-marketplace-sketch .mp-community .mp-actions {
-  margin-top: 0;
-  flex-shrink: 0;
-}
-#rs-marketplace-sketch .mp-planned {
-  background: var(--mp-paper);
-}
-#rs-marketplace-sketch .mp-planned-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
-  align-items: center;
-}
-#rs-marketplace-sketch .mp-planned-row h3 {
-  margin-top: 11px;
-}
-#rs-marketplace-sketch .mp-planned-row p {
-  margin-top: 10px;
-  color: var(--mp-secondary);
-  max-width: 650px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 14px;
+  margin-top: 36px;
 }
 #rs-marketplace-sketch .mp-footer {
   border-top: 1px solid var(--mp-rule);
@@ -657,7 +485,7 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(245px, 0.75fr);
   gap: 44px;
-  padding-top: 32px;
+  padding-top: 20px;
   align-items: start;
 }
 #rs-marketplace-sketch .mp-detail-title h1 {
@@ -668,8 +496,8 @@ body {
 #rs-marketplace-sketch .mp-detail-summary {
   font-size: 15px;
   color: var(--mp-secondary);
-  line-height: 1.7;
-  margin-top: 18px;
+  line-height: 1.55;
+  margin-top: 12px;
 }
 #rs-marketplace-sketch .mp-acquire {
   padding: 22px;
@@ -693,11 +521,17 @@ body {
   width: 100%;
   margin-top: 12px;
 }
+#rs-marketplace-sketch .mp-setup-link {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  padding-block: 4px;
+}
 #rs-marketplace-sketch .mp-acquire dl {
   border-top: 1px solid var(--mp-rule);
   margin: 18px 0 0;
   padding-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
 }
 #rs-marketplace-sketch .mp-acquire dl div {
   display: flex;
@@ -1031,10 +865,6 @@ body {
     padding-left: 28px;
     padding-right: 28px;
   }
-  #rs-marketplace-sketch .mp-hero-grid {
-    gap: 26px;
-    grid-template-columns: 1.2fr 0.85fr;
-  }
   #rs-marketplace-sketch .mp-pack-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1057,29 +887,19 @@ body {
     padding-left: 20px;
     padding-right: 20px;
   }
-  #rs-marketplace-sketch .mp-context {
-    padding-left: 15px;
-    font-size: 11px;
-  }
   #rs-marketplace-sketch .mp-header {
     flex-wrap: wrap;
-    padding-top: 18px;
-    padding-bottom: 17px;
-    gap: 18px;
+    padding-block: 12px;
+    gap: 6px;
   }
   #rs-marketplace-sketch .mp-nav {
     width: 100%;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
   }
-  #rs-marketplace-sketch .mp-nav a {
-    font-size: 11px;
-  }
-  #rs-marketplace-sketch .mp-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-top: 34px;
-    padding-bottom: 32px;
+  #rs-marketplace-sketch .mp-nav a,
+  #rs-marketplace-sketch .mp-nav a[data-route] {
+    font-size: 13px;
   }
   #rs-marketplace-sketch h1 {
     letter-spacing: -1.2px;
@@ -1088,9 +908,6 @@ body {
   #rs-marketplace-sketch .mp-hero-lead {
     font-size: 14px;
   }
-  #rs-marketplace-sketch .mp-feature {
-    padding: 20px;
-  }
   #rs-marketplace-sketch .mp-section {
     padding-top: 31px;
     padding-bottom: 31px;
@@ -1098,30 +915,9 @@ body {
   #rs-marketplace-sketch .mp-section-head {
     display: block;
   }
-  #rs-marketplace-sketch .mp-free-note {
-    display: block;
-    margin-top: 13px;
-  }
   #rs-marketplace-sketch .mp-pack-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  #rs-marketplace-sketch .mp-browse-tools {
-    gap: 11px;
-  }
-  #rs-marketplace-sketch .mp-search {
-    flex-basis: 100%;
-  }
-  #rs-marketplace-sketch .mp-filter {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-  #rs-marketplace-sketch .mp-community-inner {
-    display: block;
-  }
-  #rs-marketplace-sketch .mp-community .mp-actions {
-    margin-top: 22px;
-  }
-  #rs-marketplace-sketch .mp-planned-row,
   #rs-marketplace-sketch .mp-content-grid,
   #rs-marketplace-sketch .mp-detail-grid,
   #rs-marketplace-sketch .mp-contribute-grid,
@@ -1129,8 +925,8 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
   #rs-marketplace-sketch .mp-detail-grid {
-    gap: 25px;
-    padding-top: 25px;
+    gap: 14px;
+    padding-top: 14px;
   }
   #rs-marketplace-sketch .mp-detail-tabs {
     display: grid;
@@ -1142,8 +938,12 @@ body {
     text-align: left;
   }
   #rs-marketplace-sketch .mp-detail-title h1 {
-    font-size: 34px;
+    font-size: 28px;
+    letter-spacing: -0.8px;
+    margin-top: 10px;
   }
+  #rs-marketplace-sketch .mp-acquire { padding: 16px; }
+  #rs-marketplace-sketch .mp-breadcrumb { padding-top: 14px; }
   #rs-marketplace-sketch .mp-contribute-hero h1 {
     font-size: 36px;
   }
@@ -1174,39 +974,19 @@ body {
   }
 }
 
-#rs-marketplace-sketch .mp-hero-grid {
-  padding-top: 36px;
-  padding-bottom: 36px;
+@media (max-width: 360px) {
+  #rs-marketplace-sketch .mp-nav .mp-about-name { display: none; }
+  #rs-marketplace-sketch .mp-hero h1 { font-size: 23px; }
+  #rs-marketplace-sketch .mp-search { margin-top: 12px; }
+  #rs-marketplace-sketch .mp-task-option .mp-category-symbol { display: none; }
+  #rs-marketplace-sketch .mp-task-group h2 { margin-block: 10px; }
 }
-#rs-marketplace-sketch .mp-hero h1 {
-  font-size: clamp(32px, 3.6vw, 46px);
-}
-#rs-marketplace-sketch .mp-feature h2 {
-  font-size: 24px;
-}
-#rs-marketplace-sketch .mp-feature h3 {
-  font-size: 16px;
-  margin-top: 20px;
-}
-#rs-marketplace-sketch .mp-feature .mp-feature-note {
-  border-top: 1px solid var(--mp-rule);
-  padding-top: 13px;
-  margin-top: 17px;
-}
-@media (max-width: 600px) {
-  #rs-marketplace-sketch .mp-task-choices {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  #rs-marketplace-sketch .mp-task-option {
-    padding: 16px;
-  }
-  #rs-marketplace-sketch .mp-task-option span {
-    margin: 7px 0;
-  }
-  #rs-marketplace-sketch .mp-task-group .mp-pack-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (max-width: 670px) {
+  #rs-marketplace-sketch .mp-task-choices { display: grid; grid-template-columns: 1fr 1fr; }
+  #rs-marketplace-sketch .mp-task-option { padding-inline: 5px; font-size: 13px; gap: 5px; }
+  #rs-marketplace-sketch .mp-pack-grid { gap: 12px; }
+  #rs-marketplace-sketch .mp-pack-card { padding: 14px; }
+  #rs-marketplace-sketch .mp-browse { padding-top: 14px; }
 }
 
 #rs-marketplace-sketch [data-category="starter"] {
@@ -1240,41 +1020,10 @@ body {
   width: 24px;
   height: 24px;
 }
-#rs-marketplace-sketch .mp-task-option[data-category] {
-  background: var(--mp-category-surface);
-  border-top-color: var(--mp-category-accent);
-}
-#rs-marketplace-sketch .mp-task-option[data-category] small {
-  color: var(--mp-category-accent);
-}
-#rs-marketplace-sketch .mp-task-option .mp-category-symbol {
-  display: inline-flex;
-  margin: 0 0 16px;
-  color: var(--mp-category-accent);
-}
-#rs-marketplace-sketch .mp-task-option[data-category][aria-pressed="true"] {
-  border-color: var(--mp-category-accent);
-  box-shadow: inset 0 0 0 1px var(--mp-category-accent);
-}
-#rs-marketplace-sketch .mp-pack-art[data-category] {
-  background: var(--mp-category-surface);
-  border-left: 3px solid var(--mp-category-accent);
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
-  gap: 8px 12px;
-  align-items: center;
-}
-#rs-marketplace-sketch .mp-pack-art .mp-category-symbol {
-  grid-row: auto;
-}
-#rs-marketplace-sketch .mp-pack-art[data-category] .mp-pack-art-label {
-  color: var(--mp-category-accent);
-}
 #rs-marketplace-sketch .mp-pack-category {
   display: flex;
   gap: 12px;
   align-items: center;
-  margin-top: 20px;
   color: var(--mp-secondary);
 }
 #rs-marketplace-sketch .mp-pack-category[data-category] {
@@ -1287,7 +1036,6 @@ body {
 #rs-marketplace-sketch [data-pack-icon]:empty {
   display: none;
 }
-#rs-marketplace-sketch .mp-card-bottom .mp-badge,
 #rs-marketplace-sketch .mp-detail-title > .mp-badge {
   background: var(--mp-soft);
   color: var(--mp-secondary);
@@ -1310,15 +1058,14 @@ body {
 #rs-marketplace-sketch h1 { overflow-wrap:break-word; }
 #rs-marketplace-sketch .mp-contribute-hero a:not(.mp-button) { color:inherit; }
 @media(max-width:736px) { #rs-marketplace-sketch .mp-collection-grid { grid-template-columns:1fr; } }
-#rs-marketplace-sketch .mp-publicschema { display:inline-flex;align-items:center;gap:7px;color:var(--mp-blue);font-size:12px;line-height:1.5;text-decoration:none;border:1px solid var(--mp-rule);border-radius:3px;padding:5px 8px;width:fit-content;max-width:100%;margin:0 0 18px; }
+#rs-marketplace-sketch .mp-publicschema { display:inline-flex;align-items:center;gap:7px;color:var(--mp-blue);font-size:12px;line-height:1.5;text-decoration:none;border:1px solid var(--mp-rule);border-radius:3px;padding:5px 8px;width:fit-content;max-width:100%; }
 #rs-marketplace-sketch .mp-publicschema:hover { text-decoration:underline;background:var(--mp-wash); }
 #rs-marketplace-sketch .mp-publicschema svg { flex-shrink:0; }
 #rs-marketplace-sketch #publicschema-attribution { scroll-margin-top:24px; }
-#rs-marketplace-sketch .mp-collection-browse { padding:16px 0 24px; }
-#rs-marketplace-sketch .mp-collection-browse p { font-size:14px;color:var(--mp-secondary); }
-#rs-marketplace-sketch .mp-collection-browse div { display:flex;flex-wrap:wrap;gap:8px 20px; }
-#rs-marketplace-sketch .mp-collection-browse a { font-size:13px; }
-#rs-marketplace-sketch .mp-acquire-note { margin-top:10px;font-size:13px;line-height:1.5; }
+#rs-marketplace-sketch .mp-collection-browse { margin-top: 10px; font-size: 14px; }
+#rs-marketplace-sketch .mp-collection-browse summary { padding-block: 8px; cursor: pointer; color: var(--mp-blue); }
+#rs-marketplace-sketch .mp-collection-browse div { display: flex; flex-wrap: wrap; gap: 12px 20px; padding-block: 8px; }
+#rs-marketplace-sketch .mp-acquire-note {font-size:13px;line-height:1.5; }
 #rs-marketplace-sketch dialog.mp-request-dialog { position:fixed;inset:0;margin:auto;width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 32px);height:fit-content; }
 #rs-marketplace-sketch dialog.mp-request-dialog[open] { display:flex;flex-direction:column; }
 #rs-marketplace-sketch .mp-request-dialog .mp-dialog-head { flex-shrink:0; }
@@ -1330,11 +1077,3 @@ body {
 #rs-marketplace-sketch .mp-request-dialog p { font-size:14px; }
 #rs-marketplace-sketch .mp-request-dialog button:disabled { opacity:.55;cursor:not-allowed; }
 @media(max-width:400px) { #rs-marketplace-sketch .mp-request-dialog .mp-field-row { grid-template-columns:1fr; } }
-
-#rs-marketplace-sketch .mp-pack-card .mp-pack-body { padding:22px;gap:14px; }
-#rs-marketplace-sketch .mp-pack-card .mp-pack-body h3 { font-size:18px;line-height:1.35; }
-#rs-marketplace-sketch .mp-pack-card .mp-card-description { font-size:13px;line-height:1.7; }
-#rs-marketplace-sketch .mp-pack-card .mp-publicschema { border:0;padding:0;margin:0 0 6px;font-size:11px; }
-#rs-marketplace-sketch .mp-pack-card .mp-card-bottom { border-top:1px solid var(--mp-rule);padding-top:16px;flex-wrap:wrap; }
-@media(max-width:850px) { #rs-marketplace-sketch .mp-task-group .mp-pack-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:600px) { #rs-marketplace-sketch .mp-task-group .mp-pack-grid { grid-template-columns:1fr; } }

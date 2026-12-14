@@ -7,8 +7,12 @@ test('PublicSchema badge follows verified starter provenance only', () => {
   assert.equal(packs.filter(pack => pack.publicschema).length, 84);
   for (const pack of packs) {
     const card = renderCatalogue([pack]);
-    assert.equal(card.includes('data-publicschema'), Boolean(pack.publicschema), pack.id);
+    assert.ok(!card.includes('data-publicschema'), pack.id);
     const page = readFileSync(new URL('../dist/packs/' + pack.id + '/index.html', import.meta.url), 'utf8');
     assert.equal(page.includes('data-publicschema'), Boolean(pack.publicschema), pack.id);
+    if (pack.publicschema) {
+      assert.ok(page.includes('href="#publicschema-attribution"'), pack.id);
+      assert.ok(page.includes('id="publicschema-attribution"'), pack.id);
+    }
   }
 });

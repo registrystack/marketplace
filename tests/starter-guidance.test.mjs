@@ -8,14 +8,15 @@ const beforeRequest = id => page(id).split('data-request-access')[0];
 
 test('the owner sees boundaries and the developer sees the project before requesting it', () => {
   for (const [id, phrases] of Object.entries({
-    'programme-enrollment': ['eligibility decision', 'Registry model', 'No optional components'],
+    'programme-enrollment': ['eligibility decision', 'Registry model', 'direct read access'],
     'public-transport-stops': ['live arrivals', 'Client examples', 'coordinates'],
-    'population-register': ['citizenship', 'eligibility', 'Evidence companion', 'Client examples'],
+    'population-register': ['citizenship', 'eligibility', 'sign-in', 'civil registration', 'Evidence companion', 'Client examples'],
     'health-facilities': ['Staff UI configuration', 'Evidence companion', 'human sign-in'],
     'dhis2-tracker': ['2.43', 'access rules'],
   })) {
     for (const text of phrases) assert.ok(beforeRequest(id).includes(text), id + ' needs ' + text);
   }
+  assert.ok(!beforeRequest('programme-enrollment').includes('No optional components'));
   assert.ok(page('health-facilities').includes('health-facilities-recorded-state'));
   assert.ok(page('health-facilities').includes('inventory counts'));
   assert.ok(page('public-transport-stops').includes('Statistical datasets'));

@@ -1,32 +1,11 @@
+import { components } from "./lib/starter-guidance.mjs";
+
 export const categories = [
-  {
-    id: "starter",
-    title: "Start a new register",
-    label: "Registry starter",
-    purpose: "Start a new register.",
-    description:
-      "Begin with a model of the records to keep, the changes staff can make, and who can do what. Your team adapts it to local rules and sets up the system.",
-    includes: "A record model, change rules, and access profiles to adapt.",
-  },
-  {
-    id: "integration",
-    title: "Read data from another system",
-    label: "Data integration pack",
-    purpose: "Read data from another system.",
-    description:
-      "Begin with connection code for a system you already use. Your team configures the connection and decides where the data goes.",
-    includes: "Connection code and examples for reading a particular system.",
-  },
-  {
-    id: "evidence",
-    title: "Connect a source for fact checks",
-    label: "Fact-check source connection",
-    purpose: "Connect a source for fact checks.",
-    description:
-      "Connect existing records to Registry Stack Evidence, which provides signed answers to specific questions. These packs supply the source connection; your team still defines the question and who may ask it.",
-    includes: "Source connection files for a Registry Stack Evidence project.",
-  },
+  { id: "starter", filter: "Registry starters", title: "Start a new register" },
+  { id: "integration", filter: "Data integrations", title: "Read data from another system" },
+  { id: "evidence", filter: "Fact checks", title: "Connect a source for fact checks" },
 ];
+
 export const escapeHtml = (value) =>
   String(value).replace(
     /[&<>"']/g,
@@ -65,64 +44,29 @@ export function renderCategoryIcon(type) {
 }
 
 // This is a provenance symbol, not the PublicSchema logo.
-export function renderPublicSchemaBadge(pack, href = '/packs/' + pack.id + '/#publicschema-attribution') {
+export function renderPublicSchemaBadge(pack) {
   if (!pack.publicschema) return '';
-  return '<a class="mp-publicschema" data-publicschema href="' + escapeHtml(href) + '" title="Uses PublicSchema content. View source and attribution."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M7 10v7h7M10 7h7v7"/></svg><span>Built with PublicSchema</span></a>';
+  return '<a class="mp-publicschema" data-publicschema href="#publicschema-attribution" title="Uses PublicSchema content. View source and attribution."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M7 10v7h7M10 7h7v7"/></svg><span>Built with PublicSchema</span></a>';
 }
 
 export function renderCatalogue(packs) {
-  return categories
-    .map((category) => {
-      const cards = packs
-        .filter((pack) => !pack.paid && pack.type === category.id)
-        .map(
-          (pack) =>
-            '<article class="mp-pack-card" data-free-pack="' +
-            escapeHtml(pack.id) +
-            '">' +
-            '<div class="mp-pack-art mp-art-' +
-            category.id +
-            '" data-category="' +
-            category.id +
-            '">' +
-            renderCategoryIcon(category.id) +
-            '<span class="mp-pack-art-label">' +
-            escapeHtml(category.label) +
-            "</span></div>" +
-            '<div class="mp-pack-body"><h3><a class="mp-card-title" data-marketplace-action="pack_open" data-pack-id="' +
-            escapeHtml(pack.id) +
-            '" data-pack="' +
-            escapeHtml(pack.id) +
-            '" href="/packs/' +
-            escapeHtml(pack.id) +
-            '/">' +
-            escapeHtml(pack.title) +
-            "</a></h3>" +
-            '<p class="mp-card-description">' +
-            escapeHtml(pack.cardDescription) +
-            "</p>" +
-            renderPublicSchemaBadge(pack) +
-            '<div class="mp-card-bottom"><span class="mp-publisher">Maintained by Registry Stack</span><span class="mp-badge">Free on request</span></div></div></article>',
-        )
-        .join("");
-      if (!cards) return "";
-      return (
-        '<section class="mp-task-group" data-group="' +
-        category.id +
-        '" aria-labelledby="mp-group-' +
-        category.id +
-        '">' +
-        '<div class="mp-group-intro"><h3 id="mp-group-' +
-        category.id +
-        '">' +
-        escapeHtml(category.title) +
-        "</h3><p>" +
-        escapeHtml(category.description) +
-        "</p></div>" +
-        '<div class="mp-pack-grid">' +
-        cards +
-        "</div></section>"
-      );
-    })
-    .join("");
+  return categories.map(category => {
+    const cards = packs.filter(pack => !pack.paid && pack.type === category.id).map(pack => {
+      const id = escapeHtml(pack.id);
+      const extras = ["staffUi", "evidenceCompanion"]
+        .filter(key => pack.native?.includes[key])
+        .map(key => components[key]);
+      return `<article class="mp-pack-card" data-free-pack="${id}" data-category="${category.id}">
+        ${renderCategoryIcon(category.id)}
+        <h3><a class="mp-card-title" data-marketplace-action="pack_open" data-pack-id="${id}" data-pack="${id}" href="/packs/${id}/">${escapeHtml(pack.title)}</a></h3>
+        <p class="mp-card-description">${escapeHtml(pack.cardDescription)}</p>
+        ${extras.length ? `<p class="mp-card-extras">${escapeHtml(extras.join(" · "))}</p>` : ""}
+      </article>`;
+    });
+    if (!cards.length) return "";
+    return `<section class="mp-task-group" data-group="${category.id}" aria-labelledby="mp-group-${category.id}">
+      <h2 id="mp-group-${category.id}">${escapeHtml(category.title)}</h2>
+      <div class="mp-pack-grid">${cards.join("")}</div>
+    </section>`;
+  }).join("");
 }

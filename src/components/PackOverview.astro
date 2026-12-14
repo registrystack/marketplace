@@ -1,34 +1,21 @@
 ---
-const { pack, category } = Astro.props;
-const starter = pack.native;
+const { pack } = Astro.props;
 ---
-<section class="mp-detail-section mp-overview" aria-labelledby="overview-title">
-  <header class="mp-section-heading">
-    <p class="mp-eyebrow">Overview</p>
-    <h2 id="overview-title">{starter ? 'What this starter covers.' : category?.title || 'A service kit we are exploring.'}</h2>
-  </header>
+<section class="mp-detail-section mp-overview" aria-labelledby="compatibility-title">
   <div class="mp-overview-grid">
-    <div class="mp-scope">
-      {!starter && <p class="mp-scope-lead">{pack.overview}</p>}
-      {starter?.id === 'public-transport-stops' && <p class="mp-scope-lead">The maintainer creates and corrects stops directly within its jurisdiction.</p>}
-      {starter?.id === 'land-parcels' && <p class="mp-scope-lead">Readers can follow a tenure unit to its holders. Listing assertions reveals the unit identifiers needed for that lookup.</p>}
-      {starter ? (
-        <dl class="mp-starter-counts" aria-label="Starter at a glance">
-          <div><dt>Types of record</dt><dd>{starter.recordTypes.length}</dd></div>
-          <div><dt>Named actions</dt><dd>{starter.actions.length}</dd></div>
-          <div><dt>Access profiles</dt><dd>{starter.accessProfiles.length}</dd></div>
-        </dl>
-      ) : (
-        <div class="mp-definition-preview">
-          <p class="mp-eyebrow">Pack outline</p>
-          <div class="mp-model">{pack.model.map(label => <span>{label}</span>)}</div>
-        </div>
-      )}
+    <div class="mp-compatibility-note">
+      <header class="mp-section-heading"><h2 id="compatibility-title">Compatibility</h2></header>
+      <p class="mp-compatibility-reference">{pack.reference}</p>
+      {(pack.native?.format === 'project' || pack.paid) && <p>{pack.referenceNote}</p>}
+      {pack.scope && <details>
+        <summary>Recording rules and scope</summary>
+        <p>{pack.overview}</p>
+      </details>}
+      <a href={pack.source} data-marketplace-action="source_documentation" data-pack-id={pack.id} target="_blank" rel="noopener noreferrer">Read the source documentation ↗</a>
     </div>
     <aside class="mp-local-requirements">
       <h3>Your team supplies</h3>
       <ul>{pack.local.map(item => <li>{item}</li>)}</ul>
-      <p>Review the pack against your institution’s rules before use.</p>
     </aside>
   </div>
 </section>

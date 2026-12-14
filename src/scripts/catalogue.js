@@ -17,7 +17,7 @@ if (grid && search) {
     cards: [...group.querySelectorAll('[data-free-pack]')].map(card => ({
       card,
       terms: searchTerms(card.dataset.freePack, card.querySelector('[data-pack]').textContent,
-        card.querySelector('.mp-card-description').textContent),
+        card.querySelector('.mp-card-description').textContent + ' ' + (card.querySelector('.mp-card-extras')?.textContent || '')),
     })),
   }));
   let filter = 'all';
@@ -37,7 +37,10 @@ if (grid && search) {
     }
     status.textContent = count ? count + ' matching free ' + (count === 1 ? 'pack' : 'packs') : 'No packs match this search.';
     jump.hidden = !count;
-    clear.hidden = !query && filter === 'all';
+    const active = Boolean(query) || filter !== 'all';
+    clear.hidden = !active;
+    document.querySelector('.mp-collection-browse').hidden = active;
+    document.querySelector('#mp-premium-section').hidden = active;
     document.querySelector('.mp-legacy-hint').hidden = !/social[\s-]+registry/i.test(query) || !count;
     for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
   }
@@ -91,6 +94,7 @@ if (grid && search) {
   }
   // History traversal may restore form values after pageshow, including without a cached document.
   window.addEventListener('pageshow', () => setTimeout(restore, 0));
-  document.querySelector('.mp-search-feedback').hidden = false;
+  document.querySelector('.mp-search').hidden = false;
+  document.querySelector('.mp-task-choices').hidden = false;
   update();
 }

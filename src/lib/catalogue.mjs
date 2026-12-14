@@ -4,6 +4,14 @@ import downloads from '../../data/downloads.json' with { type: 'json' };
 import collections from '../../data/collections.json' with { type: 'json' };
 export { catalogue, collections };
 const timezoneRequired = new Set(['animal-health-status', 'business-register', 'education-institutions', 'environmental-permits', 'health-facilities', 'plant-protection-products', 'public-funding-state-aid', 'representation-mandates', 'supplier-prequalification']);
+const cardDescriptions = {
+  'programme-enrollment': 'Record confirmed enrollments and status changes. The programme authority decides eligibility elsewhere.',
+  'public-transport-stops': 'Map passenger stops or count them by status. Reports can be stale and do not show live arrivals.',
+};
+const scope = {
+  'population-register': 'Keep a person’s history and let a service verify one known entry. The register provides no sign-in or civil registration. Decisions about citizenship and eligibility stay with the responsible authority.',
+  'professional-licensing': 'Record nursing licences, renewals, suspensions, decisions lifting suspensions and revocations decided elsewhere. This register cannot approve applications, decide eligibility or confirm a current right to practise.',
+};
 export const packs = [
   ...catalogue.starters.map(starter => {
     const overlay = authored.find(pack => pack.id === starter.id) || {};
@@ -22,8 +30,8 @@ export const packs = [
           : 'Run the matching product checks on the generated project. Catalogue inclusion does not establish an end-to-end service.',
       id: starter.id, title: starter.title, summary: starter.summary || starter.task,
       cardTask: overlay.cardTask || starter.summary,
-      cardDescription: (starter.format === 'project' && overlay.cardDescription) || starter.summary || starter.task,
-      overview: starter.task, model: starter.recordTypes.map(type => type.label),
+      cardDescription: cardDescriptions[starter.id] || (starter.format === 'project' && overlay.cardDescription) || starter.summary || starter.task,
+      scope: scope[starter.id], overview: starter.task, model: starter.recordTypes.map(type => type.label),
       native: starter,
       publicschema: starter.catalogueRows.length > 0 ? starter.source.publicschema : null,
     };

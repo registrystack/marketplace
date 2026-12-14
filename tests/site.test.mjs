@@ -7,7 +7,8 @@ test("homepage and deep pack pages have public metadata and real contents", () =
   const home = read("dist/index.html");
   assert.match(home, /Build a register/);
   assert.match(home, /Registry Stack is open-source software/);
-  assert.match(home, /A pack is a download/);
+  assert.match(home, /free on request/i);
+  assert.ok(!home.includes('mp-feature') && !home.includes('mp-home-community'));
   for (const type of ["starter", "integration", "evidence"]) {
     assert.ok(
       home.includes('data-group="' + type + '"'),

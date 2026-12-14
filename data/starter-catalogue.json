@@ -7,8 +7,8 @@
     {
       "id": "animal-health-status",
       "title": "Animal-health status register",
-      "task": "This starter records a dated compliance assessment and the related externally issued health certification for an animal, animal group, or agricultural facility. It stores the certification's recorded status and validity dates as separate facts. The record-health-certification-status Action records a later source assertion on the same certification while the Base Registry Engine history retains the earlier values. It changes only the recorded status, source-effective date and opaque source reference; the certified subject, authority, scheme, scope, assessment and validity period remain unchanged.",
-      "summary": "Dated animal-health assessments and externally issued certifications.",
+      "task": "Record an external assessment and certification together. Update only the status reported by the source, keeping the original terms.",
+      "summary": "Record an external assessment and certification together. Update only the status reported by the source, keeping the original terms.",
       "catalogueRows": [
         "R118"
       ],
@@ -30,8 +30,8 @@
       "recordTypes": [
         {
           "id": "assessment",
-          "label": "Health assessment",
-          "description": "One dated assessment against stated requirements.",
+          "label": "Assessment",
+          "description": "A private external assessment under one set of requirements.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
@@ -95,8 +95,8 @@
         },
         {
           "id": "certification",
-          "label": "Health certification",
-          "description": "Recorded facts from one externally issued certification.",
+          "label": "Certification",
+          "description": "An external certification of one identified subject with the latest supplied status.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 12,
@@ -186,13 +186,13 @@
       "actions": [
         {
           "id": "record-health-certification",
-          "label": "Record health certification",
-          "description": "Atomically record an external assessment and certification."
+          "label": "Record an assessment and certificate",
+          "description": "Record both external facts for one subject in a single transaction."
         },
         {
           "id": "record-health-certification-status",
-          "label": "Record health certification status",
-          "description": "Record a later status assertion supplied by the authoritative source."
+          "label": "Record a reported status",
+          "description": "Update the reported status, effective date and source together on the selected revision."
         }
       ],
       "accessProfiles": [
@@ -277,15 +277,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "d6fb3829a55034c5adfa1a18b104f71d6191b617483dcf84434d25a2138a0cc7"
         }
       },
       "download": {
         "path": "content/downloads/animal-health-status-starter.zip",
-        "sha256": "9d452d54c88922b91293f38806b770e0dd7ba43b1bdab938f1c7f28706cdda77",
-        "bytes": 153129
+        "sha256": "5d169bd7cc92e1f0585135f8e480053338da9f571270e0435e4759648401bb00",
+        "bytes": 155409
       }
     },
     {
@@ -1421,8 +1422,8 @@
     {
       "id": "supplier-prequalification",
       "title": "Public-procurement supplier prequalification",
-      "task": "Record supplier standing, assessments against named requirements, and externally issued certifications; certification recording requires the declared passed assessment and stored eligible standing.",
-      "summary": "Recorded supplier standing, assessments and externally issued certificates.",
+      "task": "Record supplier standing and assessments against one scheme. File a certificate only when the supplied records agree on the supplier and the assessment passed for that scope. A stored eligible standing alone does not decide a procurement award.",
+      "summary": "Register suppliers and check certificates against recorded assessments and changes in standing.",
       "catalogueRows": [
         "R271"
       ],
@@ -1445,7 +1446,7 @@
         {
           "id": "supplier",
           "label": "Supplier",
-          "description": "An organization recorded for prequalification.",
+          "description": "An organization identified by its supplier code.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 3,
@@ -1474,10 +1475,10 @@
         {
           "id": "supplier-standing",
           "label": "Supplier standing",
-          "description": "The authority's current recorded prequalification standing.",
+          "description": "The latest stored eligibility status for a supplier.",
           "mutationMode": "mutable",
           "classification": "internal",
-          "fieldCount": 4,
+          "fieldCount": 5,
           "fields": [
             {
               "id": "standing-code",
@@ -1499,6 +1500,12 @@
               "classification": "internal"
             },
             {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
               "id": "jurisdiction",
               "type": "string",
               "required": true,
@@ -1514,8 +1521,8 @@
         },
         {
           "id": "assessment",
-          "label": "Compliance assessment",
-          "description": "A dated external assessment recorded for one supplier and scope.",
+          "label": "Prequalification assessment",
+          "description": "A conclusion reached against the configured requirements for a specified supplier and scope.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
@@ -1586,7 +1593,7 @@
         {
           "id": "standing-decision",
           "label": "Standing decision",
-          "description": "An append-only record of an externally decided standing.",
+          "description": "One external determination of supplier standing on a stated date.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 7,
@@ -1649,8 +1656,8 @@
         },
         {
           "id": "certificate",
-          "label": "Supplier certificate",
-          "description": "An externally issued supplier prequalification certificate.",
+          "label": "Prequalification certificate",
+          "description": "A supplied certificate linked to the supplier, standing and supporting assessment.",
           "mutationMode": "create-only",
           "classification": "internal",
           "fieldCount": 10,
@@ -1738,23 +1745,23 @@
       "actions": [
         {
           "id": "register-supplier-standing",
-          "label": "Record supplier standing",
-          "description": "Record a supplier and its externally decided initial standing."
+          "label": "Register a supplier and its standing",
+          "description": "Enter the organization, initial standing and first standing decision together."
         },
         {
           "id": "record-assessment",
-          "label": "Record supplier assessment",
-          "description": "Record an externally completed assessment and restricted findings."
+          "label": "Record an assessment",
+          "description": "Enter the assessment outcome and restricted findings for a named supplier."
         },
         {
           "id": "record-standing-decision",
-          "label": "Record standing decision",
-          "description": "Apply an externally decided standing and retain its decision record."
+          "label": "Record a standing decision",
+          "description": "Store the decision and replace the latest standing together, after checking the revision."
         },
         {
           "id": "record-issued-certificate",
-          "label": "Record issued certificate",
-          "description": "Record an external certificate against current standing and assessment facts."
+          "label": "Record an issued certificate",
+          "description": "Match the supplier, eligible standing and passed assessment for the stated scope."
         }
       ],
       "accessProfiles": [
@@ -1924,15 +1931,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "037b4da1c620c1bda1b845355eaa7345ae8486578b5575faf9a9b43b51945a52"
         }
       },
       "download": {
         "path": "content/downloads/supplier-prequalification-starter.zip",
-        "sha256": "0cdf7eaf8233eb5bc8317ca409522bc8681c5f4409146f945bf8c85f1393243e",
-        "bytes": 211140
+        "sha256": "8a8b3e3641b011fb1bcae2be551b3f48a3f98c5da9f6699e939ed0095d6620bd",
+        "bytes": 213110
       }
     },
     {
@@ -7969,8 +7977,8 @@
     {
       "id": "representation-mandates",
       "title": "Powers of attorney and representation mandates",
-      "task": "This starter records a dated authority for one actor to represent another within a stated scope. Recording the mandate does not prove that a receiving authority must accept a particular transaction. Health and financial mandates remain get-only and purpose-bound.",
-      "summary": "Records a dated authority for one actor to represent another within a stated scope.",
+      "task": "File the authority granted to one representative to act for another party. Record any later revocation separately. The receiving institution must still establish identity, interpret the powers and check that the mandate applies to its transaction.",
+      "summary": "Record the parties, terms and dates of a representation mandate and any later revocation.",
       "catalogueRows": [
         "R240"
       ],
@@ -7993,7 +8001,7 @@
         {
           "id": "representation-mandate",
           "label": "Representation mandate",
-          "description": "Records a dated authority for one actor to represent another within a stated scope.",
+          "description": "The scope and dates of authority to represent another party, with any subsequent revocation.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 14,
@@ -8089,13 +8097,13 @@
       "actions": [
         {
           "id": "record-representation-mandate",
-          "label": "Record representation mandate",
-          "description": "Record an external authority decision as an immediate registry effect."
+          "label": "Record a mandate",
+          "description": "Enter the parties, powers, conditions and period of an existing mandate."
         },
         {
           "id": "record-representation-mandate-revocation",
-          "label": "Record representation mandate revocation",
-          "description": "Record an externally decided revocation without changing the original mandate facts."
+          "label": "Record a revocation",
+          "description": "Record the effective date and source of the first revocation without changing the original period."
         }
       ],
       "accessProfiles": [
@@ -8174,15 +8182,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "443a35d7f4eec708d8b9ed1c755fc3561a5b605c4080eade4db937378fc04eaa"
         }
       },
       "download": {
         "path": "content/downloads/representation-mandates-starter.zip",
-        "sha256": "875f752f4fc1bc0acb345ea30305c835aff333a97baca09e47cab1929b7aee57",
-        "bytes": 187146
+        "sha256": "942078dc75ac1f6b01f36383e320e277c8017acaca5b0495772f0e925eb73f67",
+        "bytes": 172808
       }
     },
     {
@@ -12679,8 +12688,8 @@
     {
       "id": "population-register",
       "title": "Population, citizenship and identity-linkage register",
-      "task": "This starter keeps one entry per person, with their current particulars and the dated history behind them: legal names, identifiers issued by this and other bodies, citizenships and residences. A registrar can run it alone. Other services read it through narrow, purpose-bound profiles, and eSignet can use it as the identity source for sign-in. It records outcomes decided elsewhere. It does not decide births, deaths, citizenship, identity proofing or eligibility.",
-      "summary": "One entry per person with current particulars, dated names, identifiers, citizenships and residences, read by other services through narrow, purpose-bound profiles.",
+      "task": "Register a person, keep dated histories and let a service verify one known entry. The synthetic office records decisions made elsewhere. No sign-in, civil registration, nationality decision, eligibility assessment or legal authority is supplied. Read MODEL.md for the shared terms, local fields, update rules and warning review.",
+      "summary": "Maintain current particulars alongside dated legal names, identifiers, citizenships and residences.",
       "catalogueRows": [
         "R001",
         "R002",
@@ -12706,7 +12715,7 @@
         {
           "id": "person",
           "label": "Person",
-          "description": "One person's entry with the current values that lookups and identity providers read.",
+          "description": "The current person entry with a local population number.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 17,
@@ -12824,8 +12833,8 @@
         },
         {
           "id": "name-usage",
-          "label": "Name usage",
-          "description": "A period during which a person used a legal name.",
+          "label": "Name history",
+          "description": "One period during which the person used a legal name.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 9,
@@ -12896,7 +12905,7 @@
         {
           "id": "identifier-assignment",
           "label": "Identifier assignment",
-          "description": "An identifier that an issuing body assigned to a person for a period.",
+          "description": "A dated identifier from one issuer under a named scheme.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 9,
@@ -12967,7 +12976,7 @@
         {
           "id": "citizenship",
           "label": "Citizenship",
-          "description": "A period during which a person held the citizenship of one country.",
+          "description": "A dated recognition of citizenship of one country.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 7,
@@ -13026,7 +13035,7 @@
         {
           "id": "residence",
           "label": "Residence",
-          "description": "A period during which a person lived at a recorded place.",
+          "description": "A statement of main or secondary residence for a period.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 10,
@@ -13105,47 +13114,47 @@
         {
           "id": "register-person",
           "label": "Register person",
-          "description": "Atomically create a person entry and their first legal name, with an optional first main residence, identifier assignment and citizenship."
+          "description": "Create the entry and first legal name with any complete residence, identifier and citizenship details."
         },
         {
           "id": "change-name",
-          "label": "Change legal name",
-          "description": "Close the current legal name on the effective date, open the next one and update the person's current name, atomically."
+          "label": "Change name",
+          "description": "Close the current legal name and record its successor on the person and in history."
         },
         {
           "id": "correct-current-name",
-          "label": "Correct current legal name",
-          "description": "Correct the spelling of the open legal name and the person's current name with it, atomically. Records no new fact."
+          "label": "Correct current name",
+          "description": "Correct the open legal name and the person entry together."
         },
         {
           "id": "correct-past-name",
-          "label": "Correct past legal name",
-          "description": "Correct the spelling of a closed legal name period. The caller states the recorded end date, so the open name is refused. The person's current name is not changed."
+          "label": "Correct past name",
+          "description": "Correct the spelling on a closed name period."
         },
         {
           "id": "correct-name-change-date",
-          "label": "Correct date of name change",
-          "description": "Move the date on which a person's open legal name replaced the earlier one: the earlier period's end and the open period's start move together. The names do not change."
+          "label": "Correct name change date",
+          "description": "Move the boundary between a closed name period and the current name."
         },
         {
           "id": "start-residence",
-          "label": "Start main residence",
-          "description": "Record a main residence for a person who has none open, and set the person's current residence area."
+          "label": "Start residence",
+          "description": "Start the first main residence or resume after a gap."
         },
         {
           "id": "change-residence",
-          "label": "Change main residence",
-          "description": "Close the current main residence on the moving date and open the next one, updating the person's current residence area, atomically."
+          "label": "Change residence",
+          "description": "End a main residence and start the next one on the given day."
         },
         {
           "id": "end-residence",
-          "label": "End main residence",
-          "description": "Close the current main residence without a successor, for example on emigration or when whereabouts are unknown; the person's status does not change."
+          "label": "End residence",
+          "description": "End the current main residence and clear its projection from the person."
         },
         {
           "id": "start-secondary-residence",
           "label": "Start secondary residence",
-          "description": "Record a secondary residence for a person who has none open. The person's current residence area is not changed."
+          "description": "Add a separate secondary address without changing the main area."
         },
         {
           "id": "end-secondary-residence",
@@ -13154,48 +13163,48 @@
         },
         {
           "id": "correct-main-residence",
-          "label": "Correct current main residence",
-          "description": "Correct the area code or start date of the open main residence and the person's current residence area with it, atomically. Records no new fact."
+          "label": "Correct main residence",
+          "description": "Correct the open main residence and its copy on the person."
         },
         {
           "id": "correct-past-residence",
           "label": "Correct past residence",
-          "description": "Correct the area code and dates of a closed residence period of either type. The caller states the recorded end date, so an open period is refused. The person's current residence area is not changed."
+          "description": "Correct the area and period of a closed residence."
         },
         {
           "id": "correct-secondary-residence",
-          "label": "Correct current secondary residence",
-          "description": "Correct the area code or start date of an open secondary residence. The person's current residence area is not changed."
+          "label": "Correct secondary residence",
+          "description": "Correct a current secondary area and start date."
         },
         {
           "id": "record-death",
           "label": "Record death",
-          "description": "Record a death certified elsewhere: set the status to deceased and the date of death. Residences stay as recorded."
+          "description": "Record a reported death on an active or suspended entry."
         },
         {
           "id": "reverse-death",
-          "label": "Reverse death recorded in error",
-          "description": "Restore a deceased entry to active and clear the date of death, when the death was recorded in error."
+          "label": "Reverse death",
+          "description": "Restore the entry and remove an erroneous death date."
         },
         {
           "id": "correct-date-of-death",
           "label": "Correct date of death",
-          "description": "Correct the recorded date of death of a deceased entry, and the status date with it."
+          "description": "Correct both the death date and the date of the deceased status."
         },
         {
           "id": "merge-person",
-          "label": "Merge duplicate entry",
-          "description": "Mark a duplicate entry as merged into a surviving active entry. The duplicate is kept and the merge can be reversed."
+          "label": "Merge person",
+          "description": "Mark an entry as a duplicate of a different active entry."
         },
         {
           "id": "reverse-merge",
           "label": "Reverse merge",
-          "description": "Restore a merged entry to active and clear the surviving entry it pointed to."
+          "description": "Remove a mistaken duplicate link and restore the entry."
         },
         {
           "id": "change-status",
           "label": "Change status",
-          "description": "Suspend, cancel or restore an entry, with a reason. Death and merging have their own Actions."
+          "description": "Report a change among active, suspended and cancelled, with the reason."
         }
       ],
       "accessProfiles": [
@@ -13398,15 +13407,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "d18c45983198d4786c1927cd2f66413049fc36f4472b3e940bd8f5a42f999611"
         }
       },
       "download": {
         "path": "content/downloads/population-register-starter.zip",
-        "sha256": "b29cf44cef1bd8afe6851241e55ba8a850414dabdf03558a7157cc77c4763be3",
-        "bytes": 771831
+        "sha256": "99217cbfda151f6d991a19afddda0234c0fa9afc24efd2494ad28efed3660f69",
+        "bytes": 692651
       }
     },
     {
@@ -15574,8 +15584,8 @@
     {
       "id": "health-facilities",
       "title": "Health facilities and care provider registration",
-      "task": "Record a health-provider organization, a facility and the externally issued operating authorization.",
-      "summary": "A register of health providers, the facilities each operates, and the operating authorization each facility has been issued.",
+      "task": "Record a provider organization, the facilities it operates and the operating permissions issued for each facility.",
+      "summary": "Record a provider organization, the facilities it operates and the operating permissions issued for each facility.",
       "catalogueRows": [
         "R073",
         "R074",
@@ -15602,7 +15612,7 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "An organization operating a facility or holding an authorization.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 5,
@@ -15643,7 +15653,7 @@
         {
           "id": "health-facility",
           "label": "Health facility",
-          "description": "A recorded health service point operated by the named organization.",
+          "description": "A health service point with a named operator and a recorded category.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 7,
@@ -15702,7 +15712,7 @@
         {
           "id": "facility-authorization",
           "label": "Facility authorization",
-          "description": "A recorded permission to operate the specified health facility.",
+          "description": "An externally issued operating permission for a facility.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -15783,8 +15793,8 @@
         },
         {
           "id": "supporting-document-filing",
-          "label": "Supporting document",
-          "description": "One supporting document added to a facility authorization. The file itself stays with the request.",
+          "label": "Supporting document filing",
+          "description": "Index of a retained document for an authorization. The proposal holds the file.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 4,
@@ -15827,32 +15837,32 @@
         {
           "id": "record-organization",
           "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "description": "Record supplied facts and their source. An organization operating a facility or holding an authorization."
         },
         {
           "id": "record-health-facility",
           "label": "Record health facility",
-          "description": "Record externally supplied health facility facts without deciding the external process."
-        },
-        {
-          "id": "correct-organization-name",
-          "label": "Correct organization name",
-          "description": "Correct a clerical error in the name of a known organization without changing its code or supplied provenance."
-        },
-        {
-          "id": "correct-health-facility-name",
-          "label": "Correct health facility name",
-          "description": "Correct a clerical error in the name of a known facility without changing its operator, category, location, code or supplied provenance."
+          "description": "Record supplied facts and their source. A health service point with a named operator and a recorded category."
         },
         {
           "id": "record-facility-authorization",
           "label": "Record facility authorization",
-          "description": "Record externally supplied facility authorization facts without deciding the external process."
+          "description": "Record supplied facts and their source. An externally issued operating permission for a facility."
+        },
+        {
+          "id": "correct-organization-name",
+          "label": "Correct organization name",
+          "description": "Change the name only on the selected revision."
+        },
+        {
+          "id": "correct-health-facility-name",
+          "label": "Correct health facility name",
+          "description": "Change the name only on the selected revision."
         },
         {
           "id": "add-supporting-document",
           "label": "Add an authorization document",
-          "description": "Add one supplied authorization document to an existing facility authorization without changing it."
+          "description": "Retain a supplied copy with a reference to the existing authorization."
         }
       ],
       "accessProfiles": [
@@ -16006,22 +16016,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "13f010d5ca74e8c6198e80cfd2d4ff75c3790bc9e70c03ab2504145197204e47"
         }
       },
       "download": {
         "path": "content/downloads/health-facilities-starter.zip",
-        "sha256": "d751bc55ca74ce0764e09a05698362c506002b2df48eda77af0a4b448f58d8cd",
-        "bytes": 310104
+        "sha256": "4e232573379491f91256a5bdca18e5aab428aeff1304a76b44871d356df63a85",
+        "bytes": 247382
       }
     },
     {
       "id": "education-institutions",
       "title": "Education institutions and provider approvals",
-      "task": "Record an education provider, one provider site and its externally issued provider authorization.",
-      "summary": "Record an education provider, one provider site and its externally issued provider authorization.",
+      "task": "Record an education provider, a site and an externally issued permission to offer a stated activity at that site.",
+      "summary": "Record an education provider, a site and an externally issued permission to offer a stated activity at that site.",
       "catalogueRows": [
         "R054",
         "R055",
@@ -16048,7 +16059,7 @@
         {
           "id": "education-provider",
           "label": "Education provider",
-          "description": "An organization recorded as an education provider.",
+          "description": "An organization providing education or training.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 5,
@@ -16089,7 +16100,7 @@
         {
           "id": "provider-site",
           "label": "Provider site",
-          "description": "One physical or virtual service site associated with a provider.",
+          "description": "A named physical or virtual site associated with one provider.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 6,
@@ -16142,7 +16153,7 @@
         {
           "id": "provider-authorization",
           "label": "Provider authorization",
-          "description": "A recorded permission held by the provider for its stated educational activity.",
+          "description": "An authority’s permission for one provider and one site.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 10,
@@ -16225,18 +16236,18 @@
       "actions": [
         {
           "id": "record-education-provider",
-          "label": "Record education provider",
-          "description": "Record externally supplied education provider facts without deciding the external process."
+          "label": "Record an education provider",
+          "description": "An organization providing education or training."
         },
         {
           "id": "record-provider-site",
-          "label": "Record provider site",
-          "description": "Record externally supplied provider site facts without deciding the external process."
+          "label": "Record a teaching site",
+          "description": "A named physical or virtual site associated with one provider."
         },
         {
           "id": "record-provider-authorization",
-          "label": "Record provider authorization",
-          "description": "Record externally supplied provider authorization facts without deciding the external process."
+          "label": "Record a provider authorization",
+          "description": "An authority’s permission for one provider and one site."
         }
       ],
       "accessProfiles": [
@@ -16360,15 +16371,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "775dcde49fd8d37211428d06491139dee0fa3b3a178f30f54a20b2c233e1149f"
         }
       },
       "download": {
         "path": "content/downloads/education-institutions-starter.zip",
-        "sha256": "5ac69a211f7ec4c0b8c296887fc5ef11ed68f0a0d98e353d838d74d9d33874e9",
-        "bytes": 173710
+        "sha256": "b1a9306a7e249f51b024e18a22d89cefd561a317f2f931d0e3d756c1153a8e40",
+        "bytes": 165981
       }
     },
     {
@@ -20342,8 +20354,8 @@
     {
       "id": "plant-protection-products",
       "title": "Plant-protection products and active substances",
-      "task": "Record an approved active-substance/product authorization with holder, product, substance, crop/use scope, conditions, source status, and validity.",
-      "summary": "Record an approved active-substance/product authorization with holder, product, substance, crop/use scope, conditions, source status, and validity.",
+      "task": "Record an authority’s decision for one product and holder. Preserve the authorized use, conditions and dates when a later status arrives.",
+      "summary": "Record an authority’s decision for one product and holder. Preserve the authorized use, conditions and dates when a later status arrives.",
       "catalogueRows": [
         "R131",
         "R132"
@@ -20368,7 +20380,7 @@
         {
           "id": "product-authorization",
           "label": "Product authorization",
-          "description": "Record an approved active-substance/product authorization with holder, product, substance, crop/use scope, conditions, source status, and validity.",
+          "description": "A recorded permission for one holder, product and use.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 12,
@@ -20452,13 +20464,13 @@
       "actions": [
         {
           "id": "record-product-authorization",
-          "label": "Record product authorization",
-          "description": "Record source facts already decided or observed outside this registry."
+          "label": "Record a product authorization",
+          "description": "Enter the external permission with its reported status and fixed term."
         },
         {
           "id": "record-product-authorization-status",
-          "label": "Record product authorization status",
-          "description": "Record a later status assertion supplied by the authoritative source."
+          "label": "Record a reported change",
+          "description": "Record a later status, effective date and source against the selected revision."
         }
       ],
       "accessProfiles": [
@@ -20536,15 +20548,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "c1acd396f7e6482b36f8b699c521da9b7a499bbb680316cbf26942b418d00810"
         }
       },
       "download": {
         "path": "content/downloads/plant-protection-products-starter.zip",
-        "sha256": "65d8979a972828882e5f2bfd16adabc83c3cf4572960bf370c0e96550ff8e3d3",
-        "bytes": 146386
+        "sha256": "3344b829acfd13cea30f56537bc12d683640419c1bd8aeb61af5cbc38efbab4f",
+        "bytes": 176814
       }
     },
     {
@@ -21237,8 +21250,8 @@
     {
       "id": "business-register",
       "title": "Business, association and foundation register",
-      "task": "Record an organization and an externally decided incorporation or registration.",
-      "summary": "A register of companies, associations and foundations, and the incorporation or registration decision recorded for each.",
+      "task": "Record an organization and its externally decided registrations. Correct a name without replacing the organization or changing its registrations. A separate filing preserves a supplied certificate or other instrument for inspection.",
+      "summary": "Record an organization and one or more external registrations, correct the name and retain supplied instruments.",
       "catalogueRows": [
         "R026",
         "R027",
@@ -21267,7 +21280,7 @@
         {
           "id": "organization",
           "label": "Organization",
-          "description": "One named organization supplied by the registry operator.",
+          "description": "A named body used across registrations. The name can be corrected without replacing the organization.",
           "mutationMode": "mutable",
           "classification": "restricted",
           "fieldCount": 5,
@@ -21308,7 +21321,7 @@
         {
           "id": "organization-registration",
           "label": "Organization registration",
-          "description": "A formal recognition of one organization for its stated administrative purpose.",
+          "description": "One formal recognition of an organization for a particular purpose in this jurisdiction.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 9,
@@ -21378,8 +21391,8 @@
         },
         {
           "id": "supporting-document-filing",
-          "label": "Supporting document filing",
-          "description": "One append-only filing that associates a retained registration document with an existing organization registration.",
+          "label": "Supporting instrument filing",
+          "description": "An index of one retained registration certificate or instrument.",
           "mutationMode": "create-only",
           "classification": "restricted",
           "fieldCount": 4,
@@ -21422,22 +21435,22 @@
         {
           "id": "record-organization",
           "label": "Record organization",
-          "description": "Record externally supplied organization facts without deciding the external process."
+          "description": "Record the supplied name, code and optional date of formation."
         },
         {
           "id": "record-organization-registration",
-          "label": "Record organization registration",
-          "description": "Record externally supplied organization registration facts without deciding the external process."
+          "label": "Record registration",
+          "description": "Attach a supplied registration decision to one known organization."
         },
         {
           "id": "correct-organization-name",
           "label": "Correct organization name",
-          "description": "Correct a clerical error in the name of a known organization without changing its code or supplied provenance."
+          "description": "Correct a name against the current revision without changing any registration."
         },
         {
           "id": "add-supporting-document",
-          "label": "Add a registration document",
-          "description": "File one supplied registration document against an existing organization registration without changing it."
+          "label": "File supporting instrument",
+          "description": "Retain one supplied copy against an existing registration without changing it."
         }
       ],
       "accessProfiles": [
@@ -21551,15 +21564,16 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "d1180816d57ebcfaac810499916f58f53d5c60f592b4692d0852bf05f90a9df0"
         }
       },
       "download": {
         "path": "content/downloads/business-register-starter.zip",
-        "sha256": "5bf5783195add401c9516706bfce15fb1da9007c498d92113c5b54d2891e2bdd",
-        "bytes": 245138
+        "sha256": "d59660627ca7c98d45e22d8d11f18a0312f47403923bc9d39f602c2ae7afe345",
+        "bytes": 209047
       }
     },
     {
@@ -23806,8 +23820,8 @@
     {
       "id": "environmental-permits",
       "title": "Environmental permits, registrations and release reporting",
-      "task": "Record an issued environmental permit, registration, or exemption for a facility/activity with holder, regulated object, limits reference, source status, and validity.",
-      "summary": "Record issued environmental permissions, later source status, permit instruments, and source-supplied release reports.",
+      "task": "Record a permit already granted by an external authority, a later status assertion and a release report for the same facility. A separate filing preserves the permit instrument. This office neither issues the permit nor determines compliance.",
+      "summary": "Record supplied permits, status changes and release reports for the same facility. Retain permit instruments separately.",
       "catalogueRows": [
         "R144",
         "R145",
@@ -23842,7 +23856,7 @@
         {
           "id": "environmental-permit",
           "label": "Environmental permit",
-          "description": "Record an issued environmental permit, registration, or exemption for a facility/activity with holder, regulated object, limits reference, source status, and validity.",
+          "description": "An externally granted authorization with its holder, facility, activity, limits reference and latest reported status.",
           "mutationMode": "mutable",
           "classification": "internal",
           "fieldCount": 12,
@@ -23923,53 +23937,12 @@
           "references": []
         },
         {
-          "id": "supporting-document-filing",
-          "label": "Supporting document filing",
-          "description": "One append-only filing that associates a retained permit instrument with an existing environmental permit.",
-          "mutationMode": "create-only",
-          "classification": "restricted",
-          "fieldCount": 4,
-          "fields": [
-            {
-              "id": "permit",
-              "type": "reference",
-              "required": true,
-              "classification": "restricted",
-              "target": "environmental-permit"
-            },
-            {
-              "id": "source-reference",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "description",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            },
-            {
-              "id": "jurisdiction",
-              "type": "string",
-              "required": true,
-              "classification": "restricted"
-            }
-          ],
-          "references": [
-            {
-              "field": "permit",
-              "target": "environmental-permit"
-            }
-          ]
-        },
-        {
           "id": "environmental-release-report",
           "label": "Environmental release report",
-          "description": "One source-supplied pollutant release row linked to an existing permit and facility identifier.",
+          "description": "One reported quantity of a pollutant for a named facility, receiving medium and period.",
           "mutationMode": "create-only",
           "classification": "internal",
-          "fieldCount": 12,
+          "fieldCount": 13,
           "fields": [
             {
               "id": "report-code",
@@ -24043,6 +24016,53 @@
               "type": "string",
               "required": true,
               "classification": "internal"
+            },
+            {
+              "id": "register-uri",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            }
+          ],
+          "references": [
+            {
+              "field": "permit",
+              "target": "environmental-permit"
+            }
+          ]
+        },
+        {
+          "id": "supporting-document-filing",
+          "label": "Supporting instrument filing",
+          "description": "An index of one retained permit instrument.",
+          "mutationMode": "create-only",
+          "classification": "restricted",
+          "fieldCount": 4,
+          "fields": [
+            {
+              "id": "permit",
+              "type": "reference",
+              "required": true,
+              "classification": "restricted",
+              "target": "environmental-permit"
+            },
+            {
+              "id": "source-reference",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "description",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
+            },
+            {
+              "id": "jurisdiction",
+              "type": "string",
+              "required": true,
+              "classification": "restricted"
             }
           ],
           "references": [
@@ -24056,23 +24076,23 @@
       "actions": [
         {
           "id": "record-environmental-permit",
-          "label": "Record environmental permit",
-          "description": "Record source facts already decided or observed outside this registry."
-        },
-        {
-          "id": "record-environmental-permit-status",
-          "label": "Record environmental permit status",
-          "description": "Record a later status assertion supplied by the authoritative source."
-        },
-        {
-          "id": "add-supporting-document",
-          "label": "Add a permit document",
-          "description": "File one supplied permit instrument against an existing environmental permit without changing it."
+          "label": "Record permit",
+          "description": "Enter an externally decided permit and the initial recorded status."
         },
         {
           "id": "record-environmental-release-report",
-          "label": "Record environmental release report",
-          "description": "Record one supplied pollutant release row without calculating compliance or permit status."
+          "label": "Record release report",
+          "description": "Check the permit’s facility and the stated period before entering one reported amount."
+        },
+        {
+          "id": "record-environmental-permit-status",
+          "label": "Record status change",
+          "description": "Replace the latest status, source date and reference together without revising the permit terms."
+        },
+        {
+          "id": "add-supporting-document",
+          "label": "File supporting instrument",
+          "description": "Retain one supplied copy against an existing permit without changing it."
         }
       ],
       "accessProfiles": [
@@ -24086,9 +24106,9 @@
           ],
           "actions": [
             "record-environmental-permit",
+            "record-environmental-release-report",
             "record-environmental-permit-status",
-            "add-supporting-document",
-            "record-environmental-release-report"
+            "add-supporting-document"
           ],
           "recordTypes": [
             "supporting-document-filing"
@@ -24175,31 +24195,23 @@
         },
         "publicschema": {
           "repository": "https://github.com/PublicSchema/publicschema.org",
-          "revision": "e5cfbbc0161e4d2c802d1acd752ec193253f7820",
+          "revision": "af10377ab57a416b07e93cc8277764895e974689",
           "version": "0.3.0",
-          "license": "CC-BY-4.0"
+          "license": "CC-BY-4.0",
+          "selectionSha256": "620bd879a406ac44b643d06fe2d0753cf0d04a26f4856641532ab18a2872d132"
         }
       },
       "download": {
         "path": "content/downloads/environmental-permits-starter.zip",
-        "sha256": "418b0d21922b5e09fe8d703fa563b893fc22a26846e99a43973a6d42b0b0b073",
-        "bytes": 242407
+        "sha256": "755926d145e033c0d2e42c90a8cf5e42702e58d7164a0884e6e1262bf6e8f86f",
+        "bytes": 229219
       }
     }
   ],
   "marketplaceImport": {
-    "projectCatalogueSha256": "399bc42340ec4120a7282a8b093af48eec6be347bc99eaad20795e2ec63be575",
+    "projectCatalogueSha256": "29a75acd2fa81e2d102f04e874a8157da9ada3ead4cdec5f72c427809b70b019",
     "promotedIds": [
-      "animal-health-status",
-      "business-register",
-      "education-institutions",
-      "environmental-permits",
-      "firearms-possessors",
-      "health-facilities",
-      "plant-protection-products",
-      "population-register",
-      "representation-mandates",
-      "supplier-prequalification"
+      "firearms-possessors"
     ]
   }
 }

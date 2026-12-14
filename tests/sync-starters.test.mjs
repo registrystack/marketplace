@@ -62,7 +62,10 @@ function conversionSource(project) {
 
 function promotionFixture() {
   const { current, incoming } = fixture();
-  const ids = ["business-register", "health-facilities"];
+  const conversions = current.catalogue.marketplaceImport.promotedIds;
+  // Leave one prior conversion in place when the catalogue still has enough.
+  const ids = conversions.slice(0, conversions.length > 2 ? 2 : 1);
+  assert.ok(ids.length, "Retire conversion fixtures when the last conversion leaves the catalogue");
   const pilot = incoming.starters.find(row => row.id === "professional-licensing");
   const { marketplaceImport } = current.catalogue;
   marketplaceImport.promotedIds = (marketplaceImport.promotedIds ?? []).filter(id => !ids.includes(id));
@@ -86,7 +89,7 @@ function sync(current, incoming, promote) {
 
 test("explicit promotions preserve routes, retain prior conversions and reject a later downgrade", () => {
   const { current, incoming, ids } = promotionFixture();
-  const [previous] = current.catalogue.marketplaceImport.promotedIds;
+  const [previous = "professional-licensing"] = current.catalogue.marketplaceImport.promotedIds;
   const retained = structuredClone(current.downloads[previous]);
   const projects = sync(current, incoming, ids.join(","));
   for (const id of ids) {
@@ -102,14 +105,14 @@ test("explicit promotions preserve routes, retain prior conversions and reject a
   assert.deepEqual(current, result);
   sync(current, incoming, ids.join(","));
   assert.deepEqual(current, result);
-  incoming.starters.find(row => row.id === ids[1]).format = "template";
+  incoming.starters.find(row => row.id === ids.at(-1)).format = "template";
   assert.throws(() => sync(current, incoming), /every reviewed project/);
 });
 
 test("only exact reviewed IDs can be promoted", () => {
   const { current, incoming, ids } = promotionFixture();
   assert.throws(() => sync(current, incoming), /unexpected project/);
-  assert.throws(() => sync(current, incoming, ids[0]), /unexpected project/);
+  if (ids.length > 1) assert.throws(() => sync(current, incoming, ids[0]), /unexpected project/);
   for (const invalid of ["", "unknown-enrollment", "odk-central", "professional-licensing", ids[0] + "," + ids[0]]) {
     assert.throws(() => sync(current, incoming, invalid), /promotion/);
   }

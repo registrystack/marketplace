@@ -14,6 +14,8 @@ test('matches public names, reordered words and reviewed aliases without indexin
   for (const query of ['programme enrolment', 'enrollment', 'social registry']) {
     assert.deepEqual(search(query), ['programme-enrollment'], query);
   }
+  assert.ok(search('passenger access').includes('public-transport-stops'));
+  assert.ok(search('programme authority').includes('programme-enrollment'));
   assert.deepEqual(search('population register'), ['population-register']);
   assert.equal(search('transport').length, 2);
   assert.deepEqual(search('DHIS2'), ['dhis2-tracker']);

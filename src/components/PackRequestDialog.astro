@@ -34,16 +34,21 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
             <input name="email" type="email" autocomplete="email" maxlength="254" required
               data-pack-request-email />
           </label>
-          <div class="mp-field-row"><label class="mp-field"><span>Organization <small>Optional</small></span>
-            <input name="organization" type="text" autocomplete="organization" maxlength="200" />
-          </label>
-          <label class="mp-field"><span>Your role <small>Optional</small></span>
-            <input name="role" type="text" autocomplete="organization-title" maxlength="200" />
-          </label>
-          </div><label class="mp-field"><span>What are you trying to do? <small>Optional</small></span>
-            <textarea name="message" rows="3" maxlength="2000" aria-describedby="mp-request-guidance"></textarea>
-          </label>
-          <span id="mp-request-guidance">Leave out personal records and identifying details.</span>
+          <details class="mp-request-context">
+            <summary>Add context (optional)</summary>
+            <div class="mp-field-row">
+              <label class="mp-field">Organization
+                <input name="organization" type="text" autocomplete="organization" maxlength="200" />
+              </label>
+              <label class="mp-field">Your role
+                <input name="role" type="text" autocomplete="organization-title" maxlength="200" />
+              </label>
+            </div>
+            <label class="mp-field">What are you trying to do?
+              <textarea name="message" rows="3" maxlength="2000" aria-describedby="mp-request-guidance"></textarea>
+            </label>
+            <span id="mp-request-guidance">Leave out personal records and identifying details.</span>
+          </details>
           <label class="mp-request-honeypot" aria-hidden="true">Leave this empty
             <input name="website" type="text" tabindex="-1" autocomplete="off" />
           </label>
@@ -212,7 +217,9 @@ const recoveryHref = packRequestRecoveryHref(pack.title);
     top: auto;
     width: 1px;
   }
-  #mp-request-guidance { margin-top: -10px; font-size: 12px; font-weight: 400; color: var(--mp-secondary); }
+  .mp-request-context > summary { cursor: pointer; color: var(--mp-blue); padding-block: 8px; }
+  .mp-request-context > label { margin-top: 12px; }
+  #mp-request-guidance { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--mp-secondary); }
   .mp-request-privacy, .mp-request-fallback,
   [data-pack-request-local], [data-pack-request-submitting],
   [data-pack-request-success], [data-pack-request-error] {

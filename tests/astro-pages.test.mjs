@@ -21,7 +21,10 @@ test('Astro generates all archive-matched starters and rich native detail', () =
       if (selection) assert.ok(page.includes(selection), starter.id);
       assert.equal(page.includes('Includes the pinned PublicSchema selection'), Boolean(selection), starter.id);
       assert.equal(page.includes('Uses earlier PublicSchema content with attribution'), !selection, starter.id);
-      assert.ok(page.includes('Check locally with BReg ' + starter.source.breg.version), starter.id);
+      assert.ok(page.includes('Local setup instructions'), starter.id);
+      assert.ok(page.includes('BReg ' + starter.source.breg.version), starter.id);
+      assert.ok(!page.includes('Technical action identifier'), starter.id);
+      assert.ok(page.includes('Source and licence details'), starter.id);
       assert.ok(instructions.includes('Verify the release'), starter.id);
       assert.ok(page.includes('Project components'), starter.id);
       assert.ok(instructions.includes('rstack breg check . --runtime-config runtime.example.yaml --deny-warnings'), starter.id);

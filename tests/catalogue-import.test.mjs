@@ -311,3 +311,57 @@ test("registration and oversight packs restrict each reader to the correct recor
     if (id === "immigration-status") assert.ok(!reader.recordTypes.includes("person"));
   }
 });
+
+test("Evidence projects disclose the exact register lookup and separately scoped related reads", () => {
+  const catalogue = readJson("data/starter-catalogue.json");
+  for (const id of [
+    "animal-health-status",
+    "education-institutions",
+    "representation-mandates",
+    "supplier-prequalification",
+    "business-register",
+    "environmental-permits",
+    "plant-protection-products"
+  ]) {
+    const row = catalogue.starters.find(item => item.id === id);
+    assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
+    assert.ok(row.includes.evidenceCompanion && row.includes.modules, id);
+    const profile = row.accessProfiles.find(item => item.id === "evidence-source");
+    assert.deepEqual(profile.actions, [], id);
+    assert.deepEqual(profile.requiredPurposes, [id + "-evidence-verification"], id);
+    assert.equal(profile.recordTypes.length, id === "supplier-prequalification" ? 3 : 1, id);
+    const stored = row.recordTypes.find(type => type.id === profile.recordTypes[0]);
+    const listed = new Set(stored.fields.map(field => field.id));
+    assert.ok(profile.readableFields[stored.id].length > 0, id);
+    assert.ok(profile.readableFields[stored.id].every(field => listed.has(field)), id);
+    assert.ok(!profile.readableFields[stored.id].includes("evaluation-date"), id);
+    if (id === "supplier-prequalification") {
+      assert.deepEqual(profile.readableFields.assessment, ["supplier"]);
+      assert.deepEqual(profile.readableFields["supplier-standing"], ["supplier"]);
+    }
+  }
+});
+
+test("population and facility projects distinguish permissions, records and optional services", () => {
+  const { starters } = readJson("data/starter-catalogue.json");
+  for (const id of ["health-facilities", "population-register"]) {
+    const row = starters.find(item => item.id === id);
+    assert.match(row.source.publicschema.selectionSha256, /^[0-9a-f]{64}$/, id);
+    assert.ok(row.includes.evidenceCompanion && row.includes.clients);
+    assert.equal(row.includes.staffUi, id === "health-facilities");
+    assert.equal(row.includes.modules, id === "health-facilities");
+    const profiles = Object.fromEntries(row.accessProfiles.map(p => [p.id, p]));
+    if (id === "health-facilities") {
+      assert.deepEqual(profiles["evidence-source"].recordTypes, ["facility-authorization"]);
+      assert.ok(!profiles.reader.recordTypes.includes("supporting-document-filing"));
+    } else {
+      assert.equal(row.recordTypes.length, 5);
+      assert.equal(row.actions.length, 19);
+      assert.ok(!profiles.self && !profiles["source-intake"]);
+      for (const name of ["esignet-source", "evidence-adult-source", "evidence-residence-source"]) {
+        assert.deepEqual(profiles[name].recordTypes, ["person"]);
+        assert.deepEqual(profiles[name].actions, []);
+      }
+    }
+  }
+});

@@ -9,12 +9,25 @@ export async function checkDiscovery(page, origin) {
   for (const width of [320, 1366]) {
     await page.setViewportSize({ width, height: 768 });
     await page.goto(origin + "/");
-    await page.getByRole("link", { name: "Explore free packs" }).click();
+    assert.ok((await search.boundingBox()).y < 640, "search on first screen");
+    assert.ok((await results.first().boundingBox()).y < 640, "first starter on a short phone screen");
+    const browse = page.locator(".mp-collection-browse");
+    await browse.locator("summary").press("Space");
+    assert.equal(await browse.getByRole("link").count(), 7);
+    await search.fill("Staff UI configuration");
+    assert.ok(await page.locator('[data-free-pack="health-facilities"]').isVisible());
+    assert.equal(await page.locator('[data-free-pack="programme-enrollment"]').isVisible(), false);
+    await search.fill("transport stops");
+    assert.ok((await results.first().boundingBox()).y < 768, "first matching title in view");
+    assert.equal(await page.locator("#mp-premium-section").isVisible(), false);
+    assert.equal(await page.locator(".mp-collection-browse").isVisible(), false);
     await search.fill("no such pack here");
     assert.match(await status.innerText(), /No packs/);
     assert.ok((await status.boundingBox()).y < 768);
     await page.getByRole("button", { name: "Clear search" }).click();
     assert.ok(await focused(search));
+    assert.equal(await browse.getByRole("link").count(), 7);
+    await browse.locator("summary").press("Space");
     await search.fill("social registry");
     assert.equal(await results.count(), 1);
     assert.ok(await page.locator(".mp-legacy-hint").isVisible());
@@ -42,7 +55,7 @@ export async function checkDiscovery(page, origin) {
     assert.equal(await results.count(), 2);
     assert.match(await status.innerText(), /2 matching/);
     await page.keyboard.press("Tab");
-    assert.ok(await focused(page.locator("[data-free-pack]:visible [data-publicschema]").first()));
+    assert.ok(await focused(results.nth(1)));
     if (width === 320) {
       for (const [id, role] of [["companion-animals", "finder"], ["land-parcels", "reader"]]) {
         await page.goto(origin + "/packs/" + id + "/");

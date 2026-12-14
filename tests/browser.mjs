@@ -30,6 +30,11 @@ await checkDiscovery(page, origin);
 const fallback = await browser.newPage({ javaScriptEnabled: false });
 await fallback.route("**/*", route => new URL(route.request().url()).origin === new URL(origin).origin
   ? route.continue() : route.abort());
+await fallback.goto(origin + "/");
+assert.equal(await fallback.locator("[data-free-pack]:visible").count(), 87);
+assert.equal(await fallback.locator("#mp-search").isVisible(), false);
+await fallback.locator(".mp-collection-browse summary").click();
+assert.equal(await fallback.locator(".mp-collection-browse a:visible").count(), 7);
 for (const section of ["packs", "studio"]) {
   await fallback.goto(origin + "/" + section + "/programme-enrollment/");
   const link = fallback.getByRole("link", { name: "Request free access", exact: true });
@@ -78,7 +83,7 @@ for (const section of ["packs", "studio"]) {
 await page.goto(origin + "/contribute/?basedOn=social-registry");
 await page.getByText("Based on: " + enrollment.title, { exact: true }).waitFor();
 await page.goto(origin + "/packs/professional-licensing/");
-await page.getByRole("link", { name: "Check locally with BReg" }).click();
+await page.getByRole("link", { name: "Local setup instructions" }).click();
 await page.getByText(/registry.yaml/).first().waitFor();
 assert.equal(await page.getByText("registry-studio start").count(), 0);
 await page.goto(origin + "/packs/licensing-service/");
@@ -92,8 +97,16 @@ await page.getByText("Coming soon", { exact: true }).waitFor();
 await page.goto(origin + "/packs/public-transport-stops/");
 await page.locator(".mp-record-fields summary").first().press("Space");
 assert.match(await page.locator(".mp-record-fields").ariaSnapshot(), /Code required/);
+await page.goto(origin + "/packs/population-register/");
+const actions = page.locator(".mp-action-list");
+assert.equal(await actions.isVisible(), false);
+await page.locator(".mp-actions-detail > summary").press("Space");
+assert.equal(await actions.locator("article:visible").count(), 19);
+await page.locator("[data-publicschema]").click();
+await page.getByText("Source and licence details", { exact: true }).press("Enter");
+assert.ok(await page.getByText(/^Revision:/).isVisible());
 await page.goto(origin + "/packs/animal-health-status/");
-await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "02 Records and fields" }).click();
+await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: "Records and fields" }).click();
 const record = page.locator("#record-assessment");
 assert.equal(await record.locator(".mp-field-content").isVisible(), false);
 await record.getByText("View 9 fields", { exact: true }).click();
@@ -159,9 +172,8 @@ for (const width of [1488, 1024, 736, 375, 320]) {
   ]) {
     await page.goto(origin + path);
     if (path === "/") {
-      const headers = await page.locator("[data-group=starter] .mp-pack-art").evaluateAll(nodes => nodes.slice(0, 12).map(node => node.getBoundingClientRect().height));
-      assert.ok(Math.max(...headers) - Math.min(...headers) < 1, "regular catalogue header heights at " + width);
-      assert.ok(headers[0] < 100, "compact catalogue header at " + width);
+      assert.equal(await page.locator("[data-free-pack] a").count(), 87);
+      assert.ok((await page.locator("#mp-search").boundingBox()).y < 640);
     }
     if (path === "/packs/professional-licensing/") {
       await page.locator(".mp-record-fields > summary").first().click();

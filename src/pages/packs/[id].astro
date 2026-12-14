@@ -18,48 +18,51 @@ const related = collections.filter(collection => collection.starterIds.includes(
 <section class="mp-view" data-screen="pack">
 <div class="mp-detail-top">
   <div class="mp-wrap">
-    <div class="mp-breadcrumb"><a href="/">Marketplace</a><span aria-hidden="true">/</span><span>{pack.paid ? 'Paid pack · Coming soon' : category?.label || pack.kind}</span></div>
+    <div class="mp-breadcrumb">
+      <a href="/">Marketplace</a>
+      {related.map(collection => <><span aria-hidden="true">/</span><a href={`/collections/${collection.key}/`}>{collection.title}</a></>)}
+    </div>
     <div class="mp-detail-grid">
-      <div class="mp-detail-title">
+      <div class="mp-detail-title" id="overview-title">
         <div class="mp-pack-category" data-pack-category data-category={category?.id}>
           <Fragment set:html={renderCategoryIcon(pack.type)}/>
-          <p class="mp-pack-purpose">{category?.purpose || 'Planned service kit.'}</p>
+          <p class="mp-pack-purpose">{category?.title || 'Planned service kit'}.</p>
         </div>
         <h1 id="starter-title">{pack.title}</h1>
-        <p class="mp-detail-summary">{starter ? pack.overview : pack.cardDescription || pack.summary}</p>
+        <p class="mp-detail-summary">{starter ? pack.scope || pack.overview : pack.cardDescription || pack.summary}</p>
         {project && (
           <div class="mp-pack-includes">
             <p><strong>Registry model, access rules and checks</strong></p>
-            <p>{included.length ? included.join(' · ') : 'No optional components included'}</p>
+            {included.length > 0 && <p>{included.join(' · ')}</p>}
             {starter.includes.staffUi && <p>Running Staff requires a compatible host and human sign-in.</p>}
             {starter.includes.evidenceCompanion && <p>Evidence runs separately.</p>}
             {starter.id === 'public-transport-stops' && <p>Map readers see coordinates. Directory readers can count stops without seeing coordinates.</p>}
             {starter.id === 'programme-enrollment' && <p>The recorder can submit changes without direct read access.</p>}
-            <a href="#whats-inside">Files and setup ↓</a>
+            {starter.id === 'land-parcels' && <p>Listing assertions reveals the tenure unit identifiers readers can use to look up holders.</p>}
           </div>
         )}
         {!starter && !pack.paid && <p class="mp-detail-summary">{pack.reference}. {pack.referenceNote}</p>}
-        <Fragment set:html={renderPublicSchemaBadge(pack, "#publicschema-attribution")}/>
-        {related.map(collection => <p><a href={`/collections/${collection.key}/`}>In {collection.title} →</a></p>)}
+        <Fragment set:html={renderPublicSchemaBadge(pack)}/>
+        {starter && !project && <p class="mp-detail-summary">{pack.referenceNote}</p>}
       </div>
       <aside class="mp-acquire" aria-label="Get this pack">
-        <p class="mp-price">{pack.paid ? 'Coming soon' : 'Free on request'}</p>
-        {pack.paid ? <small>Pricing and availability to be confirmed.</small> : (
+        {pack.paid ? <><p class="mp-price">Coming soon</p><small>Pricing and availability to be confirmed.</small></> : (
           <p class="mp-acquire-note">We’ll review your request and reply by email. Tracking is optional.</p>
         )}
         {pack.download && (
           <div id="mp-free-actions">
             <a class="mp-button mp-button-primary" href={pack.requestHref} data-request-access data-marketplace-action="download_intent" data-pack-id={pack.id} data-pack-type={pack.type}>Request free access</a>
             {project ? (
-              <a class="mp-button" href={`/studio/${pack.id}/`}>Check locally with BReg {starter.source.breg.version}</a>
+              <a class="mp-setup-link" href={`/studio/${pack.id}/`}>Local setup instructions</a>
             ) : pack.type === 'starter' ? (
-              <a class="mp-button" href={`/studio/${pack.id}/`} data-studio data-marketplace-action="studio_instructions" data-pack-id={pack.id} data-pack-type={pack.type}>Use in Studio ↗</a>
+              <a class="mp-setup-link" href={`/studio/${pack.id}/`} data-studio data-marketplace-action="studio_instructions" data-pack-id={pack.id} data-pack-type={pack.type}>Use in Studio ↗</a>
             ) : (
-              <><a class="mp-button" href={`/studio/${pack.id}/`}>Native tooling instructions</a><small>Studio import coming soon</small></>
+              <><a class="mp-setup-link" href={`/studio/${pack.id}/`}>Native tooling instructions</a><small>Studio import coming soon</small></>
             )}
           </div>
         )}
         <dl>
+          {starter && <div><dt>Engine</dt><dd>BReg {starter.source.breg.version}</dd></div>}
           <div><dt>Licence</dt><dd>{pack.licence}</dd></div>
           <div><dt>Maintainer</dt><dd>Registry Stack</dd></div>
           <div><dt>Format</dt><dd>{pack.format}</dd></div>
@@ -79,36 +82,27 @@ const related = collections.filter(collection => collection.starterIds.includes(
   {pack.native && (
     <aside class="mp-page-rail">
       <nav aria-label="On this page">
-        <p class="mp-eyebrow">In this starter</p>
-        <a href="#overview-title"><span>01</span> Overview</a>
-        <a href="#records-title"><span>02</span> Records and fields</a>
-        <a href="#actions-title"><span>03</span> Permitted changes</a>
-        <a href="#access-title"><span>04</span> Who can do what</a>
-        <a href="#whats-inside"><span>05</span> Files and setup</a>
-        <a href="#compatibility-title"><span>06</span> Compatibility</a>
+        <a href="#compatibility-title">Compatibility</a>
+        <a href="#access-title">Who can do what</a>
+        <a href="#records-title">Records and fields</a>
+        <a href="#actions-title">Permitted changes</a>
+        <a href="#whats-inside">Files and setup</a>
       </nav>
     </aside>
   )}
   <div class="mp-detail-main">
-    <PackOverview pack={pack} category={category}/>
+    <PackOverview pack={pack}/>
     {pack.native ? <StarterDetails starter={pack.native}/> : (
       <section class="mp-detail-section" id="whats-inside">
-        <header class="mp-section-heading"><p class="mp-eyebrow">Contents</p><h2>What’s inside.</h2></header>
+        <header class="mp-section-heading"><h2>What’s inside</h2></header>
+        <p class="mp-scope-lead">{pack.overview}</p>
+        <div class="mp-model">{pack.model.map(label => <span>{label}</span>)}</div>
         <p>{pack.download?.nativeUse || 'Related product projects, example journeys, and maintenance information are proposed. There is no paid release to download or buy yet.'}</p>
       </section>
     )}
-    <section class="mp-detail-section" aria-labelledby="compatibility-title">
-      <header class="mp-section-heading"><p class="mp-eyebrow">Before you start</p><h2 id="compatibility-title">Compatibility.</h2></header>
-      <div class="mp-compatibility-note">
-        <p class="mp-compatibility-reference">{pack.reference}</p>
-        <p>{pack.referenceNote}</p>
-        <a href={pack.source} data-marketplace-action="source_documentation" data-pack-id={pack.id} target="_blank" rel="noopener noreferrer">Read the source documentation ↗</a>
-      </div>
-    </section>
-    <section class="mp-pack-community">
-      <div><p class="mp-eyebrow">Community</p><h2>Help the next team.</h2><p>Share a correction, a compatibility finding, or your adaptation. Contributions are reviewed and credited.</p></div>
-      <a class="mp-button" href={`/contribute/?basedOn=${pack.id}`} data-marketplace-action="contribute" data-pack-id={pack.id} data-pack-type={pack.type}>Prepare a contribution →</a>
-    </section>
+    <p class="mp-pack-community">
+      <a href={`/contribute/?basedOn=${pack.id}`} data-marketplace-action="contribute" data-pack-id={pack.id} data-pack-type={pack.type}>Prepare a contribution →</a>
+    </p>
   </div>
 </div>
 </section>

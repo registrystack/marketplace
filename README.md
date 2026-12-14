@@ -16,7 +16,7 @@ The default and pull-request builds load no analytics, shared consent bridge, or
 
 ## Catalogue and pages
 
-- 84 registry starters. Seventy-four native Base Registry Engine 0.59.0 projects include a pinned PublicSchema selection. The 10 reviewed conversions use the same engine and keep their original PublicSchema attribution. Each starter records its own product and PublicSchema revisions.
+- 84 registry starters. Eighty-three native Base Registry Engine 0.59.0 projects include a pinned PublicSchema selection. The remaining conversion uses the same engine and keeps its original PublicSchema attribution. Each starter records its own product and PublicSchema revisions.
 - Three integration and Evidence source packs, plus one paid service kit marked coming soon.
 - Seven solution collections, covering every starter exactly once and linking to the main website's solution narratives.
 - Static Astro pages generated from checked JSON data, including records, fields, permitted Actions, access profiles, included components, configuration values, references, and attribution.
