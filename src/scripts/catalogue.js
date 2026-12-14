@@ -35,7 +35,7 @@ if (grid && search) {
       group.hidden = visible === 0;
       count += visible;
     }
-    status.textContent = count ? count + ' matching free ' + (count === 1 ? 'pack' : 'packs') : 'No packs match this search.';
+    status.textContent = count ? count + ' matching ' + (count === 1 ? 'pack' : 'packs') : 'No packs match this search.';
     jump.hidden = !count;
     const active = Boolean(query) || filter !== 'all';
     clear.hidden = !active;

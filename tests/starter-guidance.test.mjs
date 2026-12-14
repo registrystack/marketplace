@@ -50,3 +50,8 @@ test('direct operations and linked access are explicit in profile summaries', ()
     assert.ok(page(id).includes('Directly readable record types'));
   }
 });
+
+test("direct history changes and inventory counts are visible beside the relevant roles", () => {
+  assert.match(page('population-register'), /create and correct identifier assignments and citizenship records directly/);
+  assert.match(page('health-facilities'), /count retained facilities without a separate statistical dataset/);
+});

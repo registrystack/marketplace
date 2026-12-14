@@ -977,7 +977,11 @@ body {
 @media (max-width: 360px) {
   #rs-marketplace-sketch .mp-nav .mp-about-name { display: none; }
   #rs-marketplace-sketch .mp-hero h1 { font-size: 23px; }
-  #rs-marketplace-sketch .mp-search { margin-top: 12px; }
+  #rs-marketplace-sketch .mp-wrap { padding-inline: 16px; }
+  #rs-marketplace-sketch .mp-hero .mp-wrap { padding-block: 12px 8px; }
+  #rs-marketplace-sketch .mp-hero-lead { margin-top: 6px; line-height: 1.4; }
+  #rs-marketplace-sketch .mp-search { margin-top: 10px; }
+  #rs-marketplace-sketch .mp-search-feedback { column-gap: 8px; margin-top: 4px; font-size: 13px; }
   #rs-marketplace-sketch .mp-task-option .mp-category-symbol { display: none; }
   #rs-marketplace-sketch .mp-task-group h2 { margin-block: 10px; }
 }

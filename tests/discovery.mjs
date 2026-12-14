@@ -7,10 +7,20 @@ export async function checkDiscovery(page, origin) {
   const starter = page.locator('[data-filter="starter"]');
   const focused = locator => locator.evaluate(node => node === document.activeElement);
   for (const width of [320, 1366]) {
-    await page.setViewportSize({ width, height: 768 });
+    await page.setViewportSize({ width, height: width === 320 ? 640 : 768 });
     await page.goto(origin + "/");
     assert.ok((await search.boundingBox()).y < 640, "search on first screen");
-    assert.ok((await results.first().boundingBox()).y < 640, "first starter on a short phone screen");
+    const firstTop = (await results.first().boundingBox()).y;
+    assert.ok(firstTop < 640, `First starter at ${firstTop}px for viewport width ${width}`);
+    if (width === 320) {
+      // A wider fallback font can wrap both the heading and the search controls.
+      const style = await page.addStyleTag({
+        content: ".mp-nav a, .mp-hero h1, .mp-hero-lead, .mp-search-feedback * { font-family: monospace !important; letter-spacing: 1px !important; }",
+      });
+      const top = (await results.first().boundingBox()).y;
+      assert.ok(top < 640, `First starter at ${top}px with wider text`);
+      await style.evaluate(element => element.remove());
+    }
     const browse = page.locator(".mp-collection-browse");
     await browse.locator("summary").press("Space");
     assert.equal(await browse.getByRole("link").count(), 7);

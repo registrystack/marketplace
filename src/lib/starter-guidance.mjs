@@ -1,6 +1,12 @@
 // These summaries describe the project's documented journeys. Direct field
 // lists alone cannot describe a linked read, an allowed count or a write.
 export const profileNotes = {
+  'population-register': {
+    registrar: 'Registrars can create and correct identifier assignments and citizenship records directly.',
+  },
+  'health-facilities': {
+    'statistics-reader': 'Statistics readers can count retained facilities without a separate statistical dataset. The count does not show how many facilities are operating today.',
+  },
   'public-transport-stops': {
     maintainer: 'Create and correct stops in the assigned jurisdiction. Read a known stop by ID.',
     'map-reader': 'View coordinates across jurisdictions. Exact counts are unavailable.',
