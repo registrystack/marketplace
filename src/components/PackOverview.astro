@@ -5,7 +5,11 @@ const { pack } = Astro.props;
   <div class="mp-overview-grid">
     <div class="mp-compatibility-note">
       <header class="mp-section-heading"><h2 id="compatibility-title">Compatibility</h2></header>
-      <p class="mp-compatibility-reference">{pack.reference}</p>
+      <p class="mp-compatibility-reference">
+        {pack.native?.format === 'project' ? (
+          <>Use <a href={`https://github.com/registrystack/registry-stack/releases/tag/v${pack.native.source.breg.version}`}>{pack.reference}</a> for this starter. The latest Registry Stack release may differ.</>
+        ) : pack.reference}
+      </p>
       {(pack.native?.format === 'project' || pack.paid) && <p>{pack.referenceNote}</p>}
       {pack.scope && <details>
         <summary>Recording rules and scope</summary>

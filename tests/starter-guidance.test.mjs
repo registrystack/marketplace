@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { catalogue } from '../src/lib/catalogue.mjs';
+import { catalogue, packs } from '../src/lib/catalogue.mjs';
 
 const page = id => readFileSync(new URL('../dist/packs/' + id + '/index.html', import.meta.url), 'utf8');
 const beforeRequest = id => page(id).split('data-request-access')[0];
@@ -54,4 +54,37 @@ test('direct operations and linked access are explicit in profile summaries', ()
 test("direct history changes and inventory counts are visible beside the relevant roles", () => {
   assert.match(page('population-register'), /create and correct identifier assignments and citizenship records directly/);
   assert.match(page('health-facilities'), /count retained facilities without a separate statistical dataset/);
+});
+
+test('standalone pack descriptions identify the pack, its purpose and how to get it', () => {
+  for (const pack of packs) {
+    const html = page(pack.id);
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(description?.includes(pack.title), pack.id);
+    assert.ok(description.includes(pack.kind), pack.id);
+    assert.ok(description.includes(pack.scope || pack.summary), pack.id);
+    assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)?.[1], description);
+    if (pack.paid) {
+      assert.match(description, /planned service kit.*no release is available/i);
+      assert.doesNotMatch(description, /free|request/i);
+    } else {
+      assert.match(description, /free on request/i);
+    }
+    if (pack.native) assert.ok(description.includes(pack.reference), pack.id);
+    else assert.doesNotMatch(description, /Base Registry Engine|BReg/);
+  }
+});
+
+test('each native project points to its matching release and distinguishes example data from model sources', () => {
+  for (const starter of catalogue.starters) {
+    const html = page(starter.id);
+    const compatibility = html.split('id="compatibility-title"')[1].split('</section>')[0];
+    const version = starter.source.breg.version;
+    assert.ok(compatibility.includes('Base Registry Engine ' + version), starter.id);
+    assert.ok(compatibility.includes('href="https://github.com/registrystack/registry-stack/releases/tag/v' + version + '"'), starter.id);
+    assert.match(compatibility, /latest Registry Stack release may differ/i);
+    assert.match(compatibility, /synthetic data/);
+    assert.ok(html.includes('PublicSchema ' + starter.source.publicschema.version), starter.id);
+    assert.ok(html.includes(starter.source.publicschema.repository + '/tree/' + starter.source.publicschema.revision), starter.id);
+  }
 });

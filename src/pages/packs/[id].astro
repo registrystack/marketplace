@@ -11,10 +11,13 @@ const { pack } = Astro.props;
 const category = categoryFor(pack);
 const starter = pack.native;
 const project = starter?.format === 'project';
+const kind = starter ? `${pack.kind} for ${pack.reference}` : pack.kind;
+const availability = pack.paid ? 'No release is available.' : 'Free on request.';
+const description = `${pack.title} · ${kind}. ${availability} ${pack.scope || pack.summary}`;
 const included = Object.entries(components).filter(([key]) => starter?.includes[key]).map(([, label]) => label);
 const related = collections.filter(collection => collection.starterIds.includes(pack.id));
 ---
-<Base title={pack.title} description={pack.summary} screen="pack">
+<Base title={pack.title} description={description} screen="pack">
 <section class="mp-view" data-screen="pack">
 <div class="mp-detail-top">
   <div class="mp-wrap">
