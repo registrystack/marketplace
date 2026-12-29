@@ -66,7 +66,7 @@
       "Source connection",
       "Your fact-check project"
     ],
-    "overview": "Connect a Registry Stack Evidence project to a defined lookup in DHIS2 Tracker. The download supplies the connection files. Your team defines which fact to establish, which information may be disclosed, and who may request it.",
+    "overview": "Connect a Registry Evidence project to a defined lookup in DHIS2 Tracker. The download supplies the connection files. Your team defines which fact to establish, which information may be disclosed, and who may request it.",
     "local": [
       "Your exact DHIS2 identifiers and connection",
       "The assertion meaning and disclosure rules",
@@ -78,7 +78,7 @@
     "format": "Source export",
     "licence": "Apache 2.0",
     "cardTask": "Look up a tracked entity for a fact check.",
-    "cardDescription": "Source connection files for Registry Stack Evidence. Your team defines the fact to establish and the access rules."
+    "cardDescription": "Source connection files for Registry Evidence. Your team defines the fact to establish and the access rules."
   },
   {
     "id": "opencrvs-event-search",
@@ -92,7 +92,7 @@
       "Source connection",
       "Your fact-check project"
     ],
-    "overview": "Connect a Registry Stack Evidence project to an event lookup in OpenCRVS. The download supplies the connection files. Your team defines which fact to establish, which information may be disclosed, and who may request it.",
+    "overview": "Connect a Registry Evidence project to an event lookup in OpenCRVS. The download supplies the connection files. Your team defines which fact to establish, which information may be disclosed, and who may request it.",
     "local": [
       "Your exact OpenCRVS deployment and identifiers",
       "The assertion meaning and disclosure rules",
@@ -104,7 +104,7 @@
     "format": "Source export",
     "licence": "Apache 2.0",
     "cardTask": "Look up an event for a fact check.",
-    "cardDescription": "Source connection files for event lookups in Registry Stack Evidence. Your team defines the fact to establish."
+    "cardDescription": "Source connection files for event lookups in Registry Evidence. Your team defines the fact to establish."
   },
   {
     "id": "odk-central",

@@ -40,6 +40,16 @@ test('Astro generates all archive-matched starters and rich native detail', () =
     }
   }
 });
+test('source recipe cards and details name Registry Evidence', () => {
+  const home = read('dist/index.html');
+  for (const id of ['dhis2-tracker', 'opencrvs-event-search']) {
+    const card = home.split('data-free-pack="' + id + '"')[1].split('</article>')[0];
+    const page = read('dist/packs/' + id + '/index.html');
+    assert.match(card, /class="mp-card-description">[^<]*Registry Evidence\b/, id);
+    assert.match(page, /class="mp-detail-summary">[^<]*Registry Evidence\b/, id);
+    assert.match(page, /class="mp-scope-lead">[^<]*Registry Evidence\b/, id);
+  }
+});
 test('solution collections retain all website memberships without moving its stories', () => {
   const data = JSON.parse(read('data/collections.json'));
   const collections = Array.isArray(data) ? data : data.collections;
